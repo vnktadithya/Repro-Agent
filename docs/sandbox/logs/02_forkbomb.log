@@ -1,0 +1,16 @@
+Tue Dec  1 06:25:31 UTC 2026
+== host pid_max
+4194304
+== start fork bomb: --pids-limit 64
+249b63714eb077c8c7251b600c0c1abb6266c1fefb17867e983493c4285689cd
+== container stats
+c17fork pids=64 mem=27.67MiB / 1GiB
+== try to exec into it
+OCI runtime exec failed: exec failed: unable to start container process: procReady not received
+== host still fine
+103
+== errors inside the bomb (last 3)
+[Errno 11] Resource temporarily unavailable
+[Errno 11] Resource temporarily unavailable
+[Errno 11] Resource temporarily unavailable
+c17fork

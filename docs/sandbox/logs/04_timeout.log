@@ -1,0 +1,13 @@
+Tue Dec  1 07:35:15 UTC 2026
+== start: infinite loop that ignores SIGTERM
+2be89ae2b66aa1ef6dcac15eb621f2decf2979ad67a2fdde67abb5bc4d3ea43b
+== host deadline: 10 s
+wait exit: 124 (124 = deadline hit)
+c17loop cpu=99.69%
+== stop: SIGTERM, then SIGKILL after 3 s
+c17loop
+elapsed: 15 s
+== container logs
+got SIGTERM, ignoring it
+ExitCode=137
+c17loop

@@ -1,0 +1,38 @@
+Tue Dec  1 07:14:30 UTC 2026
+== host memory before
+               total        used        free      shared  buff/cache   available
+Mem:            9949         758        9117           3         316        9191
+Swap:           4096           0        4096
+== memory hog: --memory 256m --memory-swap 256m
+10 MB
+20 MB
+30 MB
+40 MB
+50 MB
+60 MB
+70 MB
+80 MB
+90 MB
+100 MB
+110 MB
+120 MB
+130 MB
+140 MB
+150 MB
+160 MB
+170 MB
+180 MB
+190 MB
+200 MB
+210 MB
+220 MB
+230 MB
+240 MB
+250 MB
+exit code: 137
+OOMKilled=true ExitCode=137
+== host memory after
+               total        used        free      shared  buff/cache   available
+Mem:            9949         760        9069           3         363        9188
+Swap:           4096           0        4096
+c17mem

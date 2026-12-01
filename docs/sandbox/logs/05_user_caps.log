@@ -1,0 +1,13 @@
+Tue Dec  1 08:41:35 UTC 2026
+== A. default: root with Docker's default caps
+uid=0 caps(14)=chown dac_override fowner fsetid kill setgid setuid setpcap net_bind_service net_raw sys_chroot mknod audit_write setfcap
+A: root wrote to /etc
+== B. --user 1000:1000
+uid=1000 caps(0)=none
+touch: cannot touch '/etc/pwned': Permission denied
+B: non-root blocked from /etc
+== C. root with --cap-drop ALL
+uid=0 caps(0)=none
+C: chown blocked
+chown: changing ownership of '/tmp/f': Operation not permitted
+C: but root still wrote to /etc
