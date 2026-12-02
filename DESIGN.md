@@ -32,6 +32,6 @@ The users of this product are the maintainers of the python repositories whose t
 * Known limitation: I am passing the gold runs only for 2 times, the SWT-bench authors ran it for 5 times. There might be instances where they failed only once in the 5 times. So, some cases which are actually flaky might pass the gate.
 * Environment failures: Environment failures should never be considered to exclude an instance. We can fix the environment and re-run. The 18 failures from the 23 instances dev set are all environment failures, logged in `kill_criteria/dev23_failures.md`. 
 * pins: pin the latest version released before the instance's base commit date. Each pin cites its row in kill_criteria/dev23_failures.md. This doesn't change anything in `test_patch`, `FAIL_TO_PASS`, `PASS_TO_PASS`.
-* Held-out environments: Use SWE-Bench's pre-built images for creating the environment for runs. So far checked 1 instance: (astropy-12907, 2026-12-02). The pvlib dev image had the same numpy drift as the local build, so dev instances don't use prebuilt images.
+* Held-out environments: Use SWE-Bench's pre-built images for creating the environment for runs. Each image is used only after it passes one check: at the base commit, with the network off (`--network none`), pytest collects the instance's test files without an error. So far checked 1 instance: (astropy-12907, 2026-12-02). The pvlib dev image had the same numpy drift as the local build, so dev instances don't use prebuilt images.
 
 ## 9. Open questions

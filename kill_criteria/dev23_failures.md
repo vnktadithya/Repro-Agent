@@ -1,6 +1,6 @@
 # Dev 23 gold run 1 — failure classification
 
-Run: `gold-dev23-1` (Tue Dec 1, 2026) · harness logic-star-ai/swt-bench @ be12d4c · dataset eth-sri/SWT-bench_Lite_bm25_27k_zsp @ 2c5fc9df · host: laptop WSL2, local image builds.
+Run: `gold-dev23-1` (Tue Dec 1, 2026) · harness logic-star-ai/swt-bench @ be12d4c · dataset nmuendler/SWT-bench_Lite_bm25_27k_zsb @ 2c5fc9df · host: laptop WSL2, local image builds.
 Result: 5 resolved / 11 unresolved / 7 error (of 23).
 
 **Suite ran at pre-fix** = pytest printed a final summary line in `pred_pre__gold/<id>/test_output.txt`. A test_output file alone does not count.
