@@ -1,0 +1,39 @@
+== report
+  total_instances: 11
+  completed_instances: 0
+  resolved_instances: 8
+  unresolved_instances: 3
+  error_instances: 0
+  Mean coverage: 1.0
+  Mean coverage delta: 0.9120772946859903
+  unstopped_instances: 0
+  completed_ids: 0
+  resolved_ids: 8
+  unresolved_ids: 3
+  error_ids: 0
+  unstopped_containers: 0
+  unremoved_images: 11
+== pre-fix suite ran? (last pytest summary line in pred_pre__gold)
+pvlib__pvlib-python-1072       =================== 1 failed, 18 passed, 3 warnings in 0.68s ===================
+pvlib__pvlib-python-1854       ================== 1 failed, 281 passed, 3 warnings in 2.50s ===================
+pydicom__pydicom-1139          NO SUMMARY LINE
+pydicom__pydicom-1256          =================== 1 failed, 22 passed, 2 warnings in 0.47s ===================
+pydicom__pydicom-1694          =================== 1 failed, 26 passed, 1 warning in 0.63s ====================
+pydicom__pydicom-901           NO SUMMARY LINE
+pylint-dev__astroid-1866       ========================= 2 failed, 14 passed in 1.25s =========================
+pylint-dev__astroid-1978       ========================= 1 failed, 12 passed in 1.65s =========================
+pyvista__pyvista-4315          NO SUMMARY LINE
+sqlfluff__sqlfluff-1517        =================== 3 failed, 56 passed, 1 warning in 4.60s ====================
+sqlfluff__sqlfluff-2419        ============================== 1 failed in 1.40s ===============================
+== package versions inside each built instance image (network off)
+pvlib__pvlib-python-1072       numpy 1.19.2;pytest 8.4.2;setuptools 80.9.0; pip.conf=yes
+pvlib__pvlib-python-1854       numpy 1.19.2;pytest 8.4.2;setuptools 80.9.0; pip.conf=yes
+pydicom__pydicom-1139          numpy 1.24.3;pytest 5.4.3;setuptools 75.1.0; pip.conf=yes
+pydicom__pydicom-1256          numpy 2.0.2;pytest 6.1.2;setuptools 72.1.0; pip.conf=yes
+pydicom__pydicom-1694          numpy 2.2.5;pytest 7.1.2;setuptools 84.2.1; pip.conf=yes
+pydicom__pydicom-901           numpy 1.19.2;pytest 5.0.1;setuptools 58.0.4; pip.conf=yes
+pylint-dev__astroid-1866       pytest 8.4.2;setuptools 65.5.1; pip.conf=no
+pylint-dev__astroid-1978       pytest 8.4.2;setuptools 66.1.1; pip.conf=no
+pyvista__pyvista-4315          numpy 1.24.4;pytest 7.3.2;setuptools 80.9.0;vtk 9.2.6; pip.conf=yes
+sqlfluff__sqlfluff-1517        pytest 8.4.2;setuptools 80.9.0;types-pkg-resources 0.1.3; pip.conf=yes
+sqlfluff__sqlfluff-2419        pytest 8.4.2;setuptools 80.9.0;types-pkg-resources 0.1.3; pip.conf=yes

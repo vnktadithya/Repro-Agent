@@ -1,0 +1,109 @@
+unresolved: ['pydicom__pydicom-1139', 'pydicom__pydicom-901', 'pyvista__pyvista-4315']
+================ pydicom__pydicom-901  (4856 lines)
+-- test command run:
+-- error lines:
+497:-        self.assertRaises(TypeError, test_hash)
+499:+        """Test hash(DataElement) raises TypeError"""
+500:+        with pytest.raises(TypeError, match=r"unhashable"):
+547:-    def testKeyError(self):
+551:         """RawDataElement: conversion of unknown tag throws KeyError..."""
+557:-        self.assertRaises(KeyError, DataElement_from_raw, raw)
+560:+        with pytest.raises(KeyError, match=r"\(8888, 0002\)"):
+595:-        self.assertRaises(TypeError, RawDataElement(Tag(0x00104000), 'LT', 14,
+649:-    def testAttributeErrorInProperty(self):
+650:-        """Dataset: AttributeError in property raises actual error message.."""
+653:+        raise ValueError("bad repr")
+663:+        """Dataset: AttributeError in property raises actual error message."""
+671:-        self.assertRaises(AttributeError, test)
+673:-        self.failUnlessExceptionArgs(msg, AttributeError, test)
+675:+        with pytest.raises(AttributeError, match=msg):
+-- last 25 lines:
+
+['--count', '-C', 'coverage.cover', '--include-pattern', '/testbed/(pydicom/config\\.py)']
++ cat coverage.cover
+cat: coverage.cover: No such file or directory
++ git checkout 3746878d8edf1cbda6fbcf35eec69f9ba79301ca
+Note: switching to '3746878d8edf1cbda6fbcf35eec69f9ba79301ca'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at 3746878d8e Convert remaining unittests to pytest (#898)
++ git apply /root/pre_state.patch
+error: unrecognized input
+================ pydicom__pydicom-1139  (373 lines)
+-- test command run:
+-- error lines:
+345:__main__.py: error: unrecognized arguments: --no-header
+373:error: unrecognized input
+-- last 25 lines:
+['--count', '-C', 'coverage.cover', '--include-pattern', '/testbed/(pydicom/valuerep\\.py)']
++ cat coverage.cover
+cat: coverage.cover: No such file or directory
++ git checkout b9fb05c177b685bf683f7f57b2d57374eb7d882d
+M	pydicom/tests/test_valuerep.py
+Note: switching to 'b9fb05c177b685bf683f7f57b2d57374eb7d882d'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at b9fb05c177 Refactor codedict._filtered (#1134)
++ git apply /root/pre_state.patch
+error: unrecognized input
+================ pyvista__pyvista-4315  (445 lines)
+-- test command run:
+-- error lines:
+348:ImportError: libGL.so.1: cannot open shared object file: No such file or directory
+352:Traceback (most recent call last):
+421:ImportError: libGL.so.1: cannot open shared object file: No such file or directory
+445:error: unrecognized input
+-- last 25 lines:
+ImportError: libGL.so.1: cannot open shared object file: No such file or directory
++ cat coverage.cover
+cat: coverage.cover: No such file or directory
++ git checkout db6ee8dd4a747b8864caae36c5d05883976a3ae5
+M	tests/test_grid.py
+Note: switching to 'db6ee8dd4a747b8864caae36c5d05883976a3ae5'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at db6ee8dd4 Update hypothesis requirement from <6.72.1 to <6.72.2 (#4307)
++ git apply /root/pre_state.patch
+error: unrecognized input
