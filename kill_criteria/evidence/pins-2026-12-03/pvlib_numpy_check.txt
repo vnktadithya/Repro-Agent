@@ -1,0 +1,20 @@
+== env 88a97955: python and numpy lines in setup_env.sh
+4:conda create -n testbed python=3.9 pandas scipy -y
+== pvlib-1072 @ 04a523fafb
+   setup.py:40:INSTALL_REQUIRES = ['numpy >= 1.12.0',
+   setup.py:72:    'python_requires': '>=3.6'
+== pvlib-1154 @ 0b8f24c265
+   setup.py:41:INSTALL_REQUIRES = ['numpy >= 1.12.0',
+   setup.py:79:    'python_requires': '>=3.6'
+== pvlib-1606 @ c78b50f433
+   setup.py:37:INSTALL_REQUIRES = ['numpy >= 1.16.0',
+   setup.py:74:    'python_requires': '>=3.7'
+   pyproject.toml:18:    # deprecation warnings from numpy 1.20
+== pvlib-1707 @ 40e9e978c1
+   setup.py:37:INSTALL_REQUIRES = ['numpy >= 1.16.0',
+   setup.py:74:    'python_requires': '>=3.7'
+   pyproject.toml:18:    # deprecation warnings from numpy 1.20
+== pvlib-1854 @ 27a3a07ebc
+   setup.py:38:INSTALL_REQUIRES = ['numpy >= 1.16.0',
+   setup.py:74:    'python_requires': '>=3.7'
+   pyproject.toml:18:    # deprecation warnings from numpy 1.20

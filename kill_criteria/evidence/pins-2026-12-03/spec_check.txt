@@ -1,0 +1,76 @@
+== HEAD and local changes in src/
+be12d4c Merge pull request #53 from logic-star-ai/feat/bugstack-verified-results
+   (no lines above = clean)
+== spec entries (constants.py)
+652: MAP_VERSION_TO_INSTALL_SQLFLUFF = {
+653:     k: {
+654:         "python": "3.9",
+655:         "packages": "requirements.txt",
+656:         "install": "python -m pip install -e .",
+704: MAP_VERSION_TO_INSTALL_PYVISTA = {
+705:     k: {
+706:         "python": "3.9",
+707:         "install": "python -m pip install -e .",
+708:         "pip_packages": ["pytest"],
+709:     }
+710:     for k in ["0.20", "0.21", "0.22", "0.23"]
+711: }
+712: MAP_VERSION_TO_INSTALL_PYVISTA.update(
+713:     {
+714:         k: {
+715:             "python": "3.9",
+716:             "packages": "requirements.txt",
+744: MAP_VERSION_TO_INSTALL_ASTROID = {
+745:     k: {
+746:         "python": "3.9",
+747:         "install": "python -m pip install -e .",
+748:         "pip_packages": ["pytest"],
+749:     }
+789: MAP_VERSION_TO_INSTALL_PVLIB = {
+790:     k: {
+791:         "python": "3.9",
+792:         "install": "python -m pip install -e .[all]",
+793:         "packages": "pandas scipy",
+794:         "pip_packages": ["jupyter", "ipython", "matplotlib", "pytest", "flake8"],
+795:     }
+796:     for k in ["0.1", "0.2", "0.3", "0.4", "0.5", "0.6", "0.7", "0.8", "0.9"]
+797: }
+798: MAP_VERSION_TO_INSTALL_PYDICOM = {
+799:     k: {"python": "3.6", "install": "python -m pip install -e .", "packages": "numpy"}
+800:     for k in [
+801:         "1.0",
+802:         "1.1",
+803:         "1.2",
+804:         "1.3",
+805:         "1.4",
+806:         "2.0",
+807:         "2.1",
+808:         "2.2",
+809:         "2.3",
+810:         "2.4",
+811:         "3.0",
+812:     ]
+813: }
+814: MAP_VERSION_TO_INSTALL_PYDICOM.update(
+815:     {k: {**MAP_VERSION_TO_INSTALL_PYDICOM[k], "python": "3.8"} for k in ["1.4", "2.0"]}
+816: )
+817: MAP_VERSION_TO_INSTALL_PYDICOM.update(
+818:     {k: {**MAP_VERSION_TO_INSTALL_PYDICOM[k], "python": "3.9"} for k in ["2.1", "2.2"]}
+819: )
+820: MAP_VERSION_TO_INSTALL_PYDICOM.update(
+821:     {k: {**MAP_VERSION_TO_INSTALL_PYDICOM[k], "python": "3.10"} for k in ["2.3"]}
+822: )
+823: MAP_VERSION_TO_INSTALL_PYDICOM.update(
+824:     {k: {**MAP_VERSION_TO_INSTALL_PYDICOM[k], "python": "3.11"} for k in ["2.4", "3.0"]}
+825: )
+826: MAP_VERSION_TO_INSTALL_HUMANEVAL = {k: {"python": "3.9"} for k in ["1.0"]}
+== requirements file paths
+985:    "pyvista/pyvista": ["requirements_test.txt", "requirements.txt"],
+986:    "sqlfluff/sqlfluff": ["requirements_dev.txt"],
+== where the spec keys are used (exec_spec.py)
+218:        if "pre_install" in self.install:
+223:            setup_commands.append(self.install["install"])
+257:        if "eval_commands" in install:
+271:            eval_commands.append(install["install"])
+291:        pkgs = install.get("packages", "")
+357:        if "pip_packages" in install:

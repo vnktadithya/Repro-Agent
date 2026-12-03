@@ -1,0 +1,21 @@
+== 1. PyPI caps
+== 2. astroid build-system at base commits
+-- astroid-1268 @ ce5cbce5ba  setup.py: yes
+-- astroid-1333 @ d2a5b3c7b1  setup.py: yes
+-- astroid-1196 @ 39c2a98059  setup.py: yes
+-- astroid-1866 @ 6cf238d089  setup.py: no
+[build-system]
+requires = ["setuptools~=62.6", "wheel~=0.37.1"]
+build-backend = "setuptools.build_meta"
+
+-- astroid-1978 @ 0c9ab0fe56  setup.py: no
+[build-system]
+requires = ["setuptools~=62.6", "wheel~=0.37.1"]
+build-backend = "setuptools.build_meta"
+
+== 3. yanked stub inside a py3.9 env image (pyvista 83cf27a8), env's own pip
+pip 26.0.1 from /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/pip (python 3.9)
+-- plain:
+ERROR: No matching distribution found for types-pkg_resources
+-- exact pin via constraints:
+Successfully downloaded types-pkg_resources

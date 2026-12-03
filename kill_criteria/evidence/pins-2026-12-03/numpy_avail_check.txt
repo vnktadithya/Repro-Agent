@@ -1,0 +1,35 @@
+== PyPI
+1.19.2 first upload 2020-09-10T17:48:12.682501Z | cp39 wheels: 0
+1.19.3 first upload 2020-10-29T01:08:10.847529Z | cp39 wheels: 8
+== conda, inside exec.env.x86_64.88a97955fac39a1527c186
+-- channels
+channels:
+  - defaults
+  - conda-forge
+-- installed in testbed
+# packages in environment at /opt/miniconda3/envs/testbed:
+#
+# Name                    Version                   Build  Channel
+numpy                     2.0.2            py39hc213724_2  
+pandas                    2.3.3            py39h505adc9_0  
+python                    3.9.25               h0dcde21_1  
+scipy                     1.13.1           py39heeff2f4_1  
+-- numpy 1.19.x builds available
+# Name                       Version           Build  Channel             
+numpy                         1.19.2  py39h2bb7b6c_1  conda-forge         
+numpy                         1.19.2  py39h7895c89_1  pkgs/main           
+numpy                         1.19.2  py39h87658db_0  pkgs/main           
+numpy                         1.19.2  py39h89c1606_0  pkgs/main           
+numpy                         1.19.2  py39hb68c0c8_1  conda-forge         
+numpy                         1.19.2  py39hc896f84_1  pkgs/main           
+numpy                         1.19.4  py39h57d35e7_0  conda-forge         
+numpy                         1.19.4  py39h57d35e7_1  conda-forge         
+numpy                         1.19.4  py39hdbf815f_2  conda-forge         
+numpy                         1.19.5  py39h7820934_5  pkgs/main           
+numpy                         1.19.5  py39hbb6b2ec_3  conda-forge         
+numpy                         1.19.5  py39hc896f84_4  pkgs/main           
+numpy                         1.19.5  py39hd249d9e_3  conda-forge         
+numpy                         1.19.5  py39hd5178e2_4  pkgs/main           
+numpy                         1.19.5  py39hdbf815f_0  conda-forge         
+numpy                         1.19.5  py39hdbf815f_1  conda-forge         
+numpy                         1.19.5  py39hdbf815f_2  conda-forge         
