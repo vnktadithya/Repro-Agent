@@ -1,0 +1,14 @@
+nohup: ignoring input
+2026-12-03T10:18:09+00:00
+<frozen runpy>:128: RuntimeWarning: 'src.main' found in sys.modules after import of package 'src', but prior to execution of 'src.main'; this may result in unpredictable behaviour
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Using gold tests - ignoring predictions_path
+Running 3 unevaluated instances...
+Running 3 instances...
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [03:05<06:10, 185.25s/it] 67%|██████▋   | 2/3 [10:28<05:14, 314.36s/it]== pre-fix suite ran?
+pydicom__pydicom-1139          NO SUMMARY LINE
+pydicom__pydicom-901           ============================== 5 failed in 0.79s ===============================
+pyvista__pyvista-4315          NO SUMMARY LINE
+== versions in image
+pydicom__pydicom-1139          Run 'docker run --help' for more information
+pydicom__pydicom-901           pytest 6.0.0;pyvista__pyvista-4315          Run 'docker run --help' for more information

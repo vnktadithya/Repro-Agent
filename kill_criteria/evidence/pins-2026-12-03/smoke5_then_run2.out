@@ -1,0 +1,26 @@
+nohup: ignoring input
+Instances with errors: 1
+Instances still running: 0
+Still existing images: 0
+Report written to evaluation_results/gold.pins-smoke-5.json
+exit=0
+2026-12-03T11:33:20+00:00
+pyvista pre-fix summary: NO SUMMARY LINE
+image exec.eval.x86_64.6f2f77b8f7db4119f42649.9ee9b99900db0e26295e42:latest: vtk 9.2.6 ls: cannot access '/usr/lib/x86_64-linux-gnu/libXrender.so.1': No such file or directory /usr/lib/x86_64-linux-gnu/libGL.so.1 
+harness: beb4c18 (expected beb4c18) dirty=[]
+CHECK FAILED -> run 2 NOT started
+image_build_logs/instances/exec.eval.x86_64.6f2f77b8f7db4119f42649.a0da4a09ff2a375c4b14a7__latest/build_image.log:484:  Hash Sum mismatch
+image_build_logs/instances/exec.eval.x86_64.6f2f77b8f7db4119f42649.a0da4a09ff2a375c4b14a7__latest/build_image.log:508:  Hash Sum mismatch
+image_build_logs/instances/exec.eval.x86_64.6f2f77b8f7db4119f42649.a0da4a09ff2a375c4b14a7__latest/build_image.log:523:  Hash Sum mismatch
+image_build_logs/instances/exec.eval.x86_64.6f2f77b8f7db4119f42649.a0da4a09ff2a375c4b14a7__latest/build_image.log:544:2026-12-03 11:32:44,841 - INFO - E: Failed to fetch http://archive.ubuntu.com/ubuntu/dists/jammy/main/binary-amd64/by-hash/SHA256/712ee19b50fa5a5963b82b8dd00438f59ef1f088db8e3e042f4306d2b7c89c69  Hash Sum mismatch
+image_build_logs/instances/exec.eval.x86_64.6f2f77b8f7db4119f42649.a0da4a09ff2a375c4b14a7__latest/build_image.log:557:E: Failed to fetch http://archive.ubuntu.com/ubuntu/dists/jammy-updates/restricted/binary-amd64/by-hash/SHA256/b19ce2bfca58b5162d2093cb97e3733b0d75708bbe8b580a09c7736823cc5014  
+image_build_logs/instances/exec.eval.x86_64.6f2f77b8f7db4119f42649.a0da4a09ff2a375c4b14a7__latest/build_image.log:558:E: Failed to fetch http://archive.ubuntu.com/ubuntu/dists/jammy-updates/multiverse/binary-amd64/by-hash/SHA256/a2e805b45e13fe6df8e935ed7bd5a2f0ae98bb6b494dc8a684685f2f4be7a003  Hash Sum mismatch
+image_build_logs/instances/exec.eval.x86_64.6f2f77b8f7db4119f42649.a0da4a09ff2a375c4b14a7__latest/build_image.log:571:E: Failed to fetch http://security.ubuntu.com/ubuntu/dists/jammy-security/main/binary-amd64/by-hash/SHA256/27fe901b92852f008588aca2d8f2c951f8a4d6f6a0881913e806b1f9edd300d4  Hash Sum mismatch
+image_build_logs/instances/exec.eval.x86_64.6f2f77b8f7db4119f42649.a0da4a09ff2a375c4b14a7__latest/build_image.log:584:E: Some index files failed to download. They have been ignored, or old ones used instead.
+image_build_logs/instances/exec.eval.x86_64.6f2f77b8f7db4119f42649.a0da4a09ff2a375c4b14a7__latest/build_image.log:586:2026-12-03 11:33:01,536 - INFO - + test -f /usr/lib/x86_64-linux-gnu/libGL.so.1
+image_build_logs/instances/exec.eval.x86_64.6f2f77b8f7db4119f42649.c978816f8f5cc2db2ecb24__latest/build_image.log:22:apt-get update && apt-get install -y libgl1
+image_build_logs/instances/exec.eval.x86_64.6f2f77b8f7db4119f42649.c978816f8f5cc2db2ecb24__latest/build_image.log:282:  Hash Sum mismatch
+image_build_logs/instances/exec.eval.x86_64.6f2f77b8f7db4119f42649.c978816f8f5cc2db2ecb24__latest/build_image.log:306:  Hash Sum mismatch
+image_build_logs/instances/exec.eval.x86_64.6f2f77b8f7db4119f42649.c978816f8f5cc2db2ecb24__latest/build_image.log:324:2026-12-03 10:50:39,018 - INFO - E: Failed to fetch http://archive.ubuntu.com/ubuntu/dists/jammy/main/binary-amd64/by-hash/SHA256/712ee19b50fa5a5963b82b8dd00438f59ef1f088db8e3e042f4306d2b7c89c69  Hash Sum mismatch
+image_build_logs/instances/exec.eval.x86_64.6f2f77b8f7db4119f42649.c978816f8f5cc2db2ecb24__latest/build_image.log:337:E: Failed to fetch http://security.ubuntu.com/ubuntu/dists/jammy-security/universe/binary-amd64/by-hash/SHA256/bfbbc4bf2c2393012399a9a211c1c6824ee257e97952a93ff60b7953726581a2  Hash Sum mismatch
+image_build_logs/instances/exec.eval.x86_64.6f2f77b8f7db4119f42649.c978816f8f5cc2db2ecb24__latest/build_image.log:350:E: Some index files failed to download. They have been ignored, or old ones used instead.

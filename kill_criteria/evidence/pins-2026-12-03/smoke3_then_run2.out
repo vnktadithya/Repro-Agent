@@ -1,0 +1,31 @@
+nohup: ignoring input
+Instances with errors: 0
+Instances still running: 0
+Still existing images: 1
+Report written to evaluation_results/gold.pins-smoke-3.json
+exit=0
+2026-12-03T10:56:07+00:00
+pyvista pre-fix summary: NO SUMMARY LINE
+image: vtk 9.2.6 ls: cannot access '/usr/lib/x86_64-linux-gnu/libGL.so.1': No such file or directory 
+harness: 0ff02c1 dirty=[]
+CHECK FAILED -> run 2 NOT started
+2026-12-03 10:51:10,101 - INFO - Building wheels for collected packages: pyvista
+2026-12-03 10:51:10,103 - INFO - Building editable for pyvista (pyproject.toml): started
+2026-12-03 10:51:10,344 - INFO - Building editable for pyvista (pyproject.toml): finished with status 'done'
+2026-12-03 10:51:10,345 - INFO - Created wheel for pyvista: filename=pyvista-0.39.dev0-0.editable-py3-none-any.whl size=8653 sha256=f3a2ce89b35421fc8c9d07e0fe7b03ecc1933f4850d8729a203929d68f7d07d1
+  Stored in directory: /tmp/pip-ephem-wheel-cache-i54c7bm4/wheels/7d/66/67/70d1ee2124ccf21d601c352e25cdca10f611f7c8b3f9ffb9e4
+2026-12-03 10:51:10,347 - INFO - Successfully built pyvista
+2026-12-03 10:51:10,536 - INFO - Installing collected packages: vtk, pyvista
+2026-12-03 10:51:12,076 - INFO - 
+2026-12-03 10:51:12,091 - INFO - Successfully installed pyvista-0.39.dev0 vtk-9.2.6
+2026-12-03 10:51:12,091 - INFO - WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+2026-12-03 10:53:23,713 - INFO - ---> Removed intermediate container fca9e9659108
+2026-12-03 10:53:23,717 - INFO - ---> 7493ed8b4689
+2026-12-03 10:53:23,717 - INFO - Step 4/4 : WORKDIR /testbed/
+2026-12-03 10:53:23,717 - INFO - 
+2026-12-03 10:54:17,380 - INFO - ---> Running in 7175774df48a
+2026-12-03 10:54:59,640 - INFO - ---> Removed intermediate container 7175774df48a
+2026-12-03 10:54:59,645 - INFO - ---> 9fd409356268
+2026-12-03 10:54:59,649 - INFO - Successfully built 9fd409356268
+2026-12-03 10:54:59,682 - INFO - Successfully tagged exec.eval.x86_64.6f2f77b8f7db4119f42649.c978816f8f5cc2db2ecb24:latest
+2026-12-03 10:54:59,690 - INFO - Image built successfully!

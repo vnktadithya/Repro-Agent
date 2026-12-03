@@ -1,0 +1,10 @@
+== 1. first errors in the test run:
+348:ImportError: libXrender.so.1: cannot open shared object file: No such file or directory
+352:Traceback (most recent call last):
+421:ImportError: libXrender.so.1: cannot open shared object file: No such file or directory
+== 2. import pyvista inside the image (network off):
+  File "/testbed/pyvista/_vtk.py", line 524, in <module>
+    from vtkmodules.vtkRenderingOpenGL2 import (
+ImportError: libXrender.so.1: cannot open shared object file: No such file or directory
+== 3. every shared library the vtk modules need but cannot find:
+     70 	libXrender.so.1 => not found

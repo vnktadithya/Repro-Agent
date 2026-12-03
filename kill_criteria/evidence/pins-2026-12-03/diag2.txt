@@ -1,0 +1,65 @@
+Total instances: 3
+Instances completed: 0
+Mean coverage: 0
+Mean coverage delta: 0
+Instances resolved: 2
+Instances unresolved: 0
+Instances with errors: 1
+Instances still running: 0
+Still existing images: 2
+Report written to evaluation_results/gold.pins-smoke-2.json
+exit=0
+2026-12-03T10:42:05+00:00
+== pre-fix suite ran?
+pydicom__pydicom-1139          ========================= 3 failed, 38 passed in 1.22s =========================
+pydicom__pydicom-901           ============================== 5 failed in 0.79s ===============================
+pyvista__pyvista-4315          NO SUMMARY LINE
+== versions in image
+pydicom__pydicom-1139          pytest 6.0.0;pydicom__pydicom-901           pytest 6.0.0;pyvista__pyvista-4315          Run 'docker run --help' for more information
+================ pyvista__pyvista-4315
+-- run_instance.log tail:
+    container = start_container(exec_spec, client, logger, build_mode=build_mode)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/adithya/scratch/swt-bench/src/docker_build.py", line 756, in start_container
+    container = build_container(exec_spec, client, logger, exec_spec.rm_image, exec_spec.force_rebuild, build_mode)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/adithya/scratch/swt-bench/src/docker_build.py", line 724, in build_container
+    build_instance_image_from_exec_spec(exec_spec, force_rebuild, build_mode)
+  File "/home/adithya/scratch/swt-bench/src/docker_build.py", line 608, in build_instance_image_from_exec_spec
+    build_image(
+  File "/home/adithya/scratch/swt-bench/src/docker_build.py", line 177, in build_image
+    raise BuildImageError(image_name, str(e), logger) from e
+src.docker_build.BuildImageError: exec.eval.x86_64.6f2f77b8f7db4119f42649.c978816f8f5cc2db2ecb24:latest: The command '/bin/sh -c /bin/bash /root/setup_repo.sh' returned a non-zero code: 100
+Check (image_build_logs/instances/exec.eval.x86_64.6f2f77b8f7db4119f42649.c978816f8f5cc2db2ecb24__latest/build_image.log) for more information.
+
+2026-12-03 10:21:38,342 - WARNING - End of eval at 1796293298.342297
+-- instance build log tail (image_build_logs/instances/exec.eval.x86_64.6f2f77b8f7db4119f42649.c978816f8f5cc2db2ecb24__latest):
+2026-12-03 10:21:37,267 - INFO - Get:3 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libxml2 amd64 2.9.13+dfsg-1ubuntu0.14 [765 kB]
+2026-12-03 10:21:37,640 - INFO - Get:5 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libdrm2 amd64 2.4.113-2~ubuntu0.22.04.1 [38.1 kB]
+2026-12-03 10:21:37,662 - INFO - Fetched 50.6 MB in 1min 2s (819 kB/s)
+2026-12-03 10:21:37,662 - INFO - E: Failed to fetch http://archive.ubuntu.com/ubuntu/pool/main/i/icu/libicu70_70.1-2ubuntu1.1_amd64.deb  Hash Sum mismatch
+   Hashes of expected file:
+    - SHA512:04f3a011189247f7d3258fb67a4b0cd633f7a61312668fb6e19ba66864799334db7a9598acaf1ab79f3d086b72b1a5197a671a340567b1575a74e68353e838f0
+    - SHA256:562d511a7694027a19e95c718244f421fea6d6098d711704265871c7cfa3a1d7
+    - SHA1:8d1fbe608ba897e5292363fe2269f2f591694f5c [weak]
+    - MD5Sum:9a02efe3c45d155385255a9c3b814053 [weak]
+    - Filesize:10582758 [weak]
+   Hashes of received file:
+    - SHA512:e0d4fd5f8b1ce29e0513c03e9ad9156fb8547e66b352761127ded099e9eb095efcf616a681aecc1110dc7b25c777e324310bd8020670950e6f4dc317aaad057c
+    - SHA256:7112f01b6e503b410627c09da00e1262dc76835f2d4703f89be65ee0baa0ce60
+    - SHA1:88b3e1b9bb368ae03ab8def2cab10951b5deff8f [weak]
+    - MD5Sum:1aae7f54f7489a6adac9b6732131c245 [weak]
+    - Filesize:10582758 [weak]
+   Last modification reported: Tue, 01 Dec 2026 03:14:15 +0000
+E: Unable to fetch some archives, maybe run apt-get update or try with --fix-missing?
+2026-12-03 10:21:38,128 - INFO - ---> Removed intermediate container 2fdd41543b79
+2026-12-03 10:21:38,137 - ERROR - docker.errors.BuildError during exec.eval.x86_64.6f2f77b8f7db4119f42649.c978816f8f5cc2db2ecb24:latest: The command '/bin/sh -c /bin/bash /root/setup_repo.sh' returned a non-zero code: 100
+-- env build log tail:
+2026-12-03 08:36:48,486 - INFO - Step 6/6 : RUN echo "source /opt/miniconda3/etc/profile.d/conda.sh && conda activate testbed" > /root/.bashrc
+2026-12-03 08:36:48,486 - INFO - 
+2026-12-03 08:36:48,731 - INFO - ---> Running in b0002fb239c6
+2026-12-03 08:36:58,760 - INFO - ---> Removed intermediate container b0002fb239c6
+2026-12-03 08:36:58,760 - INFO - ---> e75eeaa79ee2
+2026-12-03 08:36:58,788 - INFO - Successfully built e75eeaa79ee2
+2026-12-03 08:36:58,811 - INFO - Successfully tagged exec.env.x86_64.6f2f77b8f7db4119f42649:latest
+2026-12-03 08:36:58,817 - INFO - Image built successfully!

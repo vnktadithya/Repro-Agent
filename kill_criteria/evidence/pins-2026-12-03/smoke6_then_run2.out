@@ -1,0 +1,26 @@
+nohup: ignoring input
+Instances with errors: 0
+Instances still running: 0
+Still existing images: 1
+Report written to evaluation_results/gold.pins-smoke-6.json
+exit=0
+2026-12-03T12:03:43+00:00
+errors=0 line: 1 | pyvista pre-fix summary: =================== 1 failed, 114 passed, 1 skipped in 2.77s ===================
+image []: docker: invalid reference format  Run 'docker run --help' for more information 
+harness: 42cea99 (expected 42cea99) dirty=[]
+CHECK FAILED -> run 2 NOT started
+image_build_logs/instances/exec.eval.x86_64.6f2f77b8f7db4119f42649.f4b10b34dd07c7604f76d7__latest/build_image.log:295:2026-12-03 11:58:24,830 - INFO - Get:24 https://archive.ubuntu.com/ubuntu jammy/main amd64 libxcb-xfixes0 amd64 1.14-3ubuntu3 [9996 B]
+image_build_logs/instances/exec.eval.x86_64.6f2f77b8f7db4119f42649.f4b10b34dd07c7604f76d7__latest/build_image.log:296:2026-12-03 11:58:24,830 - INFO - Get:25 https://archive.ubuntu.com/ubuntu jammy/main amd64 libxfixes3 amd64 1:6.0.0-1 [11.7 kB]
+image_build_logs/instances/exec.eval.x86_64.6f2f77b8f7db4119f42649.f4b10b34dd07c7604f76d7__latest/build_image.log:297:2026-12-03 11:58:25,011 - INFO - Get:26 https://archive.ubuntu.com/ubuntu jammy/main amd64 libxshmfence1 amd64 1.3-1build4 [5394 B]
+image_build_logs/instances/exec.eval.x86_64.6f2f77b8f7db4119f42649.f4b10b34dd07c7604f76d7__latest/build_image.log:298:2026-12-03 11:58:25,189 - INFO - Get:27 https://archive.ubuntu.com/ubuntu jammy/main amd64 libxxf86vm1 amd64 1:1.1.4-1build3 [10.4 kB]
+image_build_logs/instances/exec.eval.x86_64.6f2f77b8f7db4119f42649.f4b10b34dd07c7604f76d7__latest/build_image.log:299:2026-12-03 11:58:25,190 - INFO - Get:28 https://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libglx-mesa0 amd64 23.2.1-1ubuntu3.1~22.04.4 [158 kB]
+image_build_logs/instances/exec.eval.x86_64.6f2f77b8f7db4119f42649.f4b10b34dd07c7604f76d7__latest/build_image.log:300:2026-12-03 11:58:25,199 - INFO - Get:29 https://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libxrender1 amd64 1:0.9.10-1ubuntu0.22.04.1 [19.8 kB]
+image_build_logs/instances/exec.eval.x86_64.6f2f77b8f7db4119f42649.f4b10b34dd07c7604f76d7__latest/build_image.log:301:2026-12-03 11:58:25,200 - INFO - Get:30 https://archive.ubuntu.com/ubuntu jammy/main amd64 libglvnd0 amd64 1.4.0-1 [73.6 kB]
+image_build_logs/instances/exec.eval.x86_64.6f2f77b8f7db4119f42649.f4b10b34dd07c7604f76d7__latest/build_image.log:302:2026-12-03 11:58:25,205 - INFO - Get:31 https://archive.ubuntu.com/ubuntu jammy/main amd64 libglx0 amd64 1.4.0-1 [41.0 kB]
+image_build_logs/instances/exec.eval.x86_64.6f2f77b8f7db4119f42649.f4b10b34dd07c7604f76d7__latest/build_image.log:303:2026-12-03 11:58:25,210 - INFO - Get:32 https://archive.ubuntu.com/ubuntu jammy/main amd64 libgl1 amd64 1.4.0-1 [110 kB]
+image_build_logs/instances/exec.eval.x86_64.6f2f77b8f7db4119f42649.f4b10b34dd07c7604f76d7__latest/build_image.log:416:2026-12-03 11:58:31,024 - INFO - Setting up libxrender1:amd64 (1:0.9.10-1ubuntu0.22.04.1) ...
+image_build_logs/instances/exec.eval.x86_64.6f2f77b8f7db4119f42649.f4b10b34dd07c7604f76d7__latest/build_image.log:440:2026-12-03 11:58:32,043 - INFO - Setting up libgl1-mesa-dri:amd64 (23.2.1-1ubuntu3.1~22.04.4) ...
+image_build_logs/instances/exec.eval.x86_64.6f2f77b8f7db4119f42649.f4b10b34dd07c7604f76d7__latest/build_image.log:443:2026-12-03 11:58:32,157 - INFO - Setting up libgl1:amd64 (1.4.0-1) ...
+image_build_logs/instances/exec.eval.x86_64.6f2f77b8f7db4119f42649.f4b10b34dd07c7604f76d7__latest/build_image.log:446:+ test -f /usr/lib/x86_64-linux-gnu/libGL.so.1
+image_build_logs/instances/exec.eval.x86_64.6f2f77b8f7db4119f42649.f4b10b34dd07c7604f76d7__latest/build_image.log:447:+ test -f /usr/lib/x86_64-linux-gnu/libXrender.so.1
+image_build_logs/instances/exec.eval.x86_64.6f2f77b8f7db4119f42649.f4b10b34dd07c7604f76d7__latest/build_image.log:495:2026-12-03 11:58:58,371 - INFO - WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
