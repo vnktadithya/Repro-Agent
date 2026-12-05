@@ -1,0 +1,90 @@
+{
+  "dev": [
+    {
+      "repo": "alpha/alpha",
+      "instance_id": "alpha__alpha-1",
+      "base_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa1",
+      "patch": "diff --git a/alpha/core.py b/alpha/core.py\n",
+      "test_patch": "diff --git a/tests/test_core.py b/tests/test_core.py\n",
+      "problem_statement": "Calling alpha.load() on an empty file raises KeyError.",
+      "hints_text": "The fix is to return an empty dict in load().",
+      "created_at": "2021-03-04T05:06:07Z",
+      "version": "1.0",
+      "FAIL_TO_PASS": "[\"tests/test_core.py::test_load_empty\"]",
+      "PASS_TO_PASS": "[\"tests/test_core.py::test_load\", \"tests/test_core.py::test_dump\"]",
+      "environment_setup_commit": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee1"
+    },
+    {
+      "repo": "alpha/alpha",
+      "instance_id": "alpha__alpha-2",
+      "base_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa2",
+      "patch": "diff --git a/alpha/io.py b/alpha/io.py\n",
+      "test_patch": "diff --git a/tests/test_io.py b/tests/test_io.py\n",
+      "problem_statement": "alpha.save() drops the trailing newline.",
+      "hints_text": "",
+      "created_at": "2021-05-06T07:08:09Z",
+      "version": "1.1",
+      "FAIL_TO_PASS": "[\"tests/test_io.py::test_save_newline\"]",
+      "PASS_TO_PASS": "[]",
+      "environment_setup_commit": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee2"
+    },
+    {
+      "repo": "beta/beta",
+      "instance_id": "beta__beta-1",
+      "base_commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb1",
+      "patch": "diff --git a/beta/parse.py b/beta/parse.py\n",
+      "test_patch": "diff --git a/tests/test_parse.py b/tests/test_parse.py\n",
+      "problem_statement": "beta.parse('') hangs forever.",
+      "hints_text": "Loop condition never ends on empty input.",
+      "created_at": "2022-01-02T03:04:05Z",
+      "version": "0.9",
+      "FAIL_TO_PASS": "[\"tests/test_parse.py::test_empty\", \"tests/test_parse.py::test_blank\"]",
+      "PASS_TO_PASS": "[\"tests/test_parse.py::test_basic\"]",
+      "environment_setup_commit": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee3"
+    }
+  ],
+  "test": [
+    {
+      "repo": "gamma/gamma",
+      "instance_id": "gamma__gamma-1",
+      "base_commit": "ccccccccccccccccccccccccccccccccccccccc1",
+      "patch": "diff --git a/gamma/a.py b/gamma/a.py\n",
+      "test_patch": "diff --git a/tests/test_a.py b/tests/test_a.py\n",
+      "problem_statement": "gamma.a() returns None for negative input.",
+      "hints_text": "",
+      "created_at": "2020-01-01T00:00:00Z",
+      "version": "2.0",
+      "FAIL_TO_PASS": "[\"tests/test_a.py::test_negative\"]",
+      "PASS_TO_PASS": "[\"tests/test_a.py::test_positive\"]",
+      "environment_setup_commit": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee4"
+    },
+    {
+      "repo": "gamma/gamma",
+      "instance_id": "gamma__gamma-2",
+      "base_commit": "ccccccccccccccccccccccccccccccccccccccc2",
+      "patch": "diff --git a/gamma/b.py b/gamma/b.py\n",
+      "test_patch": "diff --git a/tests/test_b.py b/tests/test_b.py\n",
+      "problem_statement": "gamma.b() crashes on unicode names.",
+      "hints_text": "Encode before hashing.",
+      "created_at": "2020-02-02T00:00:00Z",
+      "version": "2.0",
+      "FAIL_TO_PASS": "[\"tests/test_b.py::test_unicode\"]",
+      "PASS_TO_PASS": "[]",
+      "environment_setup_commit": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee4"
+    },
+    {
+      "repo": "delta/delta",
+      "instance_id": "delta__delta-1",
+      "base_commit": "ddddddddddddddddddddddddddddddddddddddd1",
+      "patch": "diff --git a/delta/x.py b/delta/x.py\n",
+      "test_patch": "diff --git a/tests/test_x.py b/tests/test_x.py\n",
+      "problem_statement": "delta.x() is slow.",
+      "hints_text": "",
+      "created_at": "2020-03-03T00:00:00Z",
+      "version": "3.0",
+      "FAIL_TO_PASS": "[\"tests/test_x.py::test_speed\"]",
+      "PASS_TO_PASS": "[]",
+      "environment_setup_commit": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee5"
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+2026-12-04T05:14:12+00:00
+<frozen runpy>:128: RuntimeWarning: 'src.main' found in sys.modules after import of package 'src', but prior to execution of 'src.main'; this may result in unpredictable behaviour
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Using gold tests - ignoring predictions_path
+Running 11 unevaluated instances...
+Found 11 existing instance images. Will reuse them.
+Running 11 instances...
+  0%|          | 0/11 [00:00<?, ?it/s]  9%|▉         | 1/11 [02:57<29:38, 177.87s/it] 18%|█▊        | 2/11 [05:37<25:20, 168.97s/it] 27%|██▋       | 3/11 [08:24<22:25, 168.18s/it] 36%|███▋      | 4/11 [11:33<20:12, 173.28s/it] 45%|████▌     | 5/11 [16:03<19:15, 192.61s/it] 55%|█████▍    | 6/11 [19:52<16:33, 198.71s/it] 64%|██████▎   | 7/11 [23:20<13:20, 200.10s/it] 73%|███████▎  | 8/11 [26:01<09:45, 195.14s/it]Base image exec.base.x86_64:latest already exists, skipping build.
+Env image exec.env.x86_64.f97a5a4b12f9c02e044ef3:latest already exists, skipping build.
+Base image exec.base.x86_64:latest already exists, skipping build.
+Env image exec.env.x86_64.f97a5a4b12f9c02e044ef3:latest already exists, skipping build.
+Base image exec.base.x86_64:latest already exists, skipping build.
+Env image exec.env.x86_64.f97a5a4b12f9c02e044ef3:latest already exists, skipping build.
+Base image exec.base.x86_64:latest already exists, skipping build.
+Env image exec.env.x86_64.f97a5a4b12f9c02e044ef3:latest already exists, skipping build.
+Base image exec.base.x86_64:latest already exists, skipping build.
+Env image exec.env.x86_64.f97a5a4b12f9c02e044ef3:latest already exists, skipping build.
+Base image exec.base.x86_64:latest already exists, skipping build.
+Env image exec.env.x86_64.f97a5a4b12f9c02e044ef3:latest already exists, skipping build.
+Base image exec.base.x86_64:latest already exists, skipping build.
+Env image exec.env.x86_64.f97a5a4b12f9c02e044ef3:latest already exists, skipping build.
+Base image exec.base.x86_64:latest already exists, skipping build.
+Env image exec.env.x86_64.f97a5a4b12f9c02e044ef3:latest already exists, skipping build.
+Base image exec.base.x86_64:latest already exists, skipping build.
+Env image exec.env.x86_64.f97a5a4b12f9c02e044ef3:latest already exists, skipping build.
+Base image exec.base.x86_64:latest already exists, skipping build.
+Env image exec.env.x86_64.f97a5a4b12f9c02e044ef3:latest already exists, skipping build.
+Base image exec.base.x86_64:latest already exists, skipping build.
+Env image exec.env.x86_64.f97a5a4b12f9c02e044ef3:latest already exists, skipping build.
+Base image exec.base.x86_64:latest already exists, skipping build.
+Env image exec.env.x86_64.f97a5a4b12f9c02e044ef3:latest already exists, skipping build.
+Base image exec.base.x86_64:latest already exists, skipping build.
+Env image exec.env.x86_64.f97a5a4b12f9c02e044ef3:latest already exists, skipping build.
+Base image exec.base.x86_64:latest already exists, skipping build.
+Env image exec.env.x86_64.f97a5a4b12f9c02e044ef3:latest already exists, skipping build.
+Base image exec.base.x86_64:latest already exists, skipping build.
+Env image exec.env.x86_64.f97a5a4b12f9c02e044ef3:latest already exists, skipping build.
+Base image exec.base.x86_64:latest already exists, skipping build.
+Env image exec.env.x86_64.f97a5a4b12f9c02e044ef3:latest already exists, skipping build.
+Base image exec.base.x86_64:latest already exists, skipping build.
+Env image exec.env.x86_64.f97a5a4b12f9c02e044ef3:latest already exists, skipping build.
+Base image exec.base.x86_64:latest already exists, skipping build.
+Env image exec.env.x86_64.f97a5a4b12f9c02e044ef3:latest already exists, skipping build.
+Base image exec.base.x86_64:latest already exists, skipping build.
+Env image exec.env.x86_64.f97a5a4b12f9c02e044ef3:latest already exists, skipping build.
+Base image exec.base.x86_64:latest already exists, skipping build.
+Env image exec.env.x86_64.f97a5a4b12f9c02e044ef3:latest already exists, skipping build.
+Base image exec.base.x86_64:latest already exists, skipping build.
+Env image exec.env.x86_64.f97a5a4b12f9c02e044ef3:latest already exists, skipping build.
+Base image exec.base.x86_64:latest already exists, skipping build.
+Env image exec.env.x86_64.f97a5a4b12f9c02e044ef3:latest already exists, skipping build.
+Base image exec.base.x86_64:latest already exists, skipping build.
+Env image exec.env.x86_64.f97a5a4b12f9c02e044ef3:latest already exists, skipping build.
+Base image exec.base.x86_64:latest already exists, skipping build.
+Env image exec.env.x86_64.f97a5a4b12f9c02e044ef3:latest already exists, skipping build.
+Base image exec.base.x86_64:latest already exists, skipping build.
+Env image exec.env.x86_64.f97a5a4b12f9c02e044ef3:latest already exists, skipping build.
+Base image exec.base.x86_64:latest already exists, skipping build.
+Env image exec.env.x86_64.f97a5a4b12f9c02e044ef3:latest already exists, skipping build.
+Base image exec.base.x86_64:latest already exists, skipping build.
+Env image exec.env.x86_64.f97a5a4b12f9c02e044ef3:latest already exists, skipping build.
+Base image exec.base.x86_64:latest already exists, skipping build.
+Env image exec.env.x86_64.f97a5a4b12f9c02e044ef3:latest already exists, skipping build.
+Base image exec.base.x86_64:latest already exists, skipping build.
+Env image exec.env.x86_64.f97a5a4b12f9c02e044ef3:latest already exists, skipping build.
+Base image exec.base.x86_64:latest already exists, skipping build.
+Env image exec.env.x86_64.f97a5a4b12f9c02e044ef3:latest already exists, skipping build.
+Base image exec.base.x86_64:latest already exists, skipping build.
+Env image exec.env.x86_64.6f2f77b8f7db4119f42649:latest already exists, skipping build.
+Base image exec.base.x86_64:latest already exists, skipping build.
+Env image exec.env.x86_64.6f2f77b8f7db4119f42649:latest already exists, skipping build.
+Base image exec.base.x86_64:latest already exists, skipping build.
+Env image exec.env.x86_64.6f2f77b8f7db4119f42649:latest already exists, skipping build.
+Base image exec.base.x86_64:latest already exists, skipping build.
+Env image exec.env.x86_64.6f2f77b8f7db4119f42649:latest already exists, skipping build.
+Base image exec.base.x86_64:latest already exists, skipping build.
+Env image exec.env.x86_64.6f2f77b8f7db4119f42649:latest already exists, skipping build.
+Base image exec.base.x86_64:latest already exists, skipping build.
+Env image exec.env.x86_64.6f2f77b8f7db4119f42649:latest already exists, skipping build.
+Base image exec.base.x86_64:latest already exists, skipping build.
+Env image exec.env.x86_64.93dafcac62d462dd5b1015:latest already exists, skipping build.
+Base image exec.base.x86_64:latest already exists, skipping build.
+Env image exec.env.x86_64.93dafcac62d462dd5b1015:latest already exists, skipping build.
+Base image exec.base.x86_64:latest already exists, skipping build.
+Env image exec.env.x86_64.93dafcac62d462dd5b1015:latest already exists, skipping build.
+Base image exec.base.x86_64:latest already exists, skipping build.
+Env image exec.env.x86_64.93dafcac62d462dd5b1015:latest already exists, skipping build.
+Base image exec.base.x86_64:latest already exists, skipping build.
+Env image exec.env.x86_64.93dafcac62d462dd5b1015:latest already exists, skipping build.
+Base image exec.base.x86_64:latest already exists, skipping build.
+Env image exec.env.x86_64.93dafcac62d462dd5b1015:latest already exists, skipping build.
+Base image exec.base.x86_64:latest already exists, skipping build.
+Env image exec.env.x86_64.fd0b195107a722149d8df8:latest already exists, skipping build.
+Base image exec.base.x86_64:latest already exists, skipping build.
+Env image exec.env.x86_64.fd0b195107a722149d8df8:latest already exists, skipping build.
+Base image exec.base.x86_64:latest already exists, skipping build.
+Env image exec.env.x86_64.fd0b195107a722149d8df8:latest already exists, skipping build.
+Base image exec.base.x86_64:latest already exists, skipping build.
+Env image exec.env.x86_64.fd0b195107a722149d8df8:latest already exists, skipping build.
+Base image exec.base.x86_64:latest already exists, skipping build.
+Env image exec.env.x86_64.fd0b195107a722149d8df8:latest already exists, skipping build.
+Base image exec.base.x86_64:latest already exists, skipping build.
+Env image exec.env.x86_64.fd0b195107a722149d8df8:latest already exists, skipping build.
+Base image exec.base.x86_64:latest already exists, skipping build.
+Env image exec.env.x86_64.7d359513efaebd05e5efe0:latest already exists, skipping build.
+Base image exec.base.x86_64:latest already exists, skipping build.
+Env image exec.env.x86_64.7d359513efaebd05e5efe0:latest already exists, skipping build.
+Base image exec.base.x86_64:latest already exists, skipping build.
+Env image exec.env.x86_64.7d359513efaebd05e5efe0:latest already exists, skipping build.
+Base image exec.base.x86_64:latest already exists, skipping build.
+Env image exec.env.x86_64.7d359513efaebd05e5efe0:latest already exists, skipping build.
+Base image exec.base.x86_64:latest already exists, skipping build.
+Env image exec.env.x86_64.7d359513efaebd05e5efe0:latest already exists, skipping build. 82%|████████▏ | 9/11 [28:13<06:16, 188.14s/it] 91%|█████████ | 10/11 [30:15<03:01, 181.52s/it]100%|██████████| 11/11 [32:48<00:00, 178.94s/it]100%|██████████| 11/11 [32:48<00:00, 178.94s/it]
+
+Base image exec.base.x86_64:latest already exists, skipping build.
+Env image exec.env.x86_64.7d359513efaebd05e5efe0:latest already exists, skipping build.
+Base image exec.base.x86_64:latest already exists, skipping build.
+Env image exec.env.x86_64.c46025862656c4fff830cc:latest already exists, skipping build.
+Base image exec.base.x86_64:latest already exists, skipping build.
+Env image exec.env.x86_64.c46025862656c4fff830cc:latest already exists, skipping build.
+Base image exec.base.x86_64:latest already exists, skipping build.
+Env image exec.env.x86_64.c46025862656c4fff830cc:latest already exists, skipping build.
+Base image exec.base.x86_64:latest already exists, skipping build.
+Env image exec.env.x86_64.c46025862656c4fff830cc:latest already exists, skipping build.
+Base image exec.base.x86_64:latest already exists, skipping build.
+Env image exec.env.x86_64.c46025862656c4fff830cc:latest already exists, skipping build.
+Base image exec.base.x86_64:latest already exists, skipping build.
+Env image exec.env.x86_64.c46025862656c4fff830cc:latest already exists, skipping build.
+Base image exec.base.x86_64:latest already exists, skipping build.
+Env image exec.env.x86_64.fd0b195107a722149d8df8:latest already exists, skipping build.
+Base image exec.base.x86_64:latest already exists, skipping build.
+Env image exec.env.x86_64.fd0b195107a722149d8df8:latest already exists, skipping build.
+Base image exec.base.x86_64:latest already exists, skipping build.
+Env image exec.env.x86_64.fd0b195107a722149d8df8:latest already exists, skipping build.
+Base image exec.base.x86_64:latest already exists, skipping build.
+Env image exec.env.x86_64.fd0b195107a722149d8df8:latest already exists, skipping build.
+Base image exec.base.x86_64:latest already exists, skipping build.
+Env image exec.env.x86_64.fd0b195107a722149d8df8:latest already exists, skipping build.
+Base image exec.base.x86_64:latest already exists, skipping build.
+Env image exec.env.x86_64.fd0b195107a722149d8df8:latest already exists, skipping build.
+All instances run.
+Cleaning cached images...
+Removed 0 images.
+  0%|          | 0/11 [00:00<?, ?it/s] 27%|██▋       | 3/11 [00:00<00:00, 27.96it/s] 73%|███████▎  | 8/11 [00:00<00:00, 34.71it/s]100%|██████████| 11/11 [00:00<00:00, 35.59it/s]
+Total instances: 11
+Instances completed: 0
+Mean coverage: 0.9967532467532467
+Mean coverage delta: 0.8235645933014354
+Instances resolved: 11
+Instances unresolved: 0
+Instances with errors: 0
+Instances still running: 0
+Still existing images: 11
+Report written to evaluation_results/gold.gold-dev23-cache11.json
+exit=0
+2026-12-04T05:50:15+00:00

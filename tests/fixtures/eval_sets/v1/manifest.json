@@ -1,0 +1,53 @@
+{
+  "version": "v1",
+  "datasets": {
+    "swe_bench_lite": {
+      "name": "fixture/SWE-bench_Lite",
+      "revision": "0000000000000000000000000000000000000000",
+      "dev_split": "dev",
+      "heldout_split": "test"
+    },
+    "swt_bench_lite_zsb": {
+      "name": "fixture/SWT-bench_Lite_zsb",
+      "revision": "1111111111111111111111111111111111111111",
+      "split": "test"
+    }
+  },
+  "filter": {
+    "file": "swt_filter_lite.txt",
+    "source": "fixture",
+    "sha256_raw_bytes": "defc002143cc94ff6ad907adfe7547819389afc67eb3e710788da06fa0038379"
+  },
+  "draw": {
+    "seed": 20261204,
+    "method": "fixture: dev20.txt here is hand-picked, not drawn"
+  },
+  "counts": {
+    "eligible": 3,
+    "dev": 2,
+    "unused_dev": 1,
+    "test_split": 3,
+    "filter_list": 1,
+    "heldout": 2
+  },
+  "unused_dev": [
+    "alpha__alpha-2"
+  ],
+  "id_files_sha256_normalized": {
+    "eligible_dev23.txt": "430084c03fc97b343aed03b32b192f48dfb08c2a92272d8bec6eff5bb84459c2",
+    "dev20.txt": "6dcde51cad00ee3d1fdd90fe62d90b308344649709c4aa02629e34529de91326",
+    "heldout.txt": "932dbabf779999b660f365ace2631c14c0e2e5dc420afaa4ceed3b38dc5a2396"
+  },
+  "gold_evidence": {
+    "harness_commit": "fixture",
+    "runs": [],
+    "files": []
+  },
+  "zsb_cross_check": {
+    "match": true,
+    "zsb_rows": 2,
+    "only_in_heldout": [],
+    "only_in_zsb": [],
+    "duplicated_in_zsb": []
+  }
+}

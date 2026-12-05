@@ -1,7 +1,7 @@
 ## Commands
 - To run any file in the repo, use `python -m <dotted-module-path>`. Ex: python -m mining.discover
 - To run tests, use `python -m pytest`
-- You are working on windows powershell. To activate the virtual environment, use `.\.venv\Scripts\activate`.
+- You are working in WSL in the folder `/mnt/c/Users/vnkta/Downloads/Github_Repos/Repro_Agent`. Activate virtual environment for every session using the command `source ~/venvs/repro-agent/bin/activate`. You are never allowed to use or modify the virtual environment present in windows `.venv`.
 
 ## Traps
 - The modules inside the `mining` directory are using relative imports. They fail if you run the script as `python mining/...`. So always runs the scripts using `python -m <dotted-module-path>`.
@@ -17,14 +17,17 @@
 - never read, print, log or commit `.env`
 - never delete or regenerate `mining/raw/`, and never re-fetch discovery pages.
 - when coding, always name the existing reference file you are using to replicate.
-- all the following components should be hand-written by me and you are strictly prohibited from writing them until I write them once and I explicitly say so. The components are the all the 5 checks present in `BUILDLOG.md`, the state, the discovery loop, and later the agent loop, retrieval, evals and security controls.
+- all the following components should be hand-written by me and you are strictly prohibited from writing them until I write them once and I explicitly say so. The components are the all the 5 checks present in `BUILDLOG.md`, the state, the discovery loop, and later the agent loop, retrieval, eval metrics and judge calibration, and security controls. The eval-set-loader and the seeded-draw in `evals` are not evaluation metrics. So, you can write them with my line-by-line review.
 - you are only allowed to write the second instance of a pattern that I had already hand-written.
 - don't refactor, rename or reformat the hand-written code without my approval
 - status names are fixed once agreed and nothing gets renamed.
 - the tests inside `tests` directory uses fixtures under `tests/fixtures` and make no network calls.
+- `evals/sets/v1` is frozen once committed. Never regenerate, modify or re-draw it. Any change is v2. The agent sees only the fields in `AGENT_FIELDS`. Everything else is hidden from the agent(ex: `GRADER_FIELDS`). Any field being added in future needs my approval. All the reasons for agent view are stated in `## 8. The eval that judges it` in `DESIGN.md`.
 
 ## Where things are defined
 - definitions 1-4 in `BUILDLOG.md` are the source of truth for: `pre-fix commit`, `patch split`, `valid instance` and  `“the suite runs”`.
+- `AGENT_FIELDS` in `evals/load.py` is the source of truth for agent view.
+- `evals/sets/<version>/manifest.json` records each set's provenance.
 - `.env` file contains secrets such as API keys, access tokens etc.
 - `mining/discover.py` fetch the PR's from github using GraphQL, save the data to `page_NNNN.json` file inside `mining/raw/`, check the candidates using `check_candidate()` and record the status in `state.json` inside `mining/raw/`.
 - `mining/candidate_check.py` decides the status of each PR. It's return values are `not_merged`, `no_closing_issue`, `multiple_issues`, `cross_repo_issue`, `files_truncated`, `no_test_file`, `no_source_file`, `candidate`.

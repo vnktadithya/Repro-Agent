@@ -1,0 +1,25 @@
+runs=['gold-dev23-2', 'gold-dev23-3'] dataset=princeton-nlp/SWE-bench_Lite@6ec7bb89 instances=23
+OK  marshmallow-code__marshmallow-1343     F2P=1   P2P=24   valid=Y/Y agree=Y other-test-diffs=0
+OK  marshmallow-code__marshmallow-1359     F2P=1   P2P=76   valid=Y/Y agree=Y other-test-diffs=0
+OK  pvlib__pvlib-python-1072               F2P=1   P2P=18   valid=Y/Y agree=Y other-test-diffs=0
+OK  pvlib__pvlib-python-1154               F2P=1   P2P=97   valid=Y/Y agree=Y other-test-diffs=0
+OK  pvlib__pvlib-python-1606               F2P=1   P2P=10   valid=Y/Y agree=Y other-test-diffs=0
+OK  pvlib__pvlib-python-1707               F2P=1   P2P=30   valid=Y/Y agree=Y other-test-diffs=0
+OK  pvlib__pvlib-python-1854               F2P=1   P2P=281  valid=Y/Y agree=Y other-test-diffs=0
+OK  pydicom__pydicom-1139                  F2P=3   P2P=38   valid=Y/Y agree=Y other-test-diffs=0
+OK  pydicom__pydicom-1256                  F2P=1   P2P=22   valid=Y/Y agree=Y other-test-diffs=0
+OK  pydicom__pydicom-1413                  F2P=3   P2P=301  valid=Y/Y agree=Y other-test-diffs=0
+OK  pydicom__pydicom-1694                  F2P=1   P2P=26   valid=Y/Y agree=Y other-test-diffs=0
+OK  pydicom__pydicom-901                   F2P=5   P2P=0    valid=Y/Y agree=Y other-test-diffs=0
+OK  pylint-dev__astroid-1196               F2P=2   P2P=24   valid=Y/Y agree=Y other-test-diffs=0
+OK  pylint-dev__astroid-1268               F2P=1   P2P=91   valid=Y/Y agree=Y other-test-diffs=0
+OK  pylint-dev__astroid-1333               F2P=1   P2P=46   valid=Y/Y agree=Y other-test-diffs=0
+OK  pylint-dev__astroid-1866               F2P=1   P2P=10   valid=Y/Y agree=Y other-test-diffs=0
+OK  pylint-dev__astroid-1978               F2P=1   P2P=12   valid=Y/Y agree=Y other-test-diffs=0
+OK  pyvista__pyvista-4315                  F2P=1   P2P=114  valid=Y/Y agree=Y other-test-diffs=0
+OK  sqlfluff__sqlfluff-1517                F2P=1   P2P=42   valid=Y/Y agree=Y other-test-diffs=0
+OK  sqlfluff__sqlfluff-1625                F2P=1   P2P=64   valid=Y/Y agree=Y other-test-diffs=0
+OK  sqlfluff__sqlfluff-1733                F2P=1   P2P=3    valid=Y/Y agree=Y other-test-diffs=0
+OK  sqlfluff__sqlfluff-1763                F2P=3   P2P=63   valid=Y/Y agree=Y other-test-diffs=0
+OK  sqlfluff__sqlfluff-2419                F2P=1   P2P=0    valid=Y/Y agree=Y other-test-diffs=0
+gold-valid in every run: 23/23 | listed-test statuses agree across runs: 23/23

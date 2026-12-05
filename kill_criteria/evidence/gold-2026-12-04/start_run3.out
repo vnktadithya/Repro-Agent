@@ -1,0 +1,6 @@
+nohup: ignoring input
+image: vtk 9.2.6 /usr/lib/x86_64-linux-gnu/libGL.so.1 /usr/lib/x86_64-linux-gnu/libXrender.so.1 
+harness: 42cea99 dirty=[]
+pin-load: ['numpy==1.19.2']
+stale run-3 outputs: []
+ALL CHECKS PASS -> starting gold-dev23-3 at 2026-12-03T13:54:23+00:00

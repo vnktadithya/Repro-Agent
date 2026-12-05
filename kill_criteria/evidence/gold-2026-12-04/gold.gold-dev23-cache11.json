@@ -1,0 +1,40 @@
+{
+    "total_instances": 11,
+    "completed_instances": 0,
+    "resolved_instances": 11,
+    "unresolved_instances": 0,
+    "error_instances": 0,
+    "Mean coverage": 0.9967532467532467,
+    "Mean coverage delta": 0.8235645933014354,
+    "unstopped_instances": 0,
+    "completed_ids": [],
+    "resolved_ids": [
+        "pvlib__pvlib-python-1072",
+        "pvlib__pvlib-python-1154",
+        "pvlib__pvlib-python-1606",
+        "pvlib__pvlib-python-1707",
+        "pvlib__pvlib-python-1854",
+        "pydicom__pydicom-1139",
+        "pydicom__pydicom-1256",
+        "pydicom__pydicom-1413",
+        "pydicom__pydicom-1694",
+        "pydicom__pydicom-901",
+        "pyvista__pyvista-4315"
+    ],
+    "unresolved_ids": [],
+    "error_ids": [],
+    "unstopped_containers": [],
+    "unremoved_images": [
+        "exec.eval.x86_64.6f2f77b8f7db4119f42649.f4b10b34dd07c7604f76d7:latest",
+        "exec.eval.x86_64.7d359513efaebd05e5efe0.9262562a8b27d5618eeafb:latest",
+        "exec.eval.x86_64.93dafcac62d462dd5b1015.37b2ab0b7f1c42e72804a1:latest",
+        "exec.eval.x86_64.c46025862656c4fff830cc.f80d543ab7efb1ea91c379:latest",
+        "exec.eval.x86_64.f97a5a4b12f9c02e044ef3.258dc2757a1caf8e46a8f7:latest",
+        "exec.eval.x86_64.f97a5a4b12f9c02e044ef3.3a47307042b0d78c3c8c28:latest",
+        "exec.eval.x86_64.f97a5a4b12f9c02e044ef3.9300887e0f10002624de78:latest",
+        "exec.eval.x86_64.f97a5a4b12f9c02e044ef3.a8462b2e8e948de87a30d4:latest",
+        "exec.eval.x86_64.f97a5a4b12f9c02e044ef3.acf9620342f2a4cab9ca82:latest",
+        "exec.eval.x86_64.fd0b195107a722149d8df8.8090667b17d3c9f7ca79ac:latest",
+        "exec.eval.x86_64.fd0b195107a722149d8df8.ec19ab39068fe83d18eee4:latest"
+    ]
+}

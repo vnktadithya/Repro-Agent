@@ -1,0 +1,13 @@
+runs=['gold-dev23-cache11', 'gold-dev23-2', 'gold-dev23-3'] dataset=princeton-nlp/SWE-bench_Lite@6ec7bb89 instances=11
+OK  pvlib__pvlib-python-1072               F2P=1   P2P=18   valid=Y/Y/Y agree=Y other-test-diffs=0
+OK  pvlib__pvlib-python-1154               F2P=1   P2P=97   valid=Y/Y/Y agree=Y other-test-diffs=0
+OK  pvlib__pvlib-python-1606               F2P=1   P2P=10   valid=Y/Y/Y agree=Y other-test-diffs=0
+OK  pvlib__pvlib-python-1707               F2P=1   P2P=30   valid=Y/Y/Y agree=Y other-test-diffs=0
+OK  pvlib__pvlib-python-1854               F2P=1   P2P=281  valid=Y/Y/Y agree=Y other-test-diffs=0
+OK  pydicom__pydicom-1139                  F2P=3   P2P=38   valid=Y/Y/Y agree=Y other-test-diffs=0
+OK  pydicom__pydicom-1256                  F2P=1   P2P=22   valid=Y/Y/Y agree=Y other-test-diffs=0
+OK  pydicom__pydicom-1413                  F2P=3   P2P=301  valid=Y/Y/Y agree=Y other-test-diffs=0
+OK  pydicom__pydicom-1694                  F2P=1   P2P=26   valid=Y/Y/Y agree=Y other-test-diffs=0
+OK  pydicom__pydicom-901                   F2P=5   P2P=0    valid=Y/Y/Y agree=Y other-test-diffs=0
+OK  pyvista__pyvista-4315                  F2P=1   P2P=114  valid=Y/Y/Y agree=Y other-test-diffs=0
+gold-valid in every run: 11/11 | listed-test statuses agree across runs: 11/11

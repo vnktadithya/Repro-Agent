@@ -1,0 +1,7 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+dev: 20 instances from princeton-nlp/SWE-bench_Lite@6ec7bb89b9342f664a54a6e0a6ea6501d3437cc2 split dev
+  dataset fields: ['FAIL_TO_PASS', 'PASS_TO_PASS', 'base_commit', 'created_at', 'environment_setup_commit', 'hints_text', 'instance_id', 'patch', 'problem_statement', 'repo', 'test_patch', 'version']
+heldout: 276 instances from princeton-nlp/SWE-bench_Lite@6ec7bb89b9342f664a54a6e0a6ea6501d3437cc2 split test
+  dataset fields: ['FAIL_TO_PASS', 'PASS_TO_PASS', 'base_commit', 'created_at', 'environment_setup_commit', 'hints_text', 'instance_id', 'patch', 'problem_statement', 'repo', 'test_patch', 'version']
+zsb cross-check (manifest): exact match (276 zsb rows)
+OK

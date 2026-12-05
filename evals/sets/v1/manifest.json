@@ -1,0 +1,76 @@
+{
+  "version": "v1",
+  "datasets": {
+    "swe_bench_lite": {
+      "name": "princeton-nlp/SWE-bench_Lite",
+      "revision": "6ec7bb89b9342f664a54a6e0a6ea6501d3437cc2",
+      "dev_split": "dev",
+      "heldout_split": "test"
+    },
+    "swt_bench_lite_zsb": {
+      "name": "nmuendler/SWT-bench_Lite_bm25_27k_zsb",
+      "revision": "2c5fc9dfb431b68aa72dd2083fc74ea9235eff20",
+      "split": "test"
+    }
+  },
+  "filter": {
+    "file": "swt_filter_lite.txt",
+    "source": "swt-bench dataset/filter_cases_lite.txt at be12d4c",
+    "sha256_raw_bytes": "d88e9ecfc5ab4f68cb961cea90bf54ddcd7d8af58b77c15e7def8a5b2fd00f2b"
+  },
+  "draw": {
+    "seed": 20261204,
+    "method": "key = sha256(f\"{seed}:{instance_id}\") as hex; sort eligible IDs by key ascending; keep the first 20"
+  },
+  "counts": {
+    "eligible": 23,
+    "dev": 20,
+    "unused_dev": 3,
+    "test_split": 300,
+    "filter_list": 24,
+    "heldout": 276
+  },
+  "unused_dev": [
+    "pvlib__pvlib-python-1707",
+    "pydicom__pydicom-1256",
+    "sqlfluff__sqlfluff-2419"
+  ],
+  "id_files_sha256_normalized": {
+    "eligible_dev23.txt": "a67fe3677fc9d533bfd9e972bc2a421f443b8df1f2e47dfc2b01bb96ef7fd2bd",
+    "dev20.txt": "d24683e76e9371b77d40681a62d61519a878eb0b7827a0a17f81ae6e6d2b13c7",
+    "heldout.txt": "cdf9a6e88703740d262a8a4b2870fce1ccfca7aeba9474744ab17ecac36a6dcd"
+  },
+  "gold_evidence": {
+    "harness_commit": "42cea99",
+    "harness_upstream": "logic-star-ai/swt-bench be12d4c",
+    "harness_patch": "kill_criteria/pins/swt-bench_be12d4c_dev23-pins.patch",
+    "harness_tree": "0e9905c6d8dbd08e491f7b90641719dea2e9582d",
+    "runs": [
+      "gold-dev23-2",
+      "gold-dev23-3",
+      "gold-dev23-cache11"
+    ],
+    "files": [
+      "kill_criteria/evidence/gold-2026-12-04/gold_check_r2r3.txt",
+      "kill_criteria/evidence/gold-2026-12-04/gold_check_cache11_r2r3.txt",
+      "kill_criteria/evidence/gold-2026-12-04/gold.gold-dev23-2.json",
+      "kill_criteria/evidence/gold-2026-12-04/gold.gold-dev23-3.json",
+      "kill_criteria/evidence/gold-2026-12-04/gold.gold-dev23-cache11.json",
+      "kill_criteria/evidence/gold-2026-12-04/gold-dev23-2.log",
+      "kill_criteria/evidence/gold-2026-12-04/gold-dev23-3.log",
+      "kill_criteria/evidence/gold-2026-12-04/gold-dev23-cache11.log",
+      "kill_criteria/evidence/gold-2026-12-04/check_run2.txt",
+      "kill_criteria/evidence/gold-2026-12-04/check_run3.txt",
+      "kill_criteria/evidence/gold-2026-12-04/check_run_cache11.txt",
+      "kill_criteria/evidence/gold-2026-12-04/gold_check.py",
+      "kill_criteria/evidence/gold-2026-12-04/check_run.py"
+    ]
+  },
+  "zsb_cross_check": {
+    "match": true,
+    "zsb_rows": 276,
+    "only_in_heldout": [],
+    "only_in_zsb": [],
+    "duplicated_in_zsb": []
+  }
+}

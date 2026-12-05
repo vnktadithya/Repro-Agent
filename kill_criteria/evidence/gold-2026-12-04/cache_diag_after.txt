@@ -1,0 +1,25 @@
+instance                             gold_pre                gold_post               base_pre                base_post               (mtime UTC, S=summary line, N=none, n=#directive dirs)
+marshmallow-code__marshmallow-1343   11-30 14:39 S n=1       11-30 14:39 S n=1       11-30 14:40 S n=1       11-30 14:40 S n=1     
+marshmallow-code__marshmallow-1359   12-01 14:20 S n=1       12-01 14:20 S n=1       12-01 14:21 S n=1       12-01 14:21 S n=1     
+pvlib__pvlib-python-1072             12-04 05:21 S n=1       12-04 05:21 S n=1       12-04 05:21 S n=1       12-04 05:22 S n=1     
+pvlib__pvlib-python-1154             12-04 05:30 S n=1       12-04 05:31 S n=1       12-04 05:32 S n=1       12-04 05:32 S n=1     
+pvlib__pvlib-python-1606             12-04 05:23 S n=1       12-04 05:24 S n=1       12-04 05:24 S n=1       12-04 05:25 S n=1     
+pvlib__pvlib-python-1707             12-04 05:18 S n=1       12-04 05:18 S n=1       12-04 05:19 S n=1       12-04 05:19 S n=1     
+pvlib__pvlib-python-1854             12-04 05:26 S n=1       12-04 05:27 S n=1       12-04 05:27 S n=1       12-04 05:28 S n=1     
+pydicom__pydicom-1139                12-04 05:45 S n=1       12-04 05:46 S n=1       12-04 05:46 S n=1       12-04 05:46 S n=1     
+pydicom__pydicom-1256                12-04 05:48 S n=1       12-04 05:48 S n=1       12-04 05:49 S n=1       12-04 05:49 S n=1     
+pydicom__pydicom-1413                12-04 05:41 S n=1       12-04 05:41 S n=1       12-04 05:42 S n=1       12-04 05:42 S n=1     
+pydicom__pydicom-1694                12-04 05:38 S n=1       12-04 05:39 S n=1       12-04 05:39 S n=1       12-04 05:40 S n=1     
+pydicom__pydicom-901                 12-04 05:43 S n=1       12-04 05:44 S n=1       12-04 05:44 S n=1       12-04 05:44 S n=1     
+pylint-dev__astroid-1196             12-01 15:08 S n=1       12-01 15:08 S n=1       12-01 15:09 S n=1       12-01 15:10 S n=1     
+pylint-dev__astroid-1268             12-01 15:15 S n=1       12-01 15:16 S n=1       12-01 15:16 S n=1       12-01 15:17 S n=1     
+pylint-dev__astroid-1333             12-01 15:03 S n=1       12-01 15:04 S n=1       12-01 15:06 S n=1       12-01 15:06 S n=1     
+pylint-dev__astroid-1866             12-03 08:26 S n=1       12-03 08:26 S n=1       12-03 08:27 S n=1       12-03 08:27 S n=1     
+pylint-dev__astroid-1978             12-03 08:23 S n=1       12-03 08:24 S n=1       12-03 08:24 S n=1       12-03 08:25 S n=1     
+pyvista__pyvista-4315                12-04 05:35 S n=1       12-04 05:35 S n=1       12-04 05:36 S n=1       12-04 05:36 S n=1     
+sqlfluff__sqlfluff-1517              12-03 08:05 S n=1       12-03 08:06 S n=1       12-03 08:06 S n=1       12-03 08:07 S n=1     
+sqlfluff__sqlfluff-1625              12-03 12:20 S n=1       12-03 12:21 S n=1       12-03 12:21 S n=1       12-03 12:22 S n=1     
+sqlfluff__sqlfluff-1733              12-03 12:26 S n=1       12-03 12:26 S n=1       12-03 12:26 N n=1       12-03 12:27 N n=1     
+sqlfluff__sqlfluff-1763              12-03 12:30 S n=1       12-03 12:31 S n=1       12-03 12:31 S n=1       12-03 12:32 S n=1     
+sqlfluff__sqlfluff-2419              12-03 07:56 S n=1       12-03 07:56 S n=1       12-03 07:56 S n=1       12-03 07:57 S n=1     
+instances with cache dirs: 23
