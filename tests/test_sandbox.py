@@ -1,7 +1,8 @@
 import pytest
 import math
 import dataclasses
-from repro_agent.sandbox import Limits
+import re
+from repro_agent.sandbox import Limits, RunResult, new_container_name
 
 VALID = dict(
     memory_bytes=256 * 1024 * 1024,
@@ -9,6 +10,19 @@ VALID = dict(
     cpus=1.0,
     timeout_s=30.0,
     output_cap_bytes=64 * 1024,
+)
+
+RUNRESULT_FIELDS = dict(
+    image="image-1",
+    limits=Limits(**VALID),
+    container_name="container-1",
+    exit_code=1,
+    timed_out=False,
+    oom_killed=True,
+    duration_s=10.5,
+    output=b"hello",
+    output_bytes_total=128,
+    truncated=False
 )
 
 test_cases = [
@@ -52,10 +66,23 @@ def test_bad_values_for_sandbox_limits(field, value, expected_error):
 def test_acceptable_values_for_sandbox_limits_fields(field, value):
     kwargs = {**VALID, field: value}
     limits = Limits(**kwargs)
-    assert getattr(limits, field) == value, f"Value {value} for field {field} is not acceptable"
+    assert getattr(limits, field) == value, f"Value {value} for field {field} is not stored differently as {getattr(limits, field)}"
 
 def test_limits_class_is_frozen_after_building_once():
     limits = Limits(**VALID)
     with pytest.raises(dataclasses.FrozenInstanceError):
-        limits.pids = 32
+        limits.pids = 32    # type: ignore
 
+def test_run_result_class_is_frozen_after_building_once():
+    run_result = RunResult(**RUNRESULT_FIELDS)
+    with pytest.raises(dataclasses.FrozenInstanceError):
+        run_result.oom_killed = False   # type: ignore
+
+def test_container_name_matches_naming_convention():
+    container = new_container_name()
+    assert re.fullmatch(r"repro-[0-9a-f]{12}", container), "The container didn't match the naming convention"
+
+def test_different_run_result_calls_gives_different_names():
+    container_1 = new_container_name()
+    container_2 = new_container_name()
+    assert container_1 != container_2, "The two container names are constants"
