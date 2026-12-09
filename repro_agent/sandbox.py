@@ -1,8 +1,8 @@
-"""run one command in a fresh isolated container, inspect the result and remove the container at the end.
+"""Run one command in a fresh isolated container, inspect the result and remove the container at the end.
 
-The security controls(non-root user, caps dropped, network off, no-new-privileges) are fixed by the sandbox.
+The security controls (non-root user, caps dropped, network off, no-new-privileges) are fixed by the sandbox.
 The sandbox knows nothing about the repo or the code it is going to run.
-The caller hands over the image, commands, stdin and limits to the sandbox
+The caller hands over the image, commands, stdin and limits to the sandbox.
 """
 
 import math
@@ -13,8 +13,9 @@ CONTAINER_USER = "1000:1000"
 LABEL = "repro-agent=1"
 NAME_PREFIX = "repro-"
 
-def new_container_name():
+def new_container_name()-> str:
     return NAME_PREFIX + uuid.uuid4().hex[:12]
+
 
 @dataclass(frozen=True)
 class Limits:
@@ -23,7 +24,7 @@ class Limits:
     cpus: float
     timeout_s: float
     output_cap_bytes: int
-        
+
     def __post_init__(self):
 
         int_fields = ("memory_bytes", "pids", "output_cap_bytes")
@@ -45,7 +46,7 @@ class Limits:
             if not isinstance(value, (int, float)):
                 raise TypeError(f"{name} must be an int or float value, got {value!r}")
             if not math.isfinite(value):
-                raise ValueError(f"{name} should be a finite value, got {value!r}")         
+                raise ValueError(f"{name} should be a finite value, got {value!r}")
             if value <= 0:
                 raise ValueError(f"{name} must be > 0, got {value!r}")
 
@@ -63,4 +64,42 @@ class RunResult:    #no validation required as it is built by the code and not u
     output_bytes_total: int
     truncated: bool
 
-    
+
+def build_run_argv(image: str, argv: list[str], limits: Limits, name: str, use_stdin: bool)-> list[str]:
+    """Build the arguments for docker runs"""
+
+    if not isinstance(image, str):
+        raise TypeError(f"image must be str, got {image!r}")
+    if not image:
+        raise ValueError("image name empty")
+    if image.startswith("-"):
+        raise ValueError("image name must not start with '-' as Docker would parse it as an option.")
+
+    if not isinstance(argv, list):
+        raise TypeError(f"argv must be a list, got {argv!r}")
+    if not argv:
+        raise ValueError(f"argv must contain at least one command, got {argv!r}")
+    for i, command in enumerate(argv):
+        if not isinstance(command, str):
+            raise TypeError(f"argv[{i}] must be str, got {command!r}")
+
+    cmd =  ["docker", "run",
+        "--name", name,
+        "--label", LABEL,
+        "--network", "none",
+        "--memory", str(limits.memory_bytes),
+        "--memory-swap", str(limits.memory_bytes),
+        "--pids-limit", str(limits.pids),
+        "--cpus", str(limits.cpus),
+        "--user", CONTAINER_USER,
+        "--cap-drop", "ALL",
+        "--security-opt", "no-new-privileges"
+        ]
+
+    if use_stdin:
+        cmd.append("-i")
+
+    cmd.append(image)
+    cmd += argv
+
+    return cmd
