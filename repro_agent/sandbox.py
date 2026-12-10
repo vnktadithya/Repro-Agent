@@ -7,6 +7,8 @@ The caller hands over the image, commands, stdin and limits to the sandbox.
 
 import math
 import uuid
+import io
+from typing import BinaryIO
 from dataclasses import dataclass
 
 CONTAINER_USER = "1000:1000"
@@ -103,3 +105,44 @@ def build_run_argv(image: str, argv: list[str], limits: Limits, name: str, use_s
     cmd += argv
 
     return cmd
+
+
+def _truncation_marker(size: int)-> bytes:
+    marker = (f"\n[... {size} bytes truncated ...]\n").encode("ascii")
+    return marker
+
+def read_capped(stream: BinaryIO, cap: int, chunk_size: int = 65536) -> tuple[bytes, int, bool]:
+
+    if chunk_size <= 0:
+        raise ValueError(f"chunk_size should be positive integer, got {chunk_size!r}")
+
+    head = bytearray()
+    tail = bytearray()
+    head_size = cap // 2
+    tail_size = cap - head_size
+    total_output_size = 0
+
+    while True:
+        chunk = stream.read(chunk_size)
+
+        if chunk == b"":
+            break
+
+        total_output_size += len(chunk)
+        
+        if len(head) < head_size:
+            remaining = head_size - len(head)
+            head += chunk[:remaining]
+            tail += chunk[remaining:]
+        else:
+            tail += chunk
+            
+        if len(tail) > tail_size:
+            tail = tail[-tail_size:]
+
+    if total_output_size <= cap:
+        return (bytes(head + tail), total_output_size, False)
+
+    else:
+        marker = _truncation_marker(total_output_size-len(head)-len(tail))
+        return (bytes(head + marker + tail), total_output_size, True)

@@ -2,7 +2,8 @@ import pytest
 import math
 import dataclasses
 import re
-from repro_agent.sandbox import Limits, RunResult, new_container_name, build_run_argv
+import io
+from repro_agent.sandbox import Limits, RunResult, new_container_name, build_run_argv, read_capped, _truncation_marker
 
 VALID = dict(
     memory_bytes=256 * 1024 * 1024,
@@ -93,6 +94,29 @@ hostile_inner_argvs = [
     ["--network", "host"],
     ["-v", "/:/host"],
 ]
+
+capped_reader_cases = [
+    # (data, cap, expected_output, expected_total, expected_truncated)
+    (b"", 10, b"", 0, False),                                    # empty stream
+    (b"ABCDE", 10, b"ABCDE", 5, False),                          # under cap
+    (b"ABCDEFGHIJ", 10, b"ABCDEFGHIJ", 10, False),               # exactly at cap
+    (b"ABCDEFGHIJK", 10,
+     b"ABCDE\n[... 1 bytes truncated ...]\nGHIJK", 11, True),    # one byte over
+    (b"ABCDEFGHIJKLMNOPQRST", 10,
+     b"ABCDE\n[... 10 bytes truncated ...]\nPQRST", 20, True),   # well over
+    (b"ABCDEFGHIJ", 7,
+     b"ABC\n[... 3 bytes truncated ...]\nGHIJ", 10, True),       # odd cap: head 3, tail 4
+    (b"ABC", 1,
+     b"\n[... 2 bytes truncated ...]\nC", 3, True),              # cap 1: head 0, tail 1
+    (bytes(range(256)), 1000, bytes(range(256)), 256, False),    # every byte value survives
+    (b"\xff\xfe" * 10, 10,
+     b"\xff\xfe\xff\xfe\xff\n[... 10 bytes truncated ...]\n\xfe\xff\xfe\xff\xfe", 20, True),  # invalid UTF-8, cut
+]
+
+chunk_sizes_for_capped_reader = [1, 3, 4096]
+
+bad_chunk_sizes = [0, -1]
+
 
 def test_sandbox_limits_built_with_input_values():
     limits = Limits(**VALID)
@@ -188,3 +212,41 @@ def test_bad_inputs_for_argument_builder(field, value, expected_error):
     kwargs = {**CMD, field: value}
     with pytest.raises(expected_error, match=field):
         cmd = build_run_argv(**kwargs)
+
+@pytest.mark.parametrize("data, cap, expected_output, expected_total, expected_truncated", capped_reader_cases)
+@pytest.mark.parametrize("size", chunk_sizes_for_capped_reader)
+def test_capped_read_params_match(data, cap, expected_output, expected_total, expected_truncated, size):
+    output, total_output_size, is_truncated = read_capped(io.BytesIO(data), cap, size)
+    assert expected_output == output, "Actual output didn't match the expected output"
+    assert expected_total == total_output_size, "Actual output size didn't match the expected output size"
+    assert expected_truncated == is_truncated, f"Actual: {is_truncated!r}, Expected: {expected_truncated!r}"
+
+def test_bytes_read_and_output_byte_count():
+    stream = io.BytesIO(b"a" * 1_000_000)
+    cap = 100
+    size = 64000
+    output, total_output_size, is_truncated = read_capped(stream, cap, size)
+
+    assert stream.read() == b"", "Reader didn't consume the stream until EOF"
+    assert total_output_size == 1_000_000, "Total output size doesn't match the stream length"
+    assert is_truncated, "The output isn't truncated despite the cap being smaller than length of the stream"
+
+def test_truncation_marker_writes_marker_in_literal():
+    assert _truncation_marker(10) == b"\n[... 10 bytes truncated ...]\n", "The marker doesn't follow the format"
+
+@pytest.mark.parametrize("size", bad_chunk_sizes)
+def test_bad_chunk_size_for_capped_read(size):
+    with pytest.raises(ValueError, match="chunk_size"):
+        read_capped(io.BytesIO(b"aa"), 1, size)
+
+def test_capped_read_output_type_is_bytes():
+    cap = 100
+    size = 64
+
+    stream_1 = io.BytesIO(b"abc")
+    output_1, total_output_size, is_truncated = read_capped(stream_1, cap, size)
+    assert type(output_1) is bytes, "Capped reader returned output which is not of type bytes"
+
+    stream_2 = io.BytesIO(b"abc"*100)
+    output_2, total_output_size, is_truncated = read_capped(stream_2, cap, size)
+    assert type(output_2) is bytes, "Capped reader returned output which is not of type bytes"
