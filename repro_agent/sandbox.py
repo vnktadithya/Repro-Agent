@@ -7,13 +7,16 @@ The caller hands over the image, commands, stdin and limits to the sandbox.
 
 import math
 import uuid
-import io
+import time
+import subprocess
+import threading
 from typing import BinaryIO
 from dataclasses import dataclass
 
 CONTAINER_USER = "1000:1000"
 LABEL = "repro-agent=1"
 NAME_PREFIX = "repro-"
+DOCKER_CMD_TIMEOUT_S = 30 # time out for Docker's own commands and not a container limit
 
 def new_container_name()-> str:
     return NAME_PREFIX + uuid.uuid4().hex[:12]
@@ -112,6 +115,7 @@ def _truncation_marker(size: int)-> bytes:
     return marker
 
 def read_capped(stream: BinaryIO, cap: int, chunk_size: int = 65536) -> tuple[bytes, int, bool]:
+    """Read and truncate the output to cap size with head and tail components"""
 
     if chunk_size <= 0:
         raise ValueError(f"chunk_size should be positive integer, got {chunk_size!r}")
@@ -146,3 +150,86 @@ def read_capped(stream: BinaryIO, cap: int, chunk_size: int = 65536) -> tuple[by
     else:
         marker = _truncation_marker(total_output_size-len(head)-len(tail))
         return (bytes(head + marker + tail), total_output_size, True)
+
+
+def run(image: str, argv: list[str], limits: Limits, stdin_bytes: bytes | None = None) -> RunResult:
+
+    if not isinstance(stdin_bytes, (bytes, type(None))):
+        raise TypeError(f"stdin_bytes should be of type 'bytes' or 'None', got {stdin_bytes!r}")
+
+    container_name = new_container_name()
+    cmd = build_run_argv(image, argv, limits, container_name, stdin_bytes is not None)
+    
+    start = time.monotonic()
+    try:
+        proc = subprocess.Popen(cmd, stdin=subprocess.PIPE if stdin_bytes is not None else subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    except FileNotFoundError:
+        duration = time.monotonic() - start
+        return RunResult(image=image, limits=limits, container_name=container_name, exit_code=None, timed_out=False, oom_killed=False, duration_s=duration, output=b"", output_bytes_total=0, truncated=False)
+
+    timed_out = False
+    writer_thread = None
+    reader_thread_output = []
+
+    def _append_reader_thread_output()-> None:
+        reader_thread_output.append(read_capped(proc.stdout, limits.output_cap_bytes))
+
+    def _write_stdin_bytes_to_proc(proc_stdin, stdin_bytes)-> None:
+        try:
+            proc_stdin.write(stdin_bytes)
+        except BrokenPipeError:
+            pass    # container exited before reading all stdin
+        
+        try:
+            proc_stdin.close()
+        except BrokenPipeError:
+            pass
+
+    try:
+        reader_thread = threading.Thread(target=_append_reader_thread_output, daemon=True)
+        if stdin_bytes is not None:
+            writer_thread = threading.Thread(target=_write_stdin_bytes_to_proc, args=(proc.stdin, stdin_bytes), daemon=True)
+
+        reader_thread.start()
+        if writer_thread is not None:
+            writer_thread.start()
+
+        try:
+            proc.wait(timeout=limits.timeout_s)
+        except subprocess.TimeoutExpired:
+            timed_out = True
+            try:
+                subprocess.run(
+                    ["docker", "kill", container_name],
+                    stdout=subprocess.DEVNULL,
+                    stderr=subprocess.DEVNULL,
+                    timeout=DOCKER_CMD_TIMEOUT_S
+                )
+            except subprocess.TimeoutExpired:
+                pass
+            try:
+                proc.wait(timeout=DOCKER_CMD_TIMEOUT_S)
+            except subprocess.TimeoutExpired:
+                proc.kill()
+                proc.wait(timeout=DOCKER_CMD_TIMEOUT_S)
+
+        reader_thread.join()
+        if writer_thread is not None:
+            writer_thread.join()
+        duration = time.monotonic() - start
+    finally:
+        try:
+            subprocess.run(
+                ["docker", "rm", "-f", container_name],
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                timeout=DOCKER_CMD_TIMEOUT_S
+            )
+        except (FileNotFoundError, subprocess.TimeoutExpired):
+            pass
+    
+    if reader_thread_output == []:
+            raise RuntimeError("reader thread produced no result")
+    output, total, is_truncated = reader_thread_output[0]
+    result = RunResult(image=image, limits=limits, container_name=container_name, exit_code=proc.returncode, timed_out=timed_out, oom_killed=False, duration_s=duration, output=output, output_bytes_total=total, truncated=is_truncated)
+    return result

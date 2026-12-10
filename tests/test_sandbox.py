@@ -3,7 +3,7 @@ import math
 import dataclasses
 import re
 import io
-from repro_agent.sandbox import Limits, RunResult, new_container_name, build_run_argv, read_capped, _truncation_marker
+from repro_agent.sandbox import Limits, RunResult, new_container_name, build_run_argv, read_capped, _truncation_marker, run
 
 VALID = dict(
     memory_bytes=256 * 1024 * 1024,
@@ -250,3 +250,10 @@ def test_capped_read_output_type_is_bytes():
     stream_2 = io.BytesIO(b"abc"*100)
     output_2, total_output_size, is_truncated = read_capped(stream_2, cap, size)
     assert type(output_2) is bytes, "Capped reader returned output which is not of type bytes"
+
+def test_run_without_docker_binary_returns_no_exit_code(monkeypatch):
+    monkeypatch.setenv("PATH", "")
+    result = run("img", ["true"], Limits(**VALID))
+    assert result.exit_code is None, f"expected exit_code None when docker is missing, got {result.exit_code!r}"
+    assert result.output == b"", f"expected empty output, got {result.output!r}"
+    assert not result.timed_out, "a missing docker binary was reported as a timeout"
