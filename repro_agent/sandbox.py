@@ -63,11 +63,12 @@ class RunResult:    #no validation required as it is built by the code and not u
     container_name: str
     exit_code: int | None
     timed_out: bool
-    oom_killed: bool
+    oom_killed: bool | None
     duration_s: float
     output: bytes
     output_bytes_total: int
     truncated: bool
+    errors: tuple[str, ...] = ()
 
 
 def build_run_argv(image: str, argv: list[str], limits: Limits, name: str, use_stdin: bool)-> list[str]:
@@ -153,6 +154,9 @@ def read_capped(stream: BinaryIO, cap: int, chunk_size: int = 65536) -> tuple[by
 
 
 def run(image: str, argv: list[str], limits: Limits, stdin_bytes: bytes | None = None) -> RunResult:
+    """Run the docker container with the provided image, arguments and the input
+    
+       exit_code = None and oom_killed = None means the `docker inspect` command failed or the container didn't even start so that there are no fields to inspect"""
 
     if not isinstance(stdin_bytes, (bytes, type(None))):
         raise TypeError(f"stdin_bytes should be of type 'bytes' or 'None', got {stdin_bytes!r}")
@@ -165,7 +169,7 @@ def run(image: str, argv: list[str], limits: Limits, stdin_bytes: bytes | None =
         proc = subprocess.Popen(cmd, stdin=subprocess.PIPE if stdin_bytes is not None else subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     except FileNotFoundError:
         duration = time.monotonic() - start
-        return RunResult(image=image, limits=limits, container_name=container_name, exit_code=None, timed_out=False, oom_killed=False, duration_s=duration, output=b"", output_bytes_total=0, truncated=False)
+        return RunResult(image=image, limits=limits, container_name=container_name, exit_code=None, timed_out=False, oom_killed=None, duration_s=duration, output=b"", output_bytes_total=0, truncated=False, errors=("docker binary not found",))
 
     timed_out = False
     writer_thread = None
@@ -179,12 +183,13 @@ def run(image: str, argv: list[str], limits: Limits, stdin_bytes: bytes | None =
             proc_stdin.write(stdin_bytes)
         except BrokenPipeError:
             pass    # container exited before reading all stdin
-        
+
         try:
             proc_stdin.close()
         except BrokenPipeError:
             pass
 
+    errors: list[str] = []
     try:
         reader_thread = threading.Thread(target=_append_reader_thread_output, daemon=True)
         if stdin_bytes is not None:
@@ -216,20 +221,66 @@ def run(image: str, argv: list[str], limits: Limits, stdin_bytes: bytes | None =
         reader_thread.join()
         if writer_thread is not None:
             writer_thread.join()
+
         duration = time.monotonic() - start
+        oom_killed = None
+        container_exit_code = None
+        try:
+            res = subprocess.run(
+                    ["docker", "inspect", "--format", "{{.State.OOMKilled}} {{.State.ExitCode}}", container_name],
+                    capture_output=True,
+                    timeout=DOCKER_CMD_TIMEOUT_S
+                )
+            if res.returncode != 0:
+                first_line = _first_line(res.stderr)
+                errors.append(f"inspect: {first_line}")
+            else:
+                try:
+                    oom_killed, container_exit_code = _parse_inspect_output(res.stdout)
+                    if proc.returncode != container_exit_code:
+                        errors.append(f"client exited {proc.returncode}, container exited {container_exit_code}")
+                except ValueError as e:
+                    errors.append(f"inspect: {e}")
+        except FileNotFoundError:
+            errors.append("inspect: docker binary not found")
+        except subprocess.TimeoutExpired:
+            errors.append("inspect: timed out")
+        
     finally:
         try:
-            subprocess.run(
-                ["docker", "rm", "-f", container_name],
-                stdout=subprocess.DEVNULL,
-                stderr=subprocess.DEVNULL,
-                timeout=DOCKER_CMD_TIMEOUT_S
-            )
-        except (FileNotFoundError, subprocess.TimeoutExpired):
-            pass
+            rm_res = subprocess.run(
+                            ["docker", "rm", "-f", container_name],
+                            capture_output=True,
+                            timeout=DOCKER_CMD_TIMEOUT_S
+                        )
+            if rm_res.returncode != 0:
+                first_line = _first_line(rm_res.stderr)
+                errors.append(f"rm: {first_line}")
+        except FileNotFoundError:
+            errors.append("rm: docker binary not found")
+        except subprocess.TimeoutExpired:
+            errors.append("rm: timed out")
     
-    if reader_thread_output == []:
+    if not reader_thread_output:
             raise RuntimeError("reader thread produced no result")
     output, total, is_truncated = reader_thread_output[0]
-    result = RunResult(image=image, limits=limits, container_name=container_name, exit_code=proc.returncode, timed_out=timed_out, oom_killed=False, duration_s=duration, output=output, output_bytes_total=total, truncated=is_truncated)
+    result = RunResult(image=image, limits=limits, container_name=container_name, exit_code=container_exit_code, timed_out=timed_out, oom_killed=oom_killed, duration_s=duration, output=output, output_bytes_total=total, truncated=is_truncated, errors=tuple(errors))
     return result
+
+
+def _parse_inspect_output(stdout: bytes)-> tuple[bool, int]:
+    fields = stdout.split()
+    if len(fields) != 2:
+        raise ValueError(f"the output must contain a boolean value and an integer, got {stdout!r}")
+
+    if fields[0] not in (b"true", b"false"):
+        raise ValueError(f"the first field in {stdout!r} is {fields[0]}, expected b'true' or b'false'")
+
+    exit_code = int(fields[1])
+    return (fields[0]==b"true", exit_code)
+
+def _first_line(data: bytes) -> str:
+    if not data:
+        return "(no stderr)"
+    first_line = data.decode(errors="replace").splitlines()[0]
+    return first_line

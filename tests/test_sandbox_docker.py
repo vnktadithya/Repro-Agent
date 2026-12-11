@@ -1,9 +1,15 @@
-import shutil
 import subprocess
 import pytest
 from repro_agent.sandbox import Limits, run
 
-pytestmark = pytest.mark.skipif(shutil.which("docker") is None, reason="docker not installed")
+def _docker_daemon_available() -> bool:
+    try:
+        r = subprocess.run(["docker", "info"], capture_output=True, timeout=10)
+    except (FileNotFoundError, subprocess.TimeoutExpired):
+        return False
+    return r.returncode == 0
+
+pytestmark = pytest.mark.skipif(not _docker_daemon_available(), reason="docker daemon not available")
 
 IMAGE = "python:3.12-slim"
 DOCKER_LIMITS = dict(
@@ -14,6 +20,13 @@ DOCKER_LIMITS = dict(
     output_cap_bytes=64 * 1024,
 )
 exit_codes_for_passthrough = [0, 1, 3, 42]
+
+CASES = {
+    "mem_pid1": ["python", "-c", "b = bytearray(512 * 1024 * 1024)"],
+    "mem_child": ["sh", "-c", "python -c 'b = bytearray(512 * 1024 * 1024)'; echo exit=$?"],
+    "network": ["python", "-c", "import socket; socket.create_connection(('1.1.1.1', 53), timeout=3)"],
+    "pids": ["sh", "-c", "for i in $(seq 100); do sleep 2 & done; wait; echo finished"]
+}
 
 
 @pytest.fixture(autouse=True)            # wraps every test in this file automatically
@@ -71,3 +84,31 @@ def test_deadline_kills_a_hung_container():
     result = run(IMAGE, ["sleep", "60"], limits)
     assert result.timed_out, f"sleep 60 with a 2 s deadline was not reported as timed out (exit {result.exit_code!r})"
     assert result.duration_s < 15, f"deadline of 2 s took {result.duration_s:.1f} s to enforce"
+
+def test_memory_kill_of_pid1_exits_137_without_timeout():
+    # OOMKilled was true in 9 of 10 identical PID-1 kills (Dec 11, Docker 29.10.1, cgroup v2),
+    # so only the stable facts are asserted: exit 137, no timeout, inspect succeeded.
+    res = run(IMAGE, CASES['mem_pid1'], Limits(**DOCKER_LIMITS))
+    assert res.exit_code == 137, f"memory kill of PID 1 should exit 137, got {res.exit_code!r}"
+    assert res.timed_out is False, f"memory kill reported as a timeout after {res.duration_s:.1f} s"
+    assert res.oom_killed is not None, f"inspect failed: {res.errors!r}"
+
+def test_memory_kill_of_child_exits_0_and_hides_the_kill():
+    # sh survives its child's memory kill and exits 0, so the exit code hides the kill.
+    # OOMKilled was true in 10 of 10 runs here (Dec 11) but missed 1 of 10 PID-1 kills, so it is not asserted.
+    res = run(IMAGE, CASES['mem_child'], Limits(**DOCKER_LIMITS))
+    assert res.exit_code == 0, f"sh should survive its child's kill and exit 0, got {res.exit_code!r}"
+    assert b"exit=137" in res.output, f"the child was not SIGKILLed: {res.output!r}"
+    assert res.oom_killed is not None, f"inspect failed: {res.errors!r}"
+
+def test_network_connect_fails_as_unreachable():
+    # --network none leaves only loopback, so a connect to a public IP fails at once (Errno 101).
+    res = run(IMAGE, CASES['network'], Limits(**DOCKER_LIMITS))
+    assert res.exit_code == 1, f"expected exit 1 from the OSError, got {res.exit_code!r}: {res.output[-200:]!r}"
+    assert b"Network is unreachable" in res.output, f"connect did not fail as unreachable: {res.output[-200:]!r}"
+
+def test_pids_limit_stops_process_spawning():
+    # The 64-process limit makes fork fail fast; the run must end on its own, not at the deadline.
+    res = run(IMAGE, CASES['pids'], Limits(**dict(DOCKER_LIMITS, timeout_s=15.0)))
+    assert res.timed_out is False, "the spawn loop ran into the deadline instead of hitting the pids limit"
+    assert b"Cannot fork" in res.output, f"no fork failure in output: {res.output[-200:]!r}"

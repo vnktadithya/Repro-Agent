@@ -3,7 +3,7 @@ import math
 import dataclasses
 import re
 import io
-from repro_agent.sandbox import Limits, RunResult, new_container_name, build_run_argv, read_capped, _truncation_marker, run
+from repro_agent.sandbox import Limits, RunResult, new_container_name, build_run_argv, read_capped, _truncation_marker, run, _parse_inspect_output, _first_line
 
 VALID = dict(
     memory_bytes=256 * 1024 * 1024,
@@ -23,7 +23,8 @@ RUNRESULT_FIELDS = dict(
     duration_s=10.5,
     output=b"hello",
     output_bytes_total=128,
-    truncated=False
+    truncated=False,
+    errors=()
 )
 
 CMD = dict(
@@ -116,6 +117,28 @@ capped_reader_cases = [
 chunk_sizes_for_capped_reader = [1, 3, 4096]
 
 bad_chunk_sizes = [0, -1]
+
+valid_inspect = [(b"false 0\n", (False, 0)), (b"true 137\n", (True, 137)), (b"false 1", (False, 1))]
+
+invalid_inspect = [b"", b"\n", b"true\n", b"maybe 137\n", b"True 137\n", b"true 137 extra\n", b"false abc\n"]
+
+first_line_cases = [(b"", "(no stderr)"), (b"Error: x\nmore\n", "Error: x"), (b"\xff bad\n", "\ufffd bad")]
+
+fake_docker_daemon_down = """#!/bin/sh
+case "$1" in
+  run) echo "failed to connect to the docker API at unix:///var/run/docker.sock" >&2; exit 1;;
+  *) echo "Error: daemon unreachable" >&2; exit 1;;
+esac
+"""
+
+fake_docker_oom = """#!/bin/sh
+case "$1" in
+  run) echo "Killed"; exit 137;;
+  inspect) echo "true 137"; exit 0;;
+  rm) exit 0;;
+  *) exit 1;;
+esac
+"""
 
 
 def test_sandbox_limits_built_with_input_values():
@@ -254,6 +277,52 @@ def test_capped_read_output_type_is_bytes():
 def test_run_without_docker_binary_returns_no_exit_code(monkeypatch):
     monkeypatch.setenv("PATH", "")
     result = run("img", ["true"], Limits(**VALID))
-    assert result.exit_code is None, f"expected exit_code None when docker is missing, got {result.exit_code!r}"
-    assert result.output == b"", f"expected empty output, got {result.output!r}"
-    assert not result.timed_out, "a missing docker binary was reported as a timeout"
+    assert result.exit_code is None, f"Expected exit_code None when docker is missing, got {result.exit_code!r}"
+    assert result.output == b"", f"Expected empty output, got {result.output!r}"
+    assert not result.timed_out, "A missing docker binary was reported as a timeout"
+    assert result.oom_killed is None, ""
+    assert result.errors == ("docker binary not found",), ""
+
+@pytest.mark.parametrize("data, expected_result", valid_inspect)
+def test_parser_accepts_valid_cases(data, expected_result):
+    oom_killed, exit_code = _parse_inspect_output(data)
+    assert oom_killed == expected_result[0], f"Actual result {oom_killed!r} didn't match the expected result {expected_result[0]!r}"
+    assert exit_code  == expected_result[1], f"Actual result {exit_code!r} didn't match the expected result {expected_result[1]!r}"
+    assert type(oom_killed) == type(expected_result[0]), f"Actual result {oom_killed!r} is not a boolean value"
+    assert type(exit_code) == type(expected_result[1]), f"Actual result {exit_code!r} is not an integer"
+
+@pytest.mark.parametrize("data", invalid_inspect)
+def test_parser_rejects_invalid_cases(data):
+    with pytest.raises(ValueError):
+        oom_killed, exit_code = _parse_inspect_output(data)
+
+@pytest.mark.parametrize("data, expected_output", first_line_cases)
+def test_first_line_splits_matches_exactly(data, expected_output):
+    first_line = _first_line(data)
+    assert first_line == expected_output, f"The first line {first_line!r} didn't match the expected output {expected_output!r}"
+
+def test_daemon_unreachable(tmp_path, monkeypatch):
+    # A dead daemon must never look like a test result: no container ran, so nothing was inspected.
+    tool = tmp_path / "docker"
+    tool.write_text(fake_docker_daemon_down)
+    tool.chmod(0o755)
+    monkeypatch.setenv("PATH", str(tmp_path))
+    result = run("img", ["true"], Limits(**VALID))
+    
+    assert result.exit_code is None, f"daemon down must give exit_code None, got {result.exit_code!r}"
+    assert result.oom_killed is None, f"inspect never succeeded, so oom_killed must be None, got {result.oom_killed!r}"
+    assert result.timed_out is False, "a fast client failure was reported as a timeout"
+    assert b"failed to connect to the docker API" in result.output, f"Docker's own error text missing from output: {result.output!r}"
+    assert any(error.startswith("inspect:") for error in result.errors), f"no 'inspect:' entry in errors: {result.errors!r}"
+
+def test_succesful_inspects(tmp_path, monkeypatch):
+    # The values parsed from `docker inspect` must reach RunResult.
+    tool = tmp_path / "docker"
+    tool.write_text(fake_docker_oom)
+    tool.chmod(0o755)
+    monkeypatch.setenv("PATH", str(tmp_path))
+    result = run("img", ["true"], Limits(**VALID))
+
+    assert result.exit_code == 137, f"expected the container's exit 137, got {result.exit_code!r}"
+    assert result.oom_killed is True, f"inspect printed true, result has {result.oom_killed!r}"
+    assert result.errors == (), f"a clean inspect and rm recorded errors: {result.errors!r}"
