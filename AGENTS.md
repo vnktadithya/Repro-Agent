@@ -23,6 +23,7 @@
 - status names are fixed once agreed and nothing gets renamed.
 - the tests inside `tests` directory uses fixtures under `tests/fixtures` and make no network calls.
 - `evals/sets/v1` is frozen once committed. Never regenerate, modify or re-draw it. Any change is v2. The agent sees only the fields in `AGENT_FIELDS`. Everything else is hidden from the agent(ex: `GRADER_FIELDS`). Any field being added in future needs my approval. All the reasons for agent view are stated in `## 8. The eval that judges it` in `DESIGN.md`.
+- `repro_agent/sandbox.py` is the core hand-written code to run the containers. You are stictly prohibited from modifying it. Also, it must never contain repo facts(`/testbed`, `conda`, `pytest`, test files, repo names) because, the sandbox is generic: one `run()` per repo with a fixed security policy(non-root user, dropped capabilites, memory limits, cpus, network off, no-new-privileges). None of these policies must be changed under any conditions to pass a test or run the code. It is strictly prohibited. The repo facts live under run-spec builder which are passed to the sandbox at run time as `argv` and `stdin`.
 
 ## Where things are defined
 - definitions 1-4 in `BUILDLOG.md` are the source of truth for: `pre-fix commit`, `patch split`, `valid instance` and  `“the suite runs”`.
@@ -36,6 +37,7 @@
 - `mining/utils.py` contains `SOURCE_COUNTED_CHANGE_TYPES` which decides which file changes count as source changes.
 - `mining/backoff_utils.py` contains the logic to compute the backoff time to wait during an exception.
 - `mining/raw/` contains the data about PR's in each `page_NNNN.json` and the status of each repo in the repo's `state.json` file. Each repo get it's own `mining/raw/<Owner>__<Name>/` containing it's `page_NNNN.json` file and `state.json` file.
+- `repro_agent/sandbox.py` contains the core sandbox code. It runs the command in a fresh locked container and returns the result. It is the single source of truth for container-limits(`Limits`), the security policy and `run()`(runs the command inside the container). In the result returned by `run()` if the `exit_code` is `None`, it means no container ran (daemon down, image missing, inspect failed), but it never means "tests failed".
 - `tests` folder for writing test cases to check everything we code is working as intended.
 - `tests/fixtures` records PR nodes. 
 **Note:** - `mining/probe_pr.py` and `mining/inspector_pr.py` are just probe scripts and not related to the pipeline code.
