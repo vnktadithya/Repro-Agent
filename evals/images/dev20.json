@@ -1,0 +1,102 @@
+{
+  "marshmallow-code__marshmallow-1343": {
+    "harness_key": "exec.eval.x86_64.462619f3dbb978cc5fe527.2bae6e343bbb44904e0458:latest",
+    "image_id": "sha256:21cb6bfa289e8218acc5ffa87a3b399b52907e0a078c0f3ed76533a641a2eaf3",
+    "tag": "repro/marshmallow-code__marshmallow-1343:462619f3dbb978cc5fe527-2bae6e343bbb44904e0458"
+  },
+  "marshmallow-code__marshmallow-1359": {
+    "harness_key": "exec.eval.x86_64.462619f3dbb978cc5fe527.8e3febe0d76ee01704c283:latest",
+    "image_id": "sha256:c52d470835ddd029be11c91ed320ed213ed90e10829114aca87bbb1d93853631",
+    "tag": "repro/marshmallow-code__marshmallow-1359:462619f3dbb978cc5fe527-8e3febe0d76ee01704c283"
+  },
+  "pvlib__pvlib-python-1072": {
+    "harness_key": "exec.eval.x86_64.f97a5a4b12f9c02e044ef3.a8462b2e8e948de87a30d4:latest",
+    "image_id": "sha256:bac6ce8d33c7921f3df76075950cdeb1b62c95334c9c20f63423c4d9b58d5bd1",
+    "tag": "repro/pvlib__pvlib-python-1072:f97a5a4b12f9c02e044ef3-a8462b2e8e948de87a30d4"
+  },
+  "pvlib__pvlib-python-1154": {
+    "harness_key": "exec.eval.x86_64.f97a5a4b12f9c02e044ef3.3a47307042b0d78c3c8c28:latest",
+    "image_id": "sha256:ec188d8b9a282ff96e3420fbc43387a9a8c1d14127de927e8920dc8bcc6412ac",
+    "tag": "repro/pvlib__pvlib-python-1154:f97a5a4b12f9c02e044ef3-3a47307042b0d78c3c8c28"
+  },
+  "pvlib__pvlib-python-1606": {
+    "harness_key": "exec.eval.x86_64.f97a5a4b12f9c02e044ef3.258dc2757a1caf8e46a8f7:latest",
+    "image_id": "sha256:e15beb163e7d9827bdffbc6cc4056b28988974f70303e906564078d6c1e5ef03",
+    "tag": "repro/pvlib__pvlib-python-1606:f97a5a4b12f9c02e044ef3-258dc2757a1caf8e46a8f7"
+  },
+  "pvlib__pvlib-python-1854": {
+    "harness_key": "exec.eval.x86_64.f97a5a4b12f9c02e044ef3.acf9620342f2a4cab9ca82:latest",
+    "image_id": "sha256:bc69a4ab45d27c036e8f725dce42a07efb9f7b559106959c3aba47d663c9164b",
+    "tag": "repro/pvlib__pvlib-python-1854:f97a5a4b12f9c02e044ef3-acf9620342f2a4cab9ca82"
+  },
+  "pydicom__pydicom-1139": {
+    "harness_key": "exec.eval.x86_64.c46025862656c4fff830cc.f80d543ab7efb1ea91c379:latest",
+    "image_id": "sha256:6db2ef15fe6fd9a1dc025b623b01884953d57d46b5b492e60b6e4e04ebd5d8f2",
+    "tag": "repro/pydicom__pydicom-1139:c46025862656c4fff830cc-f80d543ab7efb1ea91c379"
+  },
+  "pydicom__pydicom-1413": {
+    "harness_key": "exec.eval.x86_64.fd0b195107a722149d8df8.ec19ab39068fe83d18eee4:latest",
+    "image_id": "sha256:c747ae5a4dc785497f282f4c152a9e68bcd66c32b30c36dd89bddf10efac087f",
+    "tag": "repro/pydicom__pydicom-1413:fd0b195107a722149d8df8-ec19ab39068fe83d18eee4"
+  },
+  "pydicom__pydicom-1694": {
+    "harness_key": "exec.eval.x86_64.93dafcac62d462dd5b1015.37b2ab0b7f1c42e72804a1:latest",
+    "image_id": "sha256:3c364bac1514b32a1bfe20d19a9ba4073ae5d71fad09a4a8d6dbddcf933c3384",
+    "tag": "repro/pydicom__pydicom-1694:93dafcac62d462dd5b1015-37b2ab0b7f1c42e72804a1"
+  },
+  "pydicom__pydicom-901": {
+    "harness_key": "exec.eval.x86_64.7d359513efaebd05e5efe0.9262562a8b27d5618eeafb:latest",
+    "image_id": "sha256:ed22efaab6e57e2da195b4810c383737470c52522e73adeae6faceda32414973",
+    "tag": "repro/pydicom__pydicom-901:7d359513efaebd05e5efe0-9262562a8b27d5618eeafb"
+  },
+  "pylint-dev__astroid-1196": {
+    "harness_key": "exec.eval.x86_64.cf721ee1e414aaf6a9dcba.7ec5280e07350053aa47d0:latest",
+    "image_id": "sha256:0febe14d19b1c03cd5fbae836241690c195a3fd2e02737b35fcf166614236b3d",
+    "tag": "repro/pylint-dev__astroid-1196:cf721ee1e414aaf6a9dcba-7ec5280e07350053aa47d0"
+  },
+  "pylint-dev__astroid-1268": {
+    "harness_key": "exec.eval.x86_64.cf721ee1e414aaf6a9dcba.ddb7f1951c18a73f0a1cb0:latest",
+    "image_id": "sha256:48413cf838f51c8a98c564a00c8fafa3a342348fb158793484c3a504c38ccd88",
+    "tag": "repro/pylint-dev__astroid-1268:cf721ee1e414aaf6a9dcba-ddb7f1951c18a73f0a1cb0"
+  },
+  "pylint-dev__astroid-1333": {
+    "harness_key": "exec.eval.x86_64.cf721ee1e414aaf6a9dcba.ccc3cb81f3bc9cbdb84742:latest",
+    "image_id": "sha256:76a7a5eb54fd5e9b006029b2459f5f49537a1a71585189c642e9e070fb75cb28",
+    "tag": "repro/pylint-dev__astroid-1333:cf721ee1e414aaf6a9dcba-ccc3cb81f3bc9cbdb84742"
+  },
+  "pylint-dev__astroid-1866": {
+    "harness_key": "exec.eval.x86_64.cf721ee1e414aaf6a9dcba.3982e6d95e38c352ab391e:latest",
+    "image_id": "sha256:d6d256e93d3dc220a80b0b51b7c59eaa946266a98313bc855d96715cec5fe98d",
+    "tag": "repro/pylint-dev__astroid-1866:cf721ee1e414aaf6a9dcba-3982e6d95e38c352ab391e"
+  },
+  "pylint-dev__astroid-1978": {
+    "harness_key": "exec.eval.x86_64.cf721ee1e414aaf6a9dcba.2bcf6d03075e2fed6febcf:latest",
+    "image_id": "sha256:bd0285278aeda573b254b060101c1e7122b5b9d9623143a7e37c11bb1776c0db",
+    "tag": "repro/pylint-dev__astroid-1978:cf721ee1e414aaf6a9dcba-2bcf6d03075e2fed6febcf"
+  },
+  "pyvista__pyvista-4315": {
+    "harness_key": "exec.eval.x86_64.6f2f77b8f7db4119f42649.f4b10b34dd07c7604f76d7:latest",
+    "image_id": "sha256:d53525910e9cf4b65b8ab64bea9396d19d8a7b1766d127ceb8183d42fb556166",
+    "tag": "repro/pyvista__pyvista-4315:6f2f77b8f7db4119f42649-f4b10b34dd07c7604f76d7"
+  },
+  "sqlfluff__sqlfluff-1517": {
+    "harness_key": "exec.eval.x86_64.e6b3093c3d8bb2a5673a7f.18049257fc6f39ad96fadc:latest",
+    "image_id": "sha256:30291befbf437e5212e4bc2c26962639266bdfd7cc8d567dfa3828b376951ef5",
+    "tag": "repro/sqlfluff__sqlfluff-1517:e6b3093c3d8bb2a5673a7f-18049257fc6f39ad96fadc"
+  },
+  "sqlfluff__sqlfluff-1625": {
+    "harness_key": "exec.eval.x86_64.e6b3093c3d8bb2a5673a7f.852f1e17d0ef38acf1bc2a:latest",
+    "image_id": "sha256:669dfaf64818f4c7587530e81dfcb6d362eee3d794ab2edec71209b552ec7071",
+    "tag": "repro/sqlfluff__sqlfluff-1625:e6b3093c3d8bb2a5673a7f-852f1e17d0ef38acf1bc2a"
+  },
+  "sqlfluff__sqlfluff-1733": {
+    "harness_key": "exec.eval.x86_64.e6b3093c3d8bb2a5673a7f.53ec18b2418ce22652cb06:latest",
+    "image_id": "sha256:3c34ae736d346fa79c366c4ceb94c1b567f09730df4b286e0432be770b56739a",
+    "tag": "repro/sqlfluff__sqlfluff-1733:e6b3093c3d8bb2a5673a7f-53ec18b2418ce22652cb06"
+  },
+  "sqlfluff__sqlfluff-1763": {
+    "harness_key": "exec.eval.x86_64.e6b3093c3d8bb2a5673a7f.6f862040e041539417bda4:latest",
+    "image_id": "sha256:edc1c71a776937f37892cb25b2370a5d62023ddcaed319c8d44ac223db637a9c",
+    "tag": "repro/sqlfluff__sqlfluff-1763:e6b3093c3d8bb2a5673a7f-6f862040e041539417bda4"
+  }
+}
