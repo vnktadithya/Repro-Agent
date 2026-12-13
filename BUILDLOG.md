@@ -1,9 +1,9 @@
 # BUILDLOG
 
-## Wed Oct 21, 2026 — Sprint 0: instance definitions
+## Wed Oct 21, 2026 — instance definitions
 
 ### Worked example: OpenHands/software-agent-sdk PR #4876 (issue #4863)
-- Merge method: squash — evidence: 1) all the file edits exists between the parent commit and the squashed commit on main, 2) the parent is the main commit while the PR is having 13 commits, this is only possible by squash as all the commits in the PR will combined to 1 and squashed on to the main, so it's parent is the one on the tip of the main branch, right before the squash commit lands
+- Merge method: squash — evidence: 1) all the file edits exists between the parent commit and the squashed commit on main, 2) the parent is the main commit while the PR is having 13 commits, this is only possible by squash as all the commits in the PR will combined to 1 and squashed on to the main, so its parent is the one on the tip of the main branch, right before the squash commit lands
 - Pre-fix commit: 856d99d… — derived as: 09e8980^
 - Split: 3 source, 2 test, 1 other
 - Apply check: test patch exit 0, source patch exit 0
@@ -46,14 +46,14 @@ Also caused when the test path doesn't exist.
 -> Localization ground truth: only the `.py` files in the source patch. Config files are in the source patch but are not where a bug lives. PR #4876: 3 files.
 
 3. **Valid instance:**
--> Candidate (static checks only — kill criterion 1 counts these):
+-> Candidate (static checks only - `the eval-set check` counts these):
    1) the PR is merged
    2) the PR closes exactly one issue (PRs closing more than one issue are excluded for now)
    3) the test patch touches at least 1 test `.py` file
    4) the source patch touches at least 1 source `.py` file
    5) the pre-fix commit is derived per definition 1, and both patches pass `git apply --check` at it
 -> Validated (needs execution): a candidate where at least 1 FAIL_TO_PASS test is observed — fails with only the test patch applied, passes with both patches applied. PASS_TO_PASS is recorded for every validated instance.
--> Kill criterion 2 samples 20 candidates, fixed before any run.
+-> `the environment check`  samples 20 candidates, fixed before any run.
 
 4. **"The suite runs":**
 -> Which tests: the test files touched by the test patch that already exist at the pre-fix commit. If the PR only adds new test files, run all existing tests in the directory the new files go into. If that directory doesn't exist yet, use its nearest existing parent.
@@ -76,7 +76,7 @@ Also caused when the test path doesn't exist.
 
 ---
 
-## Fri Oct 23, 2026 — Sprint 0: issue linking + path classifier
+## Fri Oct 23, 2026 — issue linking + path classifier
 
 ### Issue linking (closes the Oct 21 open question)
 - Source: The `closingIssueReferences` field in the response object shows the list of issues closed by the PR which are recorded by GitHub. It covers all the links made in the UI 
@@ -104,7 +104,7 @@ Also caused when the test path doesn't exist.
 
 ---
 
-## Sun Oct 25, 2026 — Sprint 0: candidate check (checks 1–4)
+## Sun Oct 25, 2026 — candidate check (checks 1–4)
 
 ### Status table (first-failure order)
 | # | Status | Field read | Fails when |
@@ -157,7 +157,7 @@ Note: Feature PR's is a POSSIBLE EXTENSION in future.
 
 ---
 
-## Mon Oct 26, 2026 — Sprint 0: discovery (pagination, state, retries)
+## Mon Oct 26, 2026 — discovery (pagination, state, retries)
 
 ### Query shape
 - Connection and arguments: connection is `repository(owner, name).pullRequests(...)`. Its arguments are `states: [MERGED]`, `orderBy: {field: CREATED_AT, direction: ASC}`, `first: $first` and `after: $cursor`. 
@@ -239,3 +239,96 @@ repo: `OpenHands/software-agent-sdk`, 2739 merged PRs (`totalCount`), 55 pages w
 - Resume test: stopped mid-run after fetching 17 pages and reran it. Exactly pickedup the state and fetched the remaining pages. compared the result with no-failure run. 
  -> Result: `True 2739 2739`
 - Tests: all 31 tests passed
+
+---
+
+## Tue Dec 1 – Fri Dec 4, 2026 – feasibility gate (pins, gold runs)
+
+### Pins
+
+- Rule:
+   * The rule how caps are chosen and the fallback mechanism is present in Section 8 in `DESIGN.md`.
+   * A date-capped pin always installs the dependencies as they were when the code was written. So, we never pick a version with future knowledge. We only pin the packages that caused a failure because all the pins we add are the deviation from SWT-bench's environment. The more I change, the less my numbers actually mean in benchmarks. Also, a package which didn't break doesn't have any evidence for picking a version. Choosing it randomly will conflict my own rules.
+   * The date-capped pins mechanism prevents choosing pins by trial and error. Picking whatever makes the gold tests pass overfits the environment to the answer.
+- Exceptions:
+   * **astroid 2.13/2.14:**  `setup.py` is not present, so pip needs the PEP 660 `build_editable` hook, and the Astroid's declared requirement `setuptools~=62.6` has no `build_editable` hook which is why the editable install fails. They use `setuptools==65.5.1` and `setuptools==66.1.1` respectively instead as they are the latest versions which supports `build_editable` hook that are released right before the date-cap of those instances. The install runs pip with `--no-build-isolation` to use the `setuptools==65.5.1` and `setuptools==66.1.1` instead of its declared dependency. And they are changed at the instance layer as those 2 shares the environment with other 3 `astroid` instances and if we change the environment image, the hash changes for the other 3 instances as well and they even need a rerun as the environment changes. Astroid declares `wheel~=0.37.1`, so the pin is in the declared range.
+   * **pyvista:** It draws 3d graphics using `vtk==9.2.6`. vtk python modules are C++ compiled libraries. When imported, they load the system libraries `libGL.so.1` and `libXrender.so.1`. They both are not python packages and come from Ubuntu's archive server. So, apt is used to install them and there is no chance to download the date-capped version and should install only the ones present in the archive server. Initially, the images apt sources pointed at `http://archive.ubuntu.com`. On my network, they arrived corrupted. So, the fix switches the source to `https://` to download the packages. Here, only the apt libraries are the exception and not the whole pyvista package. `vtk==9.2.6` is still the date-capped version.
+   * **pydicom:** Fallback case. The harness's test command uses `--no-header`, which no pytest before the caps of pydicom 1.3 and 2.0 supports (1.3's pre-cap pin, 5.0.1, failed in smoke 1). So the fallback picks `6.0.0`, the earliest release that supports it.
+- Versions:
+   * **v1 (837a073, 682ed5d):** Found 18 failures in 23-dev instances(`dev23_failures.md`). 10 pinned entries for the failed instances with causes. The hash check(after applying the pins): 16 env + 2 instance hashes changed. That is exactly the 18 failing instances; the 5 instances that passed run 1 kept identical hashes, so their images and results stayed valid without a rebuild.
+   * **v2 (89eb36f):** smoke 1 (a gold run on 11 instances, 1–2 per pinned environment, before the full 23) ran 8 of 11 suites. The 3 that didn't: pydicom-901 and pydicom-1139 (pre-cap pytest rejects `--no-header`) and pyvista-4315 (no `libGL`). Added `pytest 6.0.0` for `pydicom 1.3/2.0` and `libgl1` for `pyvista`
+   * **v3-v5 (3f4970e):** pyvista's `libgl1` + `libxrender1` via HTTPS apt with retries and file-checks. smoke runs 2-6 were followed and each run revealed a different failure case and the final run led every instance to test summary.
+   * **5cb185f:** the editor reformatted the pin file and it was restored byte-identical.
+- Evidence:
+   * `kill_criteria/dev23_failures.md`: run 1's classification for all the 23 instances with their respective causes for cases which failed. shows all the 18 environment failures
+   * `kill_criteria/pins/dev23_pins.json`: the 10 pin entries for all the 18 failures. some instances share the environments which is why it contains 10 entries. Every entry is stated with the failure reason.
+   * `kill_criteria/pins/swt-bench_be12d4c_dev23-pins.patch`: the changes I applied to upstream `be12d4c` of SWT-Bench with the pin-loader and constraints. It exactly reproduces my harness(`42cea99`, same git tree `0e9905c6…`), so anyone can rebuild it.
+   * `kill_criteria/pins/check_env_hashes.py`: the hash-check script which proves that the pins changes only the 18 failing instances' images.
+   * `kill_criteria/evidence/pins-2026-12-03/`: all the raw outputs, release-date look-ups, hash tables v1-v5, smoke run outputs
+
+
+### Gold runs
+
+- Runs:
+   * gold-dev23-2: Dec 3, 23 instances, 23 resolved, exit 0.
+   * gold-dev23-3: Dec 3, 23 instances, 23 resolved, exit 0.
+   * gold-dev23-cache11: Dec 4, the 11 stale-cache instances, 11 resolved, exit 0.
+   * **Note:** "resolved" is the harness's own report. Gold validity is a separate check done by `gold_check.py`.
+   * All 3 runs: harness `42cea99`(SWT-bench-commit `be12d4c` + my pins patch `kill_criteria/pins/swt-bench_be12d4c_dev23-pins.patch` ), `python -m src.main --dataset_name princeton-nlp/SWE-bench_Lite --split dev --predictions_path gold --max_workers 1 --run_id <id>`. `gold-dev23-cache11` also passed `--instance_ids` with the 11 stale-cache instances.
+   * Run 1 (`gold-dev23-1`, Dec 1, before the pins) was 5/23 and doesn't count, as the pins changed the environment.
+   * `start_run3.sh` and `start_cache11.sh` (in `kill_criteria/evidence/gold-2026-12-04/`) refuse to start a run unless every pre-flight check passes:
+      * the image has `vtk 9.2.6` and both `.so` files;
+      * the harness is at `42cea99` with a clean `src/`;
+      * the pin file loads;
+      * no outputs from an earlier attempt of the same run exist;
+      * `start_cache11.sh` only: the 44 stale cache folders (11 instances × `gold_pre`, `gold_post`, `base_pre`, `base_post`) are moved to `stale_caches_run1/` first, and the run doesn't start unless 44/44 moved and 0 are left.
+
+- Suite ran at pre-fix:
+   * 23/23 instances in run 2, 23/23 instances in run 3 and 11/11 instances in cache_11, so the dev set is 20/20, against a ≥70% go/no-go bar I set before measuring.
+   * all measured on the SWT-bench harness's containers, not my own sandbox (not built yet).
+
+- Gold check:
+   * `gold_check.py` (F2P fail→pass, P2P pass→pass, gold patch applied; reads only the run-scoped outputs, see the cache bug below): 23/23 gold-valid in both runs 2 and 3, listed-test statuses agree 23/23, `other-test-diffs=0`(unlisted tests which behaved identically across runs 2 and 3) on all 23. The 11 cache instances agree across 3 runs (`gold_check_r2r3.txt`, `gold_check_cache11_r2r3.txt`).
+   * Cross-check from separate code (`check_run.py` → `check_run2.txt`, pytest summary lines only): every instance's listed F2P/P2P counts are ≤ its pre-fix failed/passed counts. Equal for 19 of 23; smaller for 4 (astroid-1866, sqlfluff-1517, -1625, -1763), e.g. sqlfluff-1517 lists F2P 1 and P2P 42 against 3 failed and 56 passed. The lists are a subset of the tests that ran; nothing contradicts the gold check.
+
+- Limitations:
+   * Mean coverage over run 2 is 0.8634 and over run 3 is 0.8902 even though they used the same images and caches; Unexplained.
+   * The coverage in cache11 is 0.9968 and it is not comparabale as it is only for 11 instances.
+   * sqlfluff-1733's shared base outputs (base_pre/base_post) have no summary line; unexplained. Its run-scoped pred outputs are fine (1 failed, 3 passed → 4 passed), and the base outputs aren't part of any Section-8 criterion in `DESIGN.md`.
+   * 0 flaky means across 2 runs (3 for the 11), same images; SWT-bench's authors used 5 runs, and image rebuilds weren't tested.
+
+
+### Bug: stale shared cache in the harness
+
+- What slipped:
+   * The harness stores the `gold`/`base` outputs in `run_instance_swt_logs/<patch_id>/<id>/<directives>/` folder with no run ID and no environment hash. So the later runs reuse the existing cache for those instances.
+   * Run 1 wrote the outputs on the broken pre-pin environments for 11 instances(pvlib ×5, pydicom ×5, pyvista-4315) and the runs 2 & 3 silently reused them, so the harness "resolved" was partly graded against stale outputs.
+   * How the bug was found: `kill_criteria/evidence/gold-2026-12-04/cache_diag.py`. The output file timestamps were older than the pins, (`2026-12-01`, run 1) and had no pytest summary line. Evidence in `kill_criteria/evidence/gold-2026-12-04/cache_diag.txt`
+   * The fix: moved the stale output to `stale_caches_run1/` as evidence and regenerated them with `gold-dev23-cache11`(`kill_criteria/evidence/gold-2026-12-04/cache_diag_after.txt`) and made the gold-check read only run-scoped outputs.
+
+- Why it went unnoticed:
+   * Both runs 2 & 3 exited with code `0` and reported 23 resolved.
+   * The harness gave no warning when it re-used the cache.
+   * I checked result counts, but not where the each file came from.
+
+- Takeaway:
+   * A cache key must contain every input that can change the result. This harness's cache key lacked the environment.
+   * A check must read an output which is produced in the current run and not whatever the folder holds.
+   * Second time I've hit this: once in RCA LoRA scaling study. There I used a `lora_int_id` argument as `1` in both `LoRARequest` objects I instantiated for ft20 and ft500 adapters respectively. vLLM caches loaded adapters by `lora_int_id`, so the ft500 request silently got the cached ft20 weights. So, both sets of results came from the ft20 weights and I didn't recognize it initially as I didn't use greedy decoding. And the second time here, the harness keyed outputs by patch/instance/directives with no environment hash, so runs 2 and 3 got run 1's outputs. In both cases, `Repro-Agent` and `RCA`, the outputs looked fine which is the reason I didn't identify them initially. So, from now, before reading any result, check where each input came from (timestamps, IDs, summary lines), as `cache_diag.py` did here.
+
+
+### Bug: set -e didn't stop a failed apt install (pyvista)
+
+- What slipped:
+   * The pyvista image build ran `apt-get update && apt-get install -y libgl1` under `set -e` (`kill_criteria/evidence/pins-2026-12-03/diag3.txt`).
+   * In pins-smoke-3, `apt-get update` failed with "Hash Sum mismatch" errors, the build kept going, and the image had no `libGL.so.1` (`smoke3_then_run2.out` line 9: `cannot access '/usr/lib/x86_64-linux-gnu/libGL.so.1'`).
+   * The fix (`dev23_pins.json`, pyvista `pre_install`): apt over HTTPS, a 5-attempt retry loop, then `test -f` on `libGL.so.1` and `libXrender.so.1` as standalone commands.
+
+- Why it went unnoticed:
+   * The rule (bash manual, `set -e`): the shell does not exit when the failing command is part of an `&&` or `||` list, except the command after the final `&&`/`||`.
+   * pins-smoke-3 reported `Instances with errors: 0` and `exit=0` (`smoke3_then_run2.out` lines 2, 6); the build log only had apt's `E: Some index files failed to download. They have been ignored` (`diag3.txt` line 350). The missing library surfaced only as `ImportError: libGL.so.1` in pyvista's tests and in the pre-flight image check before run 2 (`smoke3_then_run2.out` lines 8–11: `CHECK FAILED -> run 2 NOT started`).
+
+- Takeaway:
+   * `set -e` stops the execution only when the last command in the chain (ex: `&&`) fails. Here, in the command `apt-get update && apt-get install -y libgl1`, the first command failed, so `&&` skips the second command and moves next in the execution which is why it isn't caught by `set -e`. Later, the gap was caught by the pre-flight image check before run 2. So, always check the result and not the exit status alone.
+   * Trying with retry loops helps to retry when there is a connection or network error. Here, as the required libraries are fetched through `HTTP`, they are not dropped, even when they are corrupted, so trying with retry loop alone didn't help us.
+   * HTTPS makes the retries useful; the file check make sure the library exists.
