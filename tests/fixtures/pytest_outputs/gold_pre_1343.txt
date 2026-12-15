@@ -1,0 +1,462 @@
++ source /opt/miniconda3/bin/activate
+++ _CONDA_ROOT=/opt/miniconda3
+++ . /opt/miniconda3/etc/profile.d/conda.sh
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ '[' -z '' ']'
++++ export CONDA_SHLVL=0
++++ CONDA_SHLVL=0
++++ '[' -n '' ']'
++++++ dirname /opt/miniconda3/bin/conda
+++++ dirname /opt/miniconda3/bin
++++ PATH=/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ export PATH
++++ '[' -z '' ']'
++++ PS1=
+++ conda activate
+++ local cmd=activate
+++ case "$cmd" in
+++ __conda_activate activate
+++ '[' -n '' ']'
+++ local ask_conda
++++ PS1=
++++ __conda_exe shell.posix activate
++++ /opt/miniconda3/bin/conda shell.posix activate
+++ ask_conda='PS1='\''(base) '\''
+export PATH='\''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'\''
+export CONDA_PREFIX='\''/opt/miniconda3'\''
+export CONDA_SHLVL='\''1'\''
+export CONDA_DEFAULT_ENV='\''base'\''
+export CONDA_PROMPT_MODIFIER='\''(base) '\''
+export CONDA_EXE='\''/opt/miniconda3/bin/conda'\''
+export _CE_M='\'''\''
+export _CE_CONDA='\'''\''
+export CONDA_PYTHON_EXE='\''/opt/miniconda3/bin/python'\'''
+++ eval 'PS1='\''(base) '\''
+export PATH='\''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'\''
+export CONDA_PREFIX='\''/opt/miniconda3'\''
+export CONDA_SHLVL='\''1'\''
+export CONDA_DEFAULT_ENV='\''base'\''
+export CONDA_PROMPT_MODIFIER='\''(base) '\''
+export CONDA_EXE='\''/opt/miniconda3/bin/conda'\''
+export _CE_M='\'''\''
+export _CE_CONDA='\'''\''
+export CONDA_PYTHON_EXE='\''/opt/miniconda3/bin/python'\'''
++++ PS1='(base) '
++++ export PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ export CONDA_PREFIX=/opt/miniconda3
++++ CONDA_PREFIX=/opt/miniconda3
++++ export CONDA_SHLVL=1
++++ CONDA_SHLVL=1
++++ export CONDA_DEFAULT_ENV=base
++++ CONDA_DEFAULT_ENV=base
++++ export 'CONDA_PROMPT_MODIFIER=(base) '
++++ CONDA_PROMPT_MODIFIER='(base) '
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ __conda_hashr
+++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ hash -r
++ conda activate testbed
++ local cmd=activate
++ case "$cmd" in
++ __conda_activate activate testbed
++ '[' -n '' ']'
++ local ask_conda
+++ PS1='(base) '
+++ __conda_exe shell.posix activate testbed
+++ /opt/miniconda3/bin/conda shell.posix activate testbed
++ ask_conda='PS1='\''(testbed) '\''
+export PATH='\''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'\''
+export CONDA_PREFIX='\''/opt/miniconda3/envs/testbed'\''
+export CONDA_SHLVL='\''2'\''
+export CONDA_DEFAULT_ENV='\''testbed'\''
+export CONDA_PROMPT_MODIFIER='\''(testbed) '\''
+export CONDA_PREFIX_1='\''/opt/miniconda3'\''
+export CONDA_EXE='\''/opt/miniconda3/bin/conda'\''
+export _CE_M='\'''\''
+export _CE_CONDA='\'''\''
+export CONDA_PYTHON_EXE='\''/opt/miniconda3/bin/python'\'''
++ eval 'PS1='\''(testbed) '\''
+export PATH='\''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'\''
+export CONDA_PREFIX='\''/opt/miniconda3/envs/testbed'\''
+export CONDA_SHLVL='\''2'\''
+export CONDA_DEFAULT_ENV='\''testbed'\''
+export CONDA_PROMPT_MODIFIER='\''(testbed) '\''
+export CONDA_PREFIX_1='\''/opt/miniconda3'\''
+export CONDA_EXE='\''/opt/miniconda3/bin/conda'\''
+export _CE_M='\'''\''
+export _CE_CONDA='\'''\''
+export CONDA_PYTHON_EXE='\''/opt/miniconda3/bin/python'\'''
+++ PS1='(testbed) '
+++ export PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ export CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ export CONDA_SHLVL=2
+++ CONDA_SHLVL=2
+++ export CONDA_DEFAULT_ENV=testbed
+++ CONDA_DEFAULT_ENV=testbed
+++ export 'CONDA_PROMPT_MODIFIER=(testbed) '
+++ CONDA_PROMPT_MODIFIER='(testbed) '
+++ export CONDA_PREFIX_1=/opt/miniconda3
+++ CONDA_PREFIX_1=/opt/miniconda3
+++ export CONDA_EXE=/opt/miniconda3/bin/conda
+++ CONDA_EXE=/opt/miniconda3/bin/conda
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++ __conda_hashr
++ '[' -n '' ']'
++ '[' -n '' ']'
++ hash -r
++ cd /testbed
++ git diff HEAD 2be2d83a1a9a6d3d9b85804f3ab545cecc409bb0
++ git config --global --add safe.directory /testbed
++ cd /testbed
++ git status
+On branch dev
+nothing to commit, working tree clean
++ git show
+commit 2be2d83a1a9a6d3d9b85804f3ab545cecc409bb0
+Author: Steven Loria <sloria1@gmail.com>
+Date:   Sat Aug 10 09:01:51 2019 -0400
+
+    Bump version and update changelog
+
+diff --git a/CHANGELOG.rst b/CHANGELOG.rst
+index 98ce59b9..d8c8d2d8 100644
+--- a/CHANGELOG.rst
++++ b/CHANGELOG.rst
+@@ -1,7 +1,7 @@
+ Changelog
+ ---------
+ 
+-2.20.0 (unreleased)
++2.20.0 (2019-08-10)
+ *******************
+ 
+ Bug fixes:
+diff --git a/src/marshmallow/__init__.py b/src/marshmallow/__init__.py
+index 0b99114d..5c0b031c 100644
+--- a/src/marshmallow/__init__.py
++++ b/src/marshmallow/__init__.py
+@@ -15,7 +15,7 @@ from marshmallow.utils import pprint, missing
+ from marshmallow.exceptions import ValidationError
+ from distutils.version import LooseVersion
+ 
+-__version__ = '2.19.5'
++__version__ = '2.20.0'
+ __version_info__ = tuple(LooseVersion(__version__).version)
+ __author__ = 'Steven Loria'
+ __all__ = [
++ git diff 2be2d83a1a9a6d3d9b85804f3ab545cecc409bb0
++ source /opt/miniconda3/bin/activate
+++ _CONDA_ROOT=/opt/miniconda3
+++ . /opt/miniconda3/etc/profile.d/conda.sh
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ '[' -z x ']'
+++ conda activate
+++ local cmd=activate
+++ case "$cmd" in
+++ __conda_activate activate
+++ '[' -n '' ']'
+++ local ask_conda
++++ PS1='(testbed) '
++++ __conda_exe shell.posix activate
++++ /opt/miniconda3/bin/conda shell.posix activate
+++ ask_conda='PS1='\''(base) '\''
+export PATH='\''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'\''
+export CONDA_PREFIX='\''/opt/miniconda3'\''
+export CONDA_SHLVL='\''3'\''
+export CONDA_DEFAULT_ENV='\''base'\''
+export CONDA_PROMPT_MODIFIER='\''(base) '\''
+export CONDA_PREFIX_2='\''/opt/miniconda3/envs/testbed'\''
+export CONDA_EXE='\''/opt/miniconda3/bin/conda'\''
+export _CE_M='\'''\''
+export _CE_CONDA='\'''\''
+export CONDA_PYTHON_EXE='\''/opt/miniconda3/bin/python'\'''
+++ eval 'PS1='\''(base) '\''
+export PATH='\''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'\''
+export CONDA_PREFIX='\''/opt/miniconda3'\''
+export CONDA_SHLVL='\''3'\''
+export CONDA_DEFAULT_ENV='\''base'\''
+export CONDA_PROMPT_MODIFIER='\''(base) '\''
+export CONDA_PREFIX_2='\''/opt/miniconda3/envs/testbed'\''
+export CONDA_EXE='\''/opt/miniconda3/bin/conda'\''
+export _CE_M='\'''\''
+export _CE_CONDA='\'''\''
+export CONDA_PYTHON_EXE='\''/opt/miniconda3/bin/python'\'''
++++ PS1='(base) '
++++ export PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ export CONDA_PREFIX=/opt/miniconda3
++++ CONDA_PREFIX=/opt/miniconda3
++++ export CONDA_SHLVL=3
++++ CONDA_SHLVL=3
++++ export CONDA_DEFAULT_ENV=base
++++ CONDA_DEFAULT_ENV=base
++++ export 'CONDA_PROMPT_MODIFIER=(base) '
++++ CONDA_PROMPT_MODIFIER='(base) '
++++ export CONDA_PREFIX_2=/opt/miniconda3/envs/testbed
++++ CONDA_PREFIX_2=/opt/miniconda3/envs/testbed
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ __conda_hashr
+++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ hash -r
++ conda activate testbed
++ local cmd=activate
++ case "$cmd" in
++ __conda_activate activate testbed
++ '[' -n '' ']'
++ local ask_conda
+++ PS1='(base) '
+++ __conda_exe shell.posix activate testbed
+++ /opt/miniconda3/bin/conda shell.posix activate testbed
++ ask_conda='PS1='\''(testbed) '\''
+export PATH='\''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'\''
+export CONDA_PREFIX='\''/opt/miniconda3/envs/testbed'\''
+export CONDA_SHLVL='\''4'\''
+export CONDA_DEFAULT_ENV='\''testbed'\''
+export CONDA_PROMPT_MODIFIER='\''(testbed) '\''
+export CONDA_PREFIX_3='\''/opt/miniconda3'\''
+export CONDA_EXE='\''/opt/miniconda3/bin/conda'\''
+export _CE_M='\'''\''
+export _CE_CONDA='\'''\''
+export CONDA_PYTHON_EXE='\''/opt/miniconda3/bin/python'\'''
++ eval 'PS1='\''(testbed) '\''
+export PATH='\''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'\''
+export CONDA_PREFIX='\''/opt/miniconda3/envs/testbed'\''
+export CONDA_SHLVL='\''4'\''
+export CONDA_DEFAULT_ENV='\''testbed'\''
+export CONDA_PROMPT_MODIFIER='\''(testbed) '\''
+export CONDA_PREFIX_3='\''/opt/miniconda3'\''
+export CONDA_EXE='\''/opt/miniconda3/bin/conda'\''
+export _CE_M='\'''\''
+export _CE_CONDA='\'''\''
+export CONDA_PYTHON_EXE='\''/opt/miniconda3/bin/python'\'''
+++ PS1='(testbed) '
+++ export PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ export CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ export CONDA_SHLVL=4
+++ CONDA_SHLVL=4
+++ export CONDA_DEFAULT_ENV=testbed
+++ CONDA_DEFAULT_ENV=testbed
+++ export 'CONDA_PROMPT_MODIFIER=(testbed) '
+++ CONDA_PROMPT_MODIFIER='(testbed) '
+++ export CONDA_PREFIX_3=/opt/miniconda3
+++ CONDA_PREFIX_3=/opt/miniconda3
+++ export CONDA_EXE=/opt/miniconda3/bin/conda
+++ CONDA_EXE=/opt/miniconda3/bin/conda
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++ __conda_hashr
++ '[' -n '' ']'
++ '[' -n '' ']'
++ hash -r
++ python -m pip install -e '.[dev]'
+Obtaining file:///testbed
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Getting requirements to build editable: started
+  Getting requirements to build editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Requirement already satisfied: python-dateutil in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from marshmallow==2.20.0) (3.0.0)
+Requirement already satisfied: simplejson in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from marshmallow==2.20.0) (4.3.0)
+Requirement already satisfied: pytest in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from marshmallow==2.20.0) (8.4.2)
+Requirement already satisfied: pytz in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from marshmallow==2.20.0) (2026.6)
+Requirement already satisfied: flake8==3.7.4 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from marshmallow==2.20.0) (3.7.4)
+Requirement already satisfied: tox in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from marshmallow==2.20.0) (4.30.3)
+Requirement already satisfied: entrypoints<0.4.0,>=0.3.0 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from flake8==3.7.4->marshmallow==2.20.0) (0.3)
+Requirement already satisfied: pyflakes<2.2.0,>=2.1.0 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from flake8==3.7.4->marshmallow==2.20.0) (2.1.1)
+Requirement already satisfied: pycodestyle<2.6.0,>=2.5.0 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from flake8==3.7.4->marshmallow==2.20.0) (2.5.0)
+Requirement already satisfied: mccabe<0.7.0,>=0.6.0 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from flake8==3.7.4->marshmallow==2.20.0) (0.6.1)
+Requirement already satisfied: exceptiongroup>=1 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from pytest->marshmallow==2.20.0) (1.3.2)
+Requirement already satisfied: iniconfig>=1 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from pytest->marshmallow==2.20.0) (2.1.0)
+Requirement already satisfied: packaging>=20 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from pytest->marshmallow==2.20.0) (26.3)
+Requirement already satisfied: pluggy<2,>=1.5 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from pytest->marshmallow==2.20.0) (1.6.0)
+Requirement already satisfied: pygments>=2.7.2 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from pytest->marshmallow==2.20.0) (2.21.0)
+Requirement already satisfied: tomli>=1 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from pytest->marshmallow==2.20.0) (2.5.0)
+Requirement already satisfied: typing-extensions>=4.6.0 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from exceptiongroup>=1->pytest->marshmallow==2.20.0) (4.16.0)
+Requirement already satisfied: six>=1.6 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from python-dateutil->marshmallow==2.20.0) (1.17.0)
+Requirement already satisfied: tzdata in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from python-dateutil->marshmallow==2.20.0) (2026.6)
+Requirement already satisfied: cachetools>=6.1 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from tox->marshmallow==2.20.0) (6.2.6)
+Requirement already satisfied: chardet>=5.2 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from tox->marshmallow==2.20.0) (5.2.0)
+Requirement already satisfied: colorama>=0.4.6 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from tox->marshmallow==2.20.0) (0.4.6)
+Requirement already satisfied: filelock>=3.18 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from tox->marshmallow==2.20.0) (3.19.1)
+Requirement already satisfied: platformdirs>=4.3.8 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from tox->marshmallow==2.20.0) (4.4.0)
+Requirement already satisfied: pyproject-api>=1.9.1 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from tox->marshmallow==2.20.0) (1.9.1)
+Requirement already satisfied: virtualenv>=20.31.2 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from tox->marshmallow==2.20.0) (21.15.14)
+Requirement already satisfied: distlib<1,>=0.4.3 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from virtualenv>=20.31.2->tox->marshmallow==2.20.0) (0.4.4)
+Requirement already satisfied: python-discovery>=1.6.1 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from virtualenv>=20.31.2->tox->marshmallow==2.20.0) (1.9.8)
+Building wheels for collected packages: marshmallow
+  Building editable for marshmallow (pyproject.toml): started
+  Building editable for marshmallow (pyproject.toml): finished with status 'done'
+  Created wheel for marshmallow: filename=marshmallow-2.20.0-0.editable-py2.py3-none-any.whl size=8130 sha256=ff4387241e5b22f60a8c02837f82721070d58c5d5d87f1cf7d49de79a9cec630
+  Stored in directory: /tmp/pip-ephem-wheel-cache-bnd4_fb0/wheels/7d/66/67/70d1ee2124ccf21d601c352e25cdca10f611f7c8b3f9ffb9e4
+Successfully built marshmallow
+Installing collected packages: marshmallow
+  Attempting uninstall: marshmallow
+    Found existing installation: marshmallow 2.20.0
+    Uninstalling marshmallow-2.20.0:
+      Successfully uninstalled marshmallow-2.20.0
+Successfully installed marshmallow-2.20.0
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
++ git apply -v -
+Checking patch tests/test_marshalling.py...
+Applied patch tests/test_marshalling.py cleanly.
++ python3 /root/trace.py --count -C coverage.cover --include-pattern '/testbed/(src/marshmallow/schema\.py)' -m pytest --no-header -rA -p no:cacheprovider tests/test_marshalling.py
+['--count', '-C', 'coverage.cover', '--include-pattern', '/testbed/(src/marshmallow/schema\\.py)']
+============================= test session starts ==============================
+collecting ... collected 25 items
+
+tests/test_marshalling.py::test_missing_is_falsy PASSED                  [  4%]
+tests/test_marshalling.py::TestMarshaller::test_prefix PASSED            [  8%]
+tests/test_marshalling.py::TestMarshaller::test_marshalling_generator PASSED [ 12%]
+tests/test_marshalling.py::TestMarshaller::test_default_to_missing PASSED [ 16%]
+tests/test_marshalling.py::TestMarshaller::test_serialize_fields_with_load_only_param PASSED [ 20%]
+tests/test_marshalling.py::TestMarshaller::test_missing_data_are_skipped PASSED [ 24%]
+tests/test_marshalling.py::TestMarshaller::test_serialize_with_load_only_doesnt_validate PASSED [ 28%]
+tests/test_marshalling.py::TestMarshaller::test_serialize_fields_with_dump_to_param PASSED [ 32%]
+tests/test_marshalling.py::TestMarshaller::test_serialize_fields_with_dump_to_and_prefix_params PASSED [ 36%]
+tests/test_marshalling.py::TestMarshaller::test_stores_indices_of_errors_when_many_equals_true PASSED [ 40%]
+tests/test_marshalling.py::TestMarshaller::test_doesnt_store_errors_when_index_errors_equals_false PASSED [ 44%]
+tests/test_marshalling.py::TestUnmarshaller::test_extra_data_is_ignored PASSED [ 48%]
+tests/test_marshalling.py::TestUnmarshaller::test_stores_errors PASSED   [ 52%]
+tests/test_marshalling.py::TestUnmarshaller::test_stores_indices_of_errors_when_many_equals_true PASSED [ 56%]
+tests/test_marshalling.py::TestUnmarshaller::test_doesnt_store_errors_when_index_errors_equals_false PASSED [ 60%]
+tests/test_marshalling.py::TestUnmarshaller::test_deserialize PASSED     [ 64%]
+tests/test_marshalling.py::TestUnmarshaller::test_extra_fields PASSED    [ 68%]
+tests/test_marshalling.py::TestUnmarshaller::test_deserialize_many PASSED [ 72%]
+tests/test_marshalling.py::TestUnmarshaller::test_deserialize_stores_errors PASSED [ 76%]
+tests/test_marshalling.py::TestUnmarshaller::test_deserialize_fields_with_attribute_param PASSED [ 80%]
+tests/test_marshalling.py::TestUnmarshaller::test_deserialize_fields_with_load_from_param PASSED [ 84%]
+tests/test_marshalling.py::TestUnmarshaller::test_deserialize_fields_with_dump_only_param PASSED [ 88%]
+tests/test_marshalling.py::TestUnmarshaller::test_deserialize_wrong_type_root_data PASSED [ 92%]
+tests/test_marshalling.py::TestUnmarshaller::test_deserialize_wrong_type_nested_data PASSED [ 96%]
+tests/test_marshalling.py::TestUnmarshaller::test_deserialize_wrong_nested_type_with_validates_method FAILED [100%]
+
+=================================== FAILURES ===================================
+__ TestUnmarshaller.test_deserialize_wrong_nested_type_with_validates_method ___
+tests/test_marshalling.py:303: in test_deserialize_wrong_nested_type_with_validates_method
+    result = unmarshal.deserialize(data, fields_dict)
+src/marshmallow/marshalling.py:287: in deserialize
+    value = self.call_and_store(
+src/marshmallow/marshalling.py:65: in call_and_store
+    value = getter_func(data)
+src/marshmallow/marshalling.py:282: in <lambda>
+    getter = lambda val: field_obj.deserialize(
+src/marshmallow/fields.py:265: in deserialize
+    output = self._deserialize(value, attr, data)
+src/marshmallow/fields.py:465: in _deserialize
+    data, errors = self.schema.load(value)
+src/marshmallow/schema.py:588: in load
+    result, errors = self._do_load(data, many, partial=partial, postprocess=True)
+src/marshmallow/schema.py:674: in _do_load
+    self._invoke_field_validators(unmarshal, data=result, many=many)
+src/marshmallow/schema.py:894: in _invoke_field_validators
+    value = data[field_obj.attribute or field_name]
+E   TypeError: 'NoneType' object is not subscriptable
+=============================== warnings summary ===============================
+src/marshmallow/__init__.py:19
+  /testbed/src/marshmallow/__init__.py:19: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    __version_info__ = tuple(LooseVersion(__version__).version)
+
+tests/test_marshalling.py::TestUnmarshaller::test_extra_data_is_ignored
+  /testbed/src/marshmallow/marshalling.py:253: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working
+    if not isinstance(data, collections.Mapping):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_marshalling.py::test_missing_is_falsy
+PASSED tests/test_marshalling.py::TestMarshaller::test_prefix
+PASSED tests/test_marshalling.py::TestMarshaller::test_marshalling_generator
+PASSED tests/test_marshalling.py::TestMarshaller::test_default_to_missing
+PASSED tests/test_marshalling.py::TestMarshaller::test_serialize_fields_with_load_only_param
+PASSED tests/test_marshalling.py::TestMarshaller::test_missing_data_are_skipped
+PASSED tests/test_marshalling.py::TestMarshaller::test_serialize_with_load_only_doesnt_validate
+PASSED tests/test_marshalling.py::TestMarshaller::test_serialize_fields_with_dump_to_param
+PASSED tests/test_marshalling.py::TestMarshaller::test_serialize_fields_with_dump_to_and_prefix_params
+PASSED tests/test_marshalling.py::TestMarshaller::test_stores_indices_of_errors_when_many_equals_true
+PASSED tests/test_marshalling.py::TestMarshaller::test_doesnt_store_errors_when_index_errors_equals_false
+PASSED tests/test_marshalling.py::TestUnmarshaller::test_extra_data_is_ignored
+PASSED tests/test_marshalling.py::TestUnmarshaller::test_stores_errors
+PASSED tests/test_marshalling.py::TestUnmarshaller::test_stores_indices_of_errors_when_many_equals_true
+PASSED tests/test_marshalling.py::TestUnmarshaller::test_doesnt_store_errors_when_index_errors_equals_false
+PASSED tests/test_marshalling.py::TestUnmarshaller::test_deserialize
+PASSED tests/test_marshalling.py::TestUnmarshaller::test_extra_fields
+PASSED tests/test_marshalling.py::TestUnmarshaller::test_deserialize_many
+PASSED tests/test_marshalling.py::TestUnmarshaller::test_deserialize_stores_errors
+PASSED tests/test_marshalling.py::TestUnmarshaller::test_deserialize_fields_with_attribute_param
+PASSED tests/test_marshalling.py::TestUnmarshaller::test_deserialize_fields_with_load_from_param
+PASSED tests/test_marshalling.py::TestUnmarshaller::test_deserialize_fields_with_dump_only_param
+PASSED tests/test_marshalling.py::TestUnmarshaller::test_deserialize_wrong_type_root_data
+PASSED tests/test_marshalling.py::TestUnmarshaller::test_deserialize_wrong_type_nested_data
+FAILED tests/test_marshalling.py::TestUnmarshaller::test_deserialize_wrong_nested_type_with_validates_method
+=================== 1 failed, 24 passed, 2 warnings in 0.32s ===================
++ cat coverage.cover
+{"/testbed/src/marshmallow/schema.py": {"2": 1, "3": 1, "5": 1, "6": 1, "7": 1, "8": 1, "9": 1, "10": 1, "11": 1, "12": 1, "13": 1, "15": 1, "16": 1, "18": 1, "19": 1, "20": 1, "22": 1, "23": 1, "27": 1, "29": 1, "31": 1, "54": 1, "77": 2, "182": 2, "224": 2, "967": 2, "38": 97, "39": 1687, "41": 1493, "44": 97, "45": 0, "46": 0, "47": 0, "50": 97, "42": 1396, "40": 196, "62": 18, "64": 36, "65": 133, "71": 97, "73": 18, "66": 158, "67": 79, "68": 79, "69": 79, "84": 1, "122": 1, "123": 1, "138": 1, "144": 1, "85": 18, "86": 18, "87": 18, "92": 36, "93": 18, "94": 0, "95": 0, "97": 18, "98": 18, "99": 18, "100": 18, "103": 18, "106": 18, "108": 18, "110": 18, "112": 18, "114": 36, "115": 18, "116": 18, "117": 18, "118": 18, "120": 18, "135": 18, "139": 18, "140": 18, "141": 18, "142": 18, "150": 18, "151": 18, "152": 18, "153": 1094, "157": 4102, "158": 4102, "159": 4102, "160": 3026, "161": 3026, "163": 1076, "168": 0, "170": 1076, "171": 1076, "172": 1069, "173": 1069, "175": 7, "176": 14, "179": 7, "185": 1, "186": 18, "187": 18, "188": 0, "189": 18, "190": 18, "191": 0, "192": 18, "193": 0, "195": 18, "196": 18, "197": 0, "198": 18, "199": 18, "200": 0, "201": 0, "202": 0, "204": 18, "205": 18, "206": 10, "207": 5, "208": 5, "210": 18, "211": 18, "212": 0, "213": 0, "215": 0, "217": 18, "218": 18, "219": 18, "220": 18, "221": 18, "282": 1, "283": 1, "284": 1, "285": 1, "286": 1, "287": 1, "288": 1, "289": 1, "290": 1, "291": 1, "292": 1, "293": 1, "294": 1, "295": 1, "281": 1, "298": 1, "301": 1, "303": 1, "305": 2, "342": 1, "376": 1, "381": 1, "390": 1, "391": 1, "394": 1, "395": 1, "400": 1, "410": 1, "419": 1, "420": 1, "450": 1, "451": 1, "469": 1, "555": 1, "573": 1, "591": 1, "613": 1, "633": 1, "715": 1, "732": 1, "751": 1, "777": 1, "781": 1, "807": 1, "844": 1, "854": 1, "863": 1, "907": 1, "940": 1, "340": 1, "346": 5, "347": 5, "348": 5, "349": 5, "350": 5, "351": 4, "352": 2, "354": 2, "356": 5, "357": 5, "358": 5, "359": 5, "360": 5, "361": 5, "363": 5, "364": 5, "365": 0, "366": 0, "368": 0, "370": 5, "371": 5, "372": 5, "373": 5, "374": 5, "377": 0, "378": 0, "382": 0, "383": 0, "384": 0, "385": 0, "387": 0, "388": 0, "392": 12, "396": 5, "408": 1, "415": 0, "443": 0, "444": 0, "445": 0, "447": 0, "448": 0, "460": 0, "461": 0, "462": 0, "464": 0, "465": 0, "485": 0, "486": 0, "487": 0, "488": 0, "489": 0, "491": 0, "492": 0, "493": 0, "494": 0, "495": 0, "496": 0, "497": 0, "498": 0, "499": 0, "500": 0, "502": 0, "504": 0, "505": 0, "506": 0, "507": 0, "508": 0, "509": 0, "510": 0, "512": 0, "513": 0, "514": 0, "515": 0, "516": 0, "518": 0, "519": 0, "520": 0, "521": 0, "523": 0, "524": 0, "525": 0, "527": 0, "529": 0, "530": 0, "531": 0, "532": 0, "533": 0, "534": 0, "535": 0, "536": 0, "537": 0, "538": 0, "540": 0, "541": 0, "542": 0, "543": 0, "544": 0, "545": 0, "546": 0, "547": 0, "549": 0, "550": 0, "551": 0, "553": 0, "569": 0, "570": 0, "571": 0, "588": 2, "589": 1, "608": 0, "610": 0, "611": 0, "628": 0, "629": 0, "648": 2, "649": 2, "650": 2, "651": 2, "652": 2, "653": 2, "654": 4, "655": 2, "656": 2, "657": 2, "658": 2, "659": 0, "660": 0, "661": 0, "662": 2, "663": 2, "664": 4, "665": 2, "666": 2, "667": 2, "668": 2, "669": 2, "670": 2, "672": 0, "673": 0, "674": 2, "675": 1, "676": 1, "678": 1, "679": 2, "680": 1, "681": 0, "682": 0, "683": 1, "684": 2, "685": 1, "686": 0, "687": 0, "689": 1, "690": 0, "691": 0, "692": 0, "693": 0, "694": 0, "695": 0, "696": 0, "697": 0, "698": 1, "700": 1, "701": 0, "702": 4, "703": 1, "704": 1, "705": 1, "706": 1, "707": 1, "709": 1, "710": 1, "711": 0, "713": 1, "717": 5, "719": 0, "721": 0, "722": 0, "724": 5, "726": 0, "728": 0, "729": 0, "735": 0, "737": 0, "738": 0, "739": 0, "741": 0, "742": 0, "743": 0, "744": 0, "745": 0, "746": 0, "747": 0, "748": 0, "749": 0, "753": 5, "755": 0, "756": 0, "758": 0, "759": 5, "761": 1, "762": 4, "764": 0, "765": 0, "767": 4, "770": 5, "771": 5, "773": 5, "774": 5, "775": 5, "779": 73, "788": 78, "789": 73, "790": 73, "791": 0, "792": 73, "793": 0, "794": 73, "795": 73, "796": 0, "798": 0, "799": 0, "800": 0, "803": 0, "804": 0, "805": 5, "816": 5, "817": 0, "818": 0, "819": 0, "820": 0, "821": 5, "822": 78, "823": 73, "824": 60, "826": 13, "827": 0, "828": 0, "829": 0, "830": 0, "832": 0, "833": 0, "834": 0, "835": 0, "836": 0, "837": 0, "839": 13, "841": 13, "842": 5, "848": 0, "849": 0, "850": 0, "851": 0, "852": 0, "857": 4, "858": 2, "859": 4, "860": 2, "861": 2, "864": 2, "865": 1, "866": 1, "867": 1, "869": 1, "870": 1, "871": 0, "872": 0, "873": 0, "874": 0, "876": 1, "877": 0, "878": 0, "879": 0, "880": 0, "881": 0, "883": 0, "884": 0, "885": 0, "886": 0, "887": 0, "888": 0, "890": 0, "891": 0, "893": 1, "894": 1, "895": 1, "896": 0, "898": 0, "899": 0, "900": 0, "901": 0, "902": 0, "904": 0, "905": 0, "909": 2, "910": 2, "911": 0, "912": 0, "913": 0, "915": 0, "916": 0, "917": 0, "919": 0, "920": 0, "921": 0, "922": 0, "923": 0, "924": 0, "925": 0, "926": 0, "927": 0, "928": 0, "930": 0, "931": 0, "932": 0, "933": 0, "934": 0, "935": 0, "936": 2, "937": 0, "938": 2, "941": 4, "943": 0, "945": 0, "946": 0, "948": 0, "949": 0, "950": 0, "952": 0, "953": 0, "954": 0, "955": 0, "956": 0, "958": 0, "960": 0, "961": 0, "963": 0, "964": 4, "968": 1}}
++ git checkout 2be2d83a1a9a6d3d9b85804f3ab545cecc409bb0
+M	tests/test_marshalling.py
+Note: switching to '2be2d83a1a9a6d3d9b85804f3ab545cecc409bb0'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at 2be2d83a Bump version and update changelog
++ git apply /root/pre_state.patch
+error: unrecognized input

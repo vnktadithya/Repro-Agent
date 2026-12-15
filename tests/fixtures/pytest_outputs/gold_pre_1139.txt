@@ -1,0 +1,458 @@
++ source /opt/miniconda3/bin/activate
+++ _CONDA_ROOT=/opt/miniconda3
+++ . /opt/miniconda3/etc/profile.d/conda.sh
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ '[' -z '' ']'
++++ export CONDA_SHLVL=0
++++ CONDA_SHLVL=0
++++ '[' -n '' ']'
++++++ dirname /opt/miniconda3/bin/conda
+++++ dirname /opt/miniconda3/bin
++++ PATH=/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ export PATH
++++ '[' -z '' ']'
++++ PS1=
+++ conda activate
+++ local cmd=activate
+++ case "$cmd" in
+++ __conda_activate activate
+++ '[' -n '' ']'
+++ local ask_conda
++++ PS1=
++++ __conda_exe shell.posix activate
++++ /opt/miniconda3/bin/conda shell.posix activate
+++ ask_conda='PS1='\''(base) '\''
+export PATH='\''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'\''
+export CONDA_PREFIX='\''/opt/miniconda3'\''
+export CONDA_SHLVL='\''1'\''
+export CONDA_DEFAULT_ENV='\''base'\''
+export CONDA_PROMPT_MODIFIER='\''(base) '\''
+export CONDA_EXE='\''/opt/miniconda3/bin/conda'\''
+export _CE_M='\'''\''
+export _CE_CONDA='\'''\''
+export CONDA_PYTHON_EXE='\''/opt/miniconda3/bin/python'\'''
+++ eval 'PS1='\''(base) '\''
+export PATH='\''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'\''
+export CONDA_PREFIX='\''/opt/miniconda3'\''
+export CONDA_SHLVL='\''1'\''
+export CONDA_DEFAULT_ENV='\''base'\''
+export CONDA_PROMPT_MODIFIER='\''(base) '\''
+export CONDA_EXE='\''/opt/miniconda3/bin/conda'\''
+export _CE_M='\'''\''
+export _CE_CONDA='\'''\''
+export CONDA_PYTHON_EXE='\''/opt/miniconda3/bin/python'\'''
++++ PS1='(base) '
++++ export PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ export CONDA_PREFIX=/opt/miniconda3
++++ CONDA_PREFIX=/opt/miniconda3
++++ export CONDA_SHLVL=1
++++ CONDA_SHLVL=1
++++ export CONDA_DEFAULT_ENV=base
++++ CONDA_DEFAULT_ENV=base
++++ export 'CONDA_PROMPT_MODIFIER=(base) '
++++ CONDA_PROMPT_MODIFIER='(base) '
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ __conda_hashr
+++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ hash -r
++ conda activate testbed
++ local cmd=activate
++ case "$cmd" in
++ __conda_activate activate testbed
++ '[' -n '' ']'
++ local ask_conda
+++ PS1='(base) '
+++ __conda_exe shell.posix activate testbed
+++ /opt/miniconda3/bin/conda shell.posix activate testbed
++ ask_conda='PS1='\''(testbed) '\''
+export PATH='\''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'\''
+export CONDA_PREFIX='\''/opt/miniconda3/envs/testbed'\''
+export CONDA_SHLVL='\''2'\''
+export CONDA_DEFAULT_ENV='\''testbed'\''
+export CONDA_PROMPT_MODIFIER='\''(testbed) '\''
+export CONDA_PREFIX_1='\''/opt/miniconda3'\''
+export CONDA_EXE='\''/opt/miniconda3/bin/conda'\''
+export _CE_M='\'''\''
+export _CE_CONDA='\'''\''
+export CONDA_PYTHON_EXE='\''/opt/miniconda3/bin/python'\'''
++ eval 'PS1='\''(testbed) '\''
+export PATH='\''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'\''
+export CONDA_PREFIX='\''/opt/miniconda3/envs/testbed'\''
+export CONDA_SHLVL='\''2'\''
+export CONDA_DEFAULT_ENV='\''testbed'\''
+export CONDA_PROMPT_MODIFIER='\''(testbed) '\''
+export CONDA_PREFIX_1='\''/opt/miniconda3'\''
+export CONDA_EXE='\''/opt/miniconda3/bin/conda'\''
+export _CE_M='\'''\''
+export _CE_CONDA='\'''\''
+export CONDA_PYTHON_EXE='\''/opt/miniconda3/bin/python'\'''
+++ PS1='(testbed) '
+++ export PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ export CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ export CONDA_SHLVL=2
+++ CONDA_SHLVL=2
+++ export CONDA_DEFAULT_ENV=testbed
+++ CONDA_DEFAULT_ENV=testbed
+++ export 'CONDA_PROMPT_MODIFIER=(testbed) '
+++ CONDA_PROMPT_MODIFIER='(testbed) '
+++ export CONDA_PREFIX_1=/opt/miniconda3
+++ CONDA_PREFIX_1=/opt/miniconda3
+++ export CONDA_EXE=/opt/miniconda3/bin/conda
+++ CONDA_EXE=/opt/miniconda3/bin/conda
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++ __conda_hashr
++ '[' -n '' ']'
++ '[' -n '' ']'
++ hash -r
++ cd /testbed
++ git diff HEAD b9fb05c177b685bf683f7f57b2d57374eb7d882d
++ git config --global --add safe.directory /testbed
++ cd /testbed
++ git status
+On branch main
+nothing to commit, working tree clean
++ git show
+commit b9fb05c177b685bf683f7f57b2d57374eb7d882d
+Author: Ram Rachum <ram@rachum.com>
+Date:   Thu Jun 25 21:40:40 2020 +0300
+
+    Refactor codedict._filtered (#1134)
+    
+    * Refactor codedict._filtered
+    * use generators/lazy evaluation where possible
+
+diff --git a/pydicom/sr/codedict.py b/pydicom/sr/codedict.py
+index ff53d6fd8c..aec199d2a6 100644
+--- a/pydicom/sr/codedict.py
++++ b/pydicom/sr/codedict.py
+@@ -15,17 +15,15 @@ cid_for_name = {v: k for k, v in name_for_cid.items()}
+ 
+ 
+ def _filtered(allnames, filters):
+-    """Helper function for dir() methods"""
+-    matches = {}
+-    for filter_ in filters:
+-        filter_ = filter_.lower()
+-        match = [x for x in allnames if x.lower().find(filter_) != -1]
+-        matches.update(dict([(x, 1) for x in match]))
+-    if filters:
+-        names = sorted(matches.keys())
+-        return names
+-    else:
+-        return sorted(allnames)
++    if not filters:
++        return sorted(set(allnames))
++    lowered_filters = tuple(filter.lower() for filter in filters)
++    return sorted(set(
++        name for name in allnames if
++        any((lowered_filter in name.lower())
++            for lowered_filter in lowered_filters)
++    ))
++
+ 
+ 
+ class _CID_Dict:
+@@ -139,8 +137,8 @@ class _CID_Dict:
+             The matching SR keywords. If no filters are
+             used then all keywords are returned.
+         """
+-        allnames = set(chain.from_iterable(cid_concepts[self.cid].values()))
+-        return _filtered(allnames, filters)
++        return _filtered(chain.from_iterable(cid_concepts[self.cid].values()),
++                         filters)
+ 
+     def __contains__(self, code):
+         """Checks whether a given code is a member of the context group.
+@@ -250,8 +248,7 @@ class _CodesDict:
+             used then all keywords are returned.
+ 
+         """
+-        allnames = set(chain.from_iterable(self._dict.values()))
+-        return _filtered(allnames, filters)
++        return _filtered(chain.from_iterable(self._dict.values()), filters)
+ 
+     def schemes(self):
+         return self._dict.keys()
++ git diff b9fb05c177b685bf683f7f57b2d57374eb7d882d
++ source /opt/miniconda3/bin/activate
+++ _CONDA_ROOT=/opt/miniconda3
+++ . /opt/miniconda3/etc/profile.d/conda.sh
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ '[' -z x ']'
+++ conda activate
+++ local cmd=activate
+++ case "$cmd" in
+++ __conda_activate activate
+++ '[' -n '' ']'
+++ local ask_conda
++++ PS1='(testbed) '
++++ __conda_exe shell.posix activate
++++ /opt/miniconda3/bin/conda shell.posix activate
+++ ask_conda='PS1='\''(base) '\''
+export PATH='\''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'\''
+export CONDA_PREFIX='\''/opt/miniconda3'\''
+export CONDA_SHLVL='\''3'\''
+export CONDA_DEFAULT_ENV='\''base'\''
+export CONDA_PROMPT_MODIFIER='\''(base) '\''
+export CONDA_PREFIX_2='\''/opt/miniconda3/envs/testbed'\''
+export CONDA_EXE='\''/opt/miniconda3/bin/conda'\''
+export _CE_M='\'''\''
+export _CE_CONDA='\'''\''
+export CONDA_PYTHON_EXE='\''/opt/miniconda3/bin/python'\'''
+++ eval 'PS1='\''(base) '\''
+export PATH='\''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'\''
+export CONDA_PREFIX='\''/opt/miniconda3'\''
+export CONDA_SHLVL='\''3'\''
+export CONDA_DEFAULT_ENV='\''base'\''
+export CONDA_PROMPT_MODIFIER='\''(base) '\''
+export CONDA_PREFIX_2='\''/opt/miniconda3/envs/testbed'\''
+export CONDA_EXE='\''/opt/miniconda3/bin/conda'\''
+export _CE_M='\'''\''
+export _CE_CONDA='\'''\''
+export CONDA_PYTHON_EXE='\''/opt/miniconda3/bin/python'\'''
++++ PS1='(base) '
++++ export PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ export CONDA_PREFIX=/opt/miniconda3
++++ CONDA_PREFIX=/opt/miniconda3
++++ export CONDA_SHLVL=3
++++ CONDA_SHLVL=3
++++ export CONDA_DEFAULT_ENV=base
++++ CONDA_DEFAULT_ENV=base
++++ export 'CONDA_PROMPT_MODIFIER=(base) '
++++ CONDA_PROMPT_MODIFIER='(base) '
++++ export CONDA_PREFIX_2=/opt/miniconda3/envs/testbed
++++ CONDA_PREFIX_2=/opt/miniconda3/envs/testbed
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ __conda_hashr
+++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ hash -r
++ conda activate testbed
++ local cmd=activate
++ case "$cmd" in
++ __conda_activate activate testbed
++ '[' -n '' ']'
++ local ask_conda
+++ PS1='(base) '
+++ __conda_exe shell.posix activate testbed
+++ /opt/miniconda3/bin/conda shell.posix activate testbed
++ ask_conda='PS1='\''(testbed) '\''
+export PATH='\''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'\''
+export CONDA_PREFIX='\''/opt/miniconda3/envs/testbed'\''
+export CONDA_SHLVL='\''4'\''
+export CONDA_DEFAULT_ENV='\''testbed'\''
+export CONDA_PROMPT_MODIFIER='\''(testbed) '\''
+export CONDA_PREFIX_3='\''/opt/miniconda3'\''
+export CONDA_EXE='\''/opt/miniconda3/bin/conda'\''
+export _CE_M='\'''\''
+export _CE_CONDA='\'''\''
+export CONDA_PYTHON_EXE='\''/opt/miniconda3/bin/python'\'''
++ eval 'PS1='\''(testbed) '\''
+export PATH='\''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'\''
+export CONDA_PREFIX='\''/opt/miniconda3/envs/testbed'\''
+export CONDA_SHLVL='\''4'\''
+export CONDA_DEFAULT_ENV='\''testbed'\''
+export CONDA_PROMPT_MODIFIER='\''(testbed) '\''
+export CONDA_PREFIX_3='\''/opt/miniconda3'\''
+export CONDA_EXE='\''/opt/miniconda3/bin/conda'\''
+export _CE_M='\'''\''
+export _CE_CONDA='\'''\''
+export CONDA_PYTHON_EXE='\''/opt/miniconda3/bin/python'\'''
+++ PS1='(testbed) '
+++ export PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ export CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ export CONDA_SHLVL=4
+++ CONDA_SHLVL=4
+++ export CONDA_DEFAULT_ENV=testbed
+++ CONDA_DEFAULT_ENV=testbed
+++ export 'CONDA_PROMPT_MODIFIER=(testbed) '
+++ CONDA_PROMPT_MODIFIER='(testbed) '
+++ export CONDA_PREFIX_3=/opt/miniconda3
+++ CONDA_PREFIX_3=/opt/miniconda3
+++ export CONDA_EXE=/opt/miniconda3/bin/conda
+++ CONDA_EXE=/opt/miniconda3/bin/conda
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++ __conda_hashr
++ '[' -n '' ']'
++ '[' -n '' ']'
++ hash -r
++ python -m pip install -e .
+Obtaining file:///testbed
+  Preparing metadata (setup.py): started
+  Preparing metadata (setup.py): finished with status 'done'
+Installing collected packages: pydicom
+  Attempting uninstall: pydicom
+    Found existing installation: pydicom 2.1.0.dev0
+    Uninstalling pydicom-2.1.0.dev0:
+      Successfully uninstalled pydicom-2.1.0.dev0
+  Running setup.py develop for pydicom
+  DEPRECATION: Legacy editable install of pydicom==2.1.0.dev0 from file:///testbed (setup.py develop) is deprecated. pip 25.0 will enforce this behaviour change. A possible replacement is to add a pyproject.toml or enable --use-pep517, and use setuptools >= 64. If the resulting installation is not behaving as expected, try using --config-settings editable_mode=compat. Please consult the setuptools documentation for more information. Discussion can be found at https://github.com/pypa/pip/issues/11457
+Successfully installed pydicom
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
++ git apply -v -
+<stdin>:49: trailing whitespace.
+        
+Checking patch pydicom/tests/test_valuerep.py...
+Applied patch pydicom/tests/test_valuerep.py cleanly.
+warning: 1 line adds whitespace errors.
++ python3 /root/trace.py --count -C coverage.cover --include-pattern '/testbed/(pydicom/valuerep\.py)' -m pytest --no-header -rA -p no:cacheprovider pydicom/tests/test_valuerep.py
+['--count', '-C', 'coverage.cover', '--include-pattern', '/testbed/(pydicom/valuerep\\.py)']
+============================= test session starts ==============================
+collected 41 items
+
+pydicom/tests/test_valuerep.py ...................................FFF... [100%]
+
+=================================== FAILURES ===================================
+___________________________ TestPersonName.test_next ___________________________
+
+self = <pydicom.tests.test_valuerep.TestPersonName object at 0x7fb2173a81c0>
+
+    def test_next(self):
+        """Test that the next function works on it's own"""
+        # Test getting the first character
+        pn1 = PersonName("John^Doe^^Dr", encodings=default_encoding)
+>       pn1_itr = iter(pn1)
+E       TypeError: 'PersonName' object is not iterable
+
+pydicom/tests/test_valuerep.py:434: TypeError
+_________________________ TestPersonName.test_iterator _________________________
+
+self = <pydicom.tests.test_valuerep.TestPersonName object at 0x7fb217343d90>
+
+    def test_iterator(self):
+        """Test that iterators can be corretly constructed"""
+        name_str = "John^Doe^^Dr"
+        pn1 = PersonName(name_str)
+    
+>       for i, c in enumerate(pn1):
+E       TypeError: 'PersonName' object is not iterable
+
+pydicom/tests/test_valuerep.py:472: TypeError
+_________________________ TestPersonName.test_contains _________________________
+
+self = <pydicom.tests.test_valuerep.TestPersonName object at 0x7fb21700d1c0>
+
+    def test_contains(self):
+        """Test that characters can be check if they are within the name"""
+        pn1 = PersonName("John^Doe")
+>       assert ("J" in pn1) == True
+E       TypeError: argument of type 'PersonName' is not iterable
+
+pydicom/tests/test_valuerep.py:482: TypeError
+==================================== PASSES ====================================
+______________ TestBadValueRead.test_read_bad_value_in_VR_default ______________
+------------------------------ Captured log call -------------------------------
+WARNING  pydicom:values.py:333 Expected length to be even multiple of number size
+WARNING  pydicom:values.py:333 Expected length to be even multiple of number size
+=========================== short test summary info ============================
+PASSED pydicom/tests/test_valuerep.py::TestTM::test_pickling
+PASSED pydicom/tests/test_valuerep.py::TestDT::test_pickling
+PASSED pydicom/tests/test_valuerep.py::TestDA::test_pickling
+PASSED pydicom/tests/test_valuerep.py::TestDS::test_empty_value
+PASSED pydicom/tests/test_valuerep.py::TestDS::test_float_values
+PASSED pydicom/tests/test_valuerep.py::TestDSfloat::test_pickling
+PASSED pydicom/tests/test_valuerep.py::TestDSfloat::test_str
+PASSED pydicom/tests/test_valuerep.py::TestDSfloat::test_repr
+PASSED pydicom/tests/test_valuerep.py::TestDSdecimal::test_pickling
+PASSED pydicom/tests/test_valuerep.py::TestDSdecimal::test_float_value
+PASSED pydicom/tests/test_valuerep.py::TestIS::test_empty_value
+PASSED pydicom/tests/test_valuerep.py::TestIS::test_valid_value
+PASSED pydicom/tests/test_valuerep.py::TestIS::test_invalid_value
+PASSED pydicom/tests/test_valuerep.py::TestIS::test_pickling
+PASSED pydicom/tests/test_valuerep.py::TestIS::test_longint
+PASSED pydicom/tests/test_valuerep.py::TestIS::test_overflow
+PASSED pydicom/tests/test_valuerep.py::TestIS::test_str
+PASSED pydicom/tests/test_valuerep.py::TestIS::test_repr
+PASSED pydicom/tests/test_valuerep.py::TestBadValueRead::test_read_bad_value_in_VR_default
+PASSED pydicom/tests/test_valuerep.py::TestBadValueRead::test_read_bad_value_in_VR_enforce_valid_value
+PASSED pydicom/tests/test_valuerep.py::TestDecimalString::test_DS_decimal_set
+PASSED pydicom/tests/test_valuerep.py::TestDecimalString::test_valid_decimal_strings
+PASSED pydicom/tests/test_valuerep.py::TestDecimalString::test_invalid_decimal_strings
+PASSED pydicom/tests/test_valuerep.py::TestPersonName::test_last_first
+PASSED pydicom/tests/test_valuerep.py::TestPersonName::test_copy
+PASSED pydicom/tests/test_valuerep.py::TestPersonName::test_three_component
+PASSED pydicom/tests/test_valuerep.py::TestPersonName::test_formatting
+PASSED pydicom/tests/test_valuerep.py::TestPersonName::test_unicode_kr
+PASSED pydicom/tests/test_valuerep.py::TestPersonName::test_unicode_jp_from_bytes
+PASSED pydicom/tests/test_valuerep.py::TestPersonName::test_unicode_jp_from_bytes_comp_delimiter
+PASSED pydicom/tests/test_valuerep.py::TestPersonName::test_unicode_jp_from_bytes_caret_delimiter
+PASSED pydicom/tests/test_valuerep.py::TestPersonName::test_unicode_jp_from_unicode
+PASSED pydicom/tests/test_valuerep.py::TestPersonName::test_not_equal
+PASSED pydicom/tests/test_valuerep.py::TestPersonName::test_encoding_carried
+PASSED pydicom/tests/test_valuerep.py::TestPersonName::test_hash
+PASSED pydicom/tests/test_valuerep.py::TestDateTime::test_date
+PASSED pydicom/tests/test_valuerep.py::TestDateTime::test_date_time
+PASSED pydicom/tests/test_valuerep.py::TestDateTime::test_time
+FAILED pydicom/tests/test_valuerep.py::TestPersonName::test_next - TypeError:...
+FAILED pydicom/tests/test_valuerep.py::TestPersonName::test_iterator - TypeEr...
+FAILED pydicom/tests/test_valuerep.py::TestPersonName::test_contains - TypeEr...
+========================= 3 failed, 38 passed in 0.93s =========================
++ cat coverage.cover
+{"/testbed/pydicom/valuerep.py": {"2": 1, "3": 1, "4": 1, "5": 1, "7": 1, "10": 1, "11": 1, "14": 1, "19": 1, "25": 1, "33": 1, "37": 1, "40": 2, "116": 2, "228": 2, "313": 2, "354": 2, "436": 1, "437": 0, "439": 1, "442": 1, "460": 2, "506": 1, "537": 1, "546": 1, "577": 1, "609": 2, "831": 1, "45": 1, "47": 1, "51": 1, "55": 1, "58": 1, "61": 1, "100": 1, "106": 1, "112": 1, "48": 4, "49": 1, "52": 2, "53": 1, "56": 0, "59": 1, "73": 5, "74": 4, "75": 2, "76": 2, "77": 2, "78": 2, "79": 2, "82": 1, "83": 1, "84": 1, "85": 1, "86": 1, "87": 1, "89": 0, "90": 0, "91": 0, "92": 0, "93": 0, "94": 1, "95": 0, "97": 1, "98": 5, "101": 4, "102": 3, "103": 1, "104": 0, "107": 4, "108": 4, "110": 0, "113": 2, "121": 1, "122": 1, "124": 1, "128": 1, "132": 1, "135": 1, "138": 1, "139": 1, "142": 1, "212": 1, "218": 1, "224": 1, "125": 4, "126": 1, "129": 2, "130": 1, "133": 0, "136": 1, "140": 1, "154": 6, "155": 5, "156": 5, "157": 5, "158": 5, "159": 5, "160": 1, "162": 4, "163": 5, "164": 1, "166": 4, "167": 5, "168": 2, "170": 3, "171": 5, "172": 2, "174": 3, "175": 5, "176": 3, "177": 3, "179": 2, "180": 2, "181": 2, "182": 1, "184": 1, "185": 5, "186": 5, "187": 1, "188": 1, "189": 1, "190": 1, "191": 1, "192": 1, "194": 4, "195": 15, "196": 10, "197": 5, "199": 0, "200": 0, "201": 0, "202": 0, "203": 0, "204": 1, "205": 0, "206": 0, "207": 0, "209": 1, "210": 6, "213": 6, "214": 5, "215": 1, "216": 0, "219": 6, "220": 6, "222": 0, "225": 4, "233": 1, "234": 1, "236": 1, "240": 1, "244": 1, "247": 1, "250": 1, "297": 1, "303": 1, "309": 1, "237": 4, "238": 1, "241": 2, "242": 1, "245": 0, "248": 1, "262": 5, "263": 4, "264": 4, "265": 3, "266": 3, "267": 3, "268": 0, "270": 3, "271": 3, "272": 1, "273": 1, "275": 2, "276": 2, "277": 2, "278": 1, "280": 1, "281": 6, "282": 3, "283": 1, "284": 1, "286": 0, "287": 0, "288": 0, "289": 0, "290": 1, "291": 0, "292": 0, "294": 1, "295": 5, "298": 4, "299": 3, "300": 1, "301": 0, "304": 4, "305": 4, "307": 0, "310": 2, "320": 1, "322": 1, "326": 1, "330": 1, "343": 1, "350": 1, "323": 4, "324": 1, "327": 2, "328": 1, "337": 7, "338": 7, "339": 3, "340": 4, "341": 0, "344": 2, "345": 1, "348": 1, "351": 3, "362": 1, "364": 1, "368": 1, "372": 1, "413": 1, "425": 1, "431": 1, "365": 0, "366": 0, "369": 0, "370": 0, "384": 7, "387": 7, "388": 4, "391": 4, "392": 2, "393": 7, "394": 0, "395": 7, "396": 1, "401": 1, "402": 6, "403": 6, "404": 6, "405": 1, "410": 1, "411": 5, "420": 5, "421": 3, "422": 2, "423": 0, "426": 8, "427": 1, "429": 7, "432": 0, "453": 7, "454": 5, "455": 7, "456": 2, "457": 5, "467": 1, "488": 1, "495": 1, "502": 1, "469": 19, "470": 1, "471": 18, "472": 1, "474": 17, "478": 13, "479": 1, "481": 12, "482": 12, "483": 1, "484": 1, "485": 1, "486": 11, "490": 9, "491": 3, "492": 6, "493": 0, "496": 2, "497": 1, "500": 1, "503": 3, "526": 3, "527": 0, "528": 3, "530": 3, "531": 3, "532": 3, "534": 0, "539": 20, "540": 14, "541": 5, "542": 9, "543": 6, "564": 4, "566": 4, "567": 0, "569": 36, "570": 16, "572": 4, "573": 0, "574": 4, "595": 0, "597": 0, "598": 0, "599": 0, "600": 0, "601": 0, "604": 0, "605": 0, "606": 0, "610": 1, "616": 1, "642": 1, "653": 1, "654": 1, "669": 1, "675": 1, "676": 1, "684": 1, "685": 1, "693": 1, "694": 1, "702": 1, "703": 1, "711": 1, "712": 1, "720": 1, "721": 1, "732": 1, "733": 1, "744": 1, "747": 1, "750": 1, "753": 1, "756": 1, "759": 1, "787": 1, "816": 1, "819": 1, "823": 1, "612": 22, "613": 0, "614": 22, "617": 20, "618": 1, "619": 1, "620": 1, "621": 19, "623": 4, "624": 4, "627": 15, "631": 15, "632": 15, "634": 15, "635": 0, "636": 15, "639": 20, "640": 20, "647": 1, "648": 8, "651": 7, "662": 53, "663": 4, "664": 4, "665": 4, "667": 53, "670": 20, "671": 20, "672": 4, "673": 4, "682": 8, "691": 8, "700": 1, "709": 1, "718": 2, "727": 6, "728": 6, "729": 1, "730": 1, "739": 7, "740": 7, "741": 2, "742": 2, "745": 5, "748": 1, "751": 6, "754": 0, "757": 6, "776": 4, "777": 4, "780": 0, "781": 0, "783": 0, "784": 0, "785": 0, "804": 0, "808": 0, "809": 0, "810": 0, "812": 0, "813": 0, "814": 0, "817": 1, "820": 1, "821": 1, "824": 0, "825": 0, "826": 0, "827": 0}}
++ git checkout b9fb05c177b685bf683f7f57b2d57374eb7d882d
+Note: switching to 'b9fb05c177b685bf683f7f57b2d57374eb7d882d'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at b9fb05c177 Refactor codedict._filtered (#1134)
+M	pydicom/tests/test_valuerep.py
++ git apply /root/pre_state.patch
+error: unrecognized input
