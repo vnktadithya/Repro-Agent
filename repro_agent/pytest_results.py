@@ -1,10 +1,18 @@
 import re
+from dataclasses import dataclass
+
+@dataclass(frozen=True)
+class PytestReport:
+    results: tuple[tuple[str, str], ...]
+    skipped: tuple[str, ...]
+    counts: dict[str, int] | None
 
 SUMMARY_WORDS = ["passed", "failed", "skipped", "xfailed", "xpassed", "error", "warning", "deselected"]
 CASE_MAP = {
     "warnings": "warning",
     "errors": "error"
     }
+STATUS_WORDS = ["PASSED", "FAILED", "ERROR", "XFAIL", "XPASS"]
 
 summary_line_pattern = re.compile(r"=+ ([a-zA-Z0-9 ,]+) in \d+\.\d+s(?: \(\d+:\d+:\d+\))? =+")
 header_pattern = re.compile(r"=+ short test summary info =+")
@@ -36,7 +44,6 @@ def parse_counts(body: str) -> dict[str, int]:
 def find_section(lines: list[str]) -> tuple[int | None, int | None]:
     header = None
     summary = None
-    header_start = 0
     for i in range(len(lines)-1, -1, -1):
         if re.fullmatch(summary_line_pattern, lines[i]):
             summary = i
@@ -53,3 +60,57 @@ def find_section(lines: list[str]) -> tuple[int | None, int | None]:
             break
 
     return header, summary
+
+def parse_status_line(line: str) -> tuple[str, str] | None:
+    partitions = line.partition(" ")
+    status = partitions[0]
+    text = partitions[2]
+    if status in STATUS_WORDS:
+        open_bracket_count = 0
+        closed_bracket_count = 0
+        nodeid = ""
+        # the nodeid ends at first space outside [], with unbalanced brackets, 
+        # rest of the line is taken which is correct for PASSED lines, 
+        # but would include the message for FAILED or ERROR lines.
+        for char in text:
+            if char == " " and open_bracket_count == closed_bracket_count:
+                break
+            elif char == "[":
+                open_bracket_count += 1
+            elif char == "]":
+                closed_bracket_count += 1
+            nodeid += char
+
+        return (status, nodeid)
+
+    elif status == "SKIPPED":
+        return (status, text)
+
+    else:
+        return None
+
+
+def parse_pytest_output(text: str) -> PytestReport:
+    
+    lines = text.splitlines()
+    header, summary = find_section(lines)
+    counts = None
+    if summary is not None:
+        summary_line = re.fullmatch(summary_line_pattern, lines[summary]) # can't be None as find_section() already matched the line
+        counts = parse_counts(summary_line.group(1))
+    if header is None:
+        return PytestReport(results=(), skipped=(), counts=counts)
+    
+    results = []
+    skipped = []
+    for line in lines[header+1 : summary]:
+        result = parse_status_line(line)
+        if result is None:
+            continue
+        elif result[0] == "SKIPPED":
+            skipped.append(result[1])
+        else:
+            results.append(result)
+
+    pytest_report = PytestReport(results=tuple(results), skipped=tuple(skipped), counts=counts)
+    return pytest_report
