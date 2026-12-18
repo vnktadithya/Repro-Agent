@@ -1,0 +1,64 @@
+/testbed/astroid/interpreter/_import/util.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+import guard: /testbed/astroid/__init__.py
+============================= test session starts ==============================
+collected 46 items
+
+tests/unittest_modutils.py ............................................. [ 97%]
+.                                                                        [100%]
+
+=============================== warnings summary ===============================
+astroid/interpreter/_import/util.py:7
+  /testbed/astroid/interpreter/_import/util.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+    import pkg_resources
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/unittest_modutils.py::ModuleFileTest::test_find_egg_module
+PASSED tests/unittest_modutils.py::ModuleFileTest::test_find_zipped_module
+PASSED tests/unittest_modutils.py::LoadModuleFromNameTest::test_known_values_load_module_from_name_1
+PASSED tests/unittest_modutils.py::LoadModuleFromNameTest::test_known_values_load_module_from_name_2
+PASSED tests/unittest_modutils.py::LoadModuleFromNameTest::test_raise_load_module_from_name_1
+PASSED tests/unittest_modutils.py::GetModulePartTest::test_get_module_part_exception
+PASSED tests/unittest_modutils.py::GetModulePartTest::test_known_values_get_builtin_module_part
+PASSED tests/unittest_modutils.py::GetModulePartTest::test_known_values_get_compiled_module_part
+PASSED tests/unittest_modutils.py::GetModulePartTest::test_known_values_get_module_part_1
+PASSED tests/unittest_modutils.py::GetModulePartTest::test_known_values_get_module_part_2
+PASSED tests/unittest_modutils.py::GetModulePartTest::test_known_values_get_module_part_3
+PASSED tests/unittest_modutils.py::ModPathFromFileTest::test_import_symlink_both_outside_of_path
+PASSED tests/unittest_modutils.py::ModPathFromFileTest::test_import_symlink_with_source_outside_of_path
+PASSED tests/unittest_modutils.py::ModPathFromFileTest::test_known_values_modpath_from_file_1
+PASSED tests/unittest_modutils.py::ModPathFromFileTest::test_load_from_module_symlink_on_symlinked_paths_in_syspath
+PASSED tests/unittest_modutils.py::ModPathFromFileTest::test_raise_modpath_from_file_exception
+PASSED tests/unittest_modutils.py::LoadModuleFromPathTest::test_do_not_load_twice
+PASSED tests/unittest_modutils.py::FileFromModPathTest::test_builtin
+PASSED tests/unittest_modutils.py::FileFromModPathTest::test_site_packages
+PASSED tests/unittest_modutils.py::FileFromModPathTest::test_std_lib
+PASSED tests/unittest_modutils.py::FileFromModPathTest::test_unexisting
+PASSED tests/unittest_modutils.py::FileFromModPathTest::test_unicode_in_package_init
+PASSED tests/unittest_modutils.py::GetSourceFileTest::test
+PASSED tests/unittest_modutils.py::GetSourceFileTest::test_raise
+PASSED tests/unittest_modutils.py::StandardLibModuleTest::test_4
+PASSED tests/unittest_modutils.py::StandardLibModuleTest::test_builtin
+PASSED tests/unittest_modutils.py::StandardLibModuleTest::test_builtins
+PASSED tests/unittest_modutils.py::StandardLibModuleTest::test_custom_path
+PASSED tests/unittest_modutils.py::StandardLibModuleTest::test_datetime
+PASSED tests/unittest_modutils.py::StandardLibModuleTest::test_failing_edge_cases
+PASSED tests/unittest_modutils.py::StandardLibModuleTest::test_nonstandard
+PASSED tests/unittest_modutils.py::StandardLibModuleTest::test_unknown
+PASSED tests/unittest_modutils.py::IsRelativeTest::test_deep_relative
+PASSED tests/unittest_modutils.py::IsRelativeTest::test_deep_relative2
+PASSED tests/unittest_modutils.py::IsRelativeTest::test_deep_relative3
+PASSED tests/unittest_modutils.py::IsRelativeTest::test_deep_relative4
+PASSED tests/unittest_modutils.py::IsRelativeTest::test_is_relative_bad_path
+PASSED tests/unittest_modutils.py::IsRelativeTest::test_known_values_is_relative_1
+PASSED tests/unittest_modutils.py::IsRelativeTest::test_known_values_is_relative_3
+PASSED tests/unittest_modutils.py::IsRelativeTest::test_known_values_is_relative_4
+PASSED tests/unittest_modutils.py::IsRelativeTest::test_known_values_is_relative_5
+PASSED tests/unittest_modutils.py::GetModuleFilesTest::test_get_all_files
+PASSED tests/unittest_modutils.py::GetModuleFilesTest::test_get_module_files_1
+PASSED tests/unittest_modutils.py::GetModuleFilesTest::test_load_module_set_attribute
+PASSED tests/unittest_modutils.py::ExtensionPackageWhitelistTest::test_is_module_name_part_of_extension_package_whitelist_success
+PASSED tests/unittest_modutils.py::ExtensionPackageWhitelistTest::test_is_module_name_part_of_extension_package_whitelist_true
+======================== 46 passed, 1 warning in 0.35s =========================

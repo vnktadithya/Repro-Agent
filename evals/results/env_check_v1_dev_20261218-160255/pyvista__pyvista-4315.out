@@ -1,0 +1,170 @@
+import guard: /testbed/pyvista/__init__.py
+============================= test session starts ==============================
+collected 116 items
+
+tests/test_grid.py .s................................................... [ 45%]
+...............................................................          [100%]
+
+==================================== PASSES ====================================
+__________________________ test_extract_feature_edges __________________________
+----------------------------- Captured stderr call -----------------------------
+  0%|          [00:00<?]Extracting Feature Edges:   0%|          [00:00<?]Extracting Feature Edges: 100%|██████████[00:00<00:00]Extracting Feature Edges: 100%|██████████[00:00<00:00]
+  0%|          [00:00<?]Extracting Feature Edges:   0%|          [00:00<?]Extracting Feature Edges: 100%|██████████[00:00<00:00]Extracting Feature Edges: 100%|██████████[00:00<00:00]
+___________________________ test_remove_cells[ind2] ____________________________
+----------------------------- Captured stderr call -----------------------------
+2026-12-18 16:04:17.820 (   2.603s) [        20DC5440]vtkGenericDataArray.txx:640    ERR| vtkUnsignedCharArray (0x33be6320): Source array too small, requested tuple at index 868033047, but there are only 40 tuples in the array.
+2026-12-18 16:04:17.821 (   2.604s) [        20DC5440]vtkGenericDataArray.txx:640    ERR| vtkTypeFloat64Array (0x340ba120): Source array too small, requested tuple at index 140128156520656, but there are only 99 tuples in the array.
+------------------------------ Captured log call -------------------------------
+ERROR    root:errors.py:118 Source array too small, requested tuple at index 868033047, but there are only 40 tuples in the array.
+ERROR    root:errors.py:118 Source array too small, requested tuple at index 140128156520656, but there are only 99 tuples in the array.
+_____________________ test_remove_cells_not_inplace[ind2] ______________________
+----------------------------- Captured stderr call -----------------------------
+2026-12-18 16:04:17.829 (   2.612s) [        20DC5440]vtkGenericDataArray.txx:640    ERR| vtkUnsignedCharArray (0x34102250): Source array too small, requested tuple at index 873685923, but there are only 40 tuples in the array.
+2026-12-18 16:04:17.830 (   2.612s) [        20DC5440]vtkGenericDataArray.txx:640    ERR| vtkTypeFloat64Array (0x341fd140): Source array too small, requested tuple at index 140128156520576, but there are only 99 tuples in the array.
+------------------------------ Captured log call -------------------------------
+ERROR    root:errors.py:118 Source array too small, requested tuple at index 873685923, but there are only 40 tuples in the array.
+ERROR    root:errors.py:118 Source array too small, requested tuple at index 140128156520576, but there are only 99 tuples in the array.
+========================= memory consumption estimates =========================
+tests::test_grid.py::test_extract_feature_edges                              - 5.0 MB
+tests::test_grid.py::test_init_from_numpy_arrays                             - 4.0 MB
+tests::test_grid.py::test_merge_not_main                                     - 4.0 MB
+tests::test_grid.py::test_uniform_grid_invald_args                           - 4.0 MB
+tests::test_grid.py::test_cast_rectilinear_grid                              - 2.0 MB
+tests::test_grid.py::test_fft_high_pass                                      - 1.7 MB
+tests::test_grid.py::test_fft_and_rfft                                       - 856.0 KB
+tests::test_grid.py::test_extract_cells[True]                                - 576.0 KB
+tests::test_grid.py::test_save[.vtu-True]                                    - 520.0 KB
+tests::test_grid.py::test_save_rectilinear[.vtk-True]                        - 476.0 KB
+tests::test_grid.py::test_init_from_dict[False-False]                        - 276.0 KB
+tests::test_grid.py::test_destructor                                         - 252.0 KB
+tests::test_grid.py::test_triangulate_inplace                                - 252.0 KB
+tests::test_grid.py::test_save[.vtk-True]                                    - 252.0 KB
+tests::test_grid.py::test_no_copy_pointset_points_setter                     - 252.0 KB
+tests::test_grid.py::test_save_structured[.vtk-False]                        - 252.0 KB
+tests::test_grid.py::test_read_rectilinear_grid_from_pathlib                 - 252.0 KB
+tests::test_grid.py::test_save_uniform[.vtk-True]                            - 252.0 KB
+tests::test_grid.py::test_UnstructuredGrid_cast_to_explicit_structured_grid  - 252.0 KB
+tests::test_grid.py::test_volume                                             - 48.0 KB
+tests::test_grid.py::test_save_rectilinear[.vtr-False]                       - 40.0 KB
+tests::test_grid.py::test_init_from_unstructured                             - 24.0 KB
+tests::test_grid.py::test_init_from_arrays[False]                            - 24.0 KB
+tests::test_grid.py::test_surface_indices                                    - 24.0 KB
+tests::test_grid.py::test_ExplicitStructuredGrid_save                        - 24.0 KB
+=========================== short test summary info ============================
+PASSED tests/test_grid.py::test_volume
+PASSED tests/test_grid.py::test_init_from_polydata
+PASSED tests/test_grid.py::test_init_from_structured
+PASSED tests/test_grid.py::test_init_from_unstructured
+PASSED tests/test_grid.py::test_init_from_numpy_arrays
+PASSED tests/test_grid.py::test_init_bad_input
+PASSED tests/test_grid.py::test_init_from_arrays[False]
+PASSED tests/test_grid.py::test_init_from_arrays[True]
+PASSED tests/test_grid.py::test_init_from_dict[False-False]
+PASSED tests/test_grid.py::test_init_from_dict[False-True]
+PASSED tests/test_grid.py::test_init_from_dict[True-False]
+PASSED tests/test_grid.py::test_init_from_dict[True-True]
+PASSED tests/test_grid.py::test_init_polyhedron
+PASSED tests/test_grid.py::test_cells_dict_hexbeam_file
+PASSED tests/test_grid.py::test_cells_dict_variable_length
+PASSED tests/test_grid.py::test_cells_dict_empty_grid
+PASSED tests/test_grid.py::test_cells_dict_alternating_cells
+PASSED tests/test_grid.py::test_destructor
+PASSED tests/test_grid.py::test_surface_indices
+PASSED tests/test_grid.py::test_extract_feature_edges
+PASSED tests/test_grid.py::test_triangulate_inplace
+PASSED tests/test_grid.py::test_save[.vtu-True]
+PASSED tests/test_grid.py::test_save[.vtu-False]
+PASSED tests/test_grid.py::test_save[.vtk-True]
+PASSED tests/test_grid.py::test_save[.vtk-False]
+PASSED tests/test_grid.py::test_pathlib_read_write
+PASSED tests/test_grid.py::test_init_bad_filename
+PASSED tests/test_grid.py::test_save_bad_extension
+PASSED tests/test_grid.py::test_linear_copy
+PASSED tests/test_grid.py::test_linear_copy_surf_elem
+PASSED tests/test_grid.py::test_extract_cells[True]
+PASSED tests/test_grid.py::test_extract_cells[False]
+PASSED tests/test_grid.py::test_merge
+PASSED tests/test_grid.py::test_merge_not_main
+PASSED tests/test_grid.py::test_merge_list
+PASSED tests/test_grid.py::test_merge_invalid
+PASSED tests/test_grid.py::test_init_structured_raise
+PASSED tests/test_grid.py::test_init_structured
+PASSED tests/test_grid.py::test_no_copy_polydata_init
+PASSED tests/test_grid.py::test_no_copy_polydata_points_setter
+PASSED tests/test_grid.py::test_no_copy_structured_mesh_init
+PASSED tests/test_grid.py::test_no_copy_structured_mesh_points_setter
+PASSED tests/test_grid.py::test_no_copy_pointset_init
+PASSED tests/test_grid.py::test_no_copy_pointset_points_setter
+PASSED tests/test_grid.py::test_no_copy_unstructured_grid_points_setter
+PASSED tests/test_grid.py::test_no_copy_rectilinear_grid
+PASSED tests/test_grid.py::test_grid_repr
+PASSED tests/test_grid.py::test_slice_structured
+PASSED tests/test_grid.py::test_invalid_init_structured
+PASSED tests/test_grid.py::test_save_structured[.vtk-True]
+PASSED tests/test_grid.py::test_save_structured[.vtk-False]
+PASSED tests/test_grid.py::test_save_structured[.vts-True]
+PASSED tests/test_grid.py::test_save_structured[.vts-False]
+PASSED tests/test_grid.py::test_load_structured_bad_filename
+PASSED tests/test_grid.py::test_instantiate_by_filename
+PASSED tests/test_grid.py::test_create_rectilinear_grid_from_specs
+PASSED tests/test_grid.py::test_create_rectilinear_after_init
+PASSED tests/test_grid.py::test_create_rectilinear_grid_from_file
+PASSED tests/test_grid.py::test_read_rectilinear_grid_from_file
+PASSED tests/test_grid.py::test_read_rectilinear_grid_from_pathlib
+PASSED tests/test_grid.py::test_raise_rectilinear_grid_non_unique
+PASSED tests/test_grid.py::test_cast_rectilinear_grid
+PASSED tests/test_grid.py::test_create_uniform_grid_from_specs
+PASSED tests/test_grid.py::test_uniform_grid_invald_args
+PASSED tests/test_grid.py::test_uniform_setters
+PASSED tests/test_grid.py::test_create_uniform_grid_from_file
+PASSED tests/test_grid.py::test_read_uniform_grid_from_file
+PASSED tests/test_grid.py::test_read_uniform_grid_from_pathlib
+PASSED tests/test_grid.py::test_cast_uniform_to_structured
+PASSED tests/test_grid.py::test_cast_uniform_to_rectilinear
+PASSED tests/test_grid.py::test_uniform_grid_to_tetrahedra
+PASSED tests/test_grid.py::test_fft_and_rfft
+PASSED tests/test_grid.py::test_fft_low_pass
+PASSED tests/test_grid.py::test_fft_high_pass
+PASSED tests/test_grid.py::test_save_rectilinear[.vtk-True]
+PASSED tests/test_grid.py::test_save_rectilinear[.vtk-False]
+PASSED tests/test_grid.py::test_save_rectilinear[.vtr-True]
+PASSED tests/test_grid.py::test_save_rectilinear[.vtr-False]
+PASSED tests/test_grid.py::test_save_uniform[.vtk-True]
+PASSED tests/test_grid.py::test_save_uniform[.vtk-False]
+PASSED tests/test_grid.py::test_save_uniform[.vti-True]
+PASSED tests/test_grid.py::test_save_uniform[.vti-False]
+PASSED tests/test_grid.py::test_grid_points
+PASSED tests/test_grid.py::test_grid_extract_selection_points
+PASSED tests/test_grid.py::test_gaussian_smooth
+PASSED tests/test_grid.py::test_remove_cells[ind0]
+PASSED tests/test_grid.py::test_remove_cells[ind1]
+PASSED tests/test_grid.py::test_remove_cells[ind2]
+PASSED tests/test_grid.py::test_remove_cells_not_inplace[ind0]
+PASSED tests/test_grid.py::test_remove_cells_not_inplace[ind1]
+PASSED tests/test_grid.py::test_remove_cells_not_inplace[ind2]
+PASSED tests/test_grid.py::test_remove_cells_invalid
+PASSED tests/test_grid.py::test_hide_cells[ind0]
+PASSED tests/test_grid.py::test_hide_cells[ind1]
+PASSED tests/test_grid.py::test_hide_cells[ind2]
+PASSED tests/test_grid.py::test_hide_points[ind0]
+PASSED tests/test_grid.py::test_hide_points[ind1]
+PASSED tests/test_grid.py::test_hide_points[ind2]
+PASSED tests/test_grid.py::test_set_extent
+PASSED tests/test_grid.py::test_UnstructuredGrid_cast_to_explicit_structured_grid
+PASSED tests/test_grid.py::test_ExplicitStructuredGrid_init
+PASSED tests/test_grid.py::test_ExplicitStructuredGrid_cast_to_unstructured_grid
+PASSED tests/test_grid.py::test_ExplicitStructuredGrid_save
+PASSED tests/test_grid.py::test_ExplicitStructuredGrid_hide_cells
+PASSED tests/test_grid.py::test_ExplicitStructuredGrid_show_cells
+PASSED tests/test_grid.py::test_ExplicitStructuredGrid_dimensions
+PASSED tests/test_grid.py::test_ExplicitStructuredGrid_visible_bounds
+PASSED tests/test_grid.py::test_ExplicitStructuredGrid_cell_id
+PASSED tests/test_grid.py::test_ExplicitStructuredGrid_cell_coords
+PASSED tests/test_grid.py::test_ExplicitStructuredGrid_neighbors
+PASSED tests/test_grid.py::test_ExplicitStructuredGrid_compute_connectivity
+PASSED tests/test_grid.py::test_ExplicitStructuredGrid_compute_connections
+PASSED tests/test_grid.py::test_ExplicitStructuredGrid_raise_init
+PASSED tests/test_grid.py::test_copy_no_copy_wrap_object
+PASSED tests/test_grid.py::test_copy_no_copy_wrap_object_vtk9
+SKIPPED [1] tests/test_grid.py:31: Requires system to support plotting
+======================== 115 passed, 1 skipped in 1.67s ========================

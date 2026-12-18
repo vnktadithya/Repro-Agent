@@ -1,0 +1,123 @@
+fatal: detected dubious ownership in repository at '/testbed'
+To add an exception for this directory, call:
+
+	git config --global --add safe.directory /testbed
+import guard: /testbed/pvlib/__init__.py
+============================= test session starts ==============================
+collected 98 items
+
+pvlib/tests/test_irradiance.py ......................................... [ 41%]
+.........................................................                [100%]
+
+=============================== warnings summary ===============================
+pvlib/tests/conftest.py:6
+  /testbed/pvlib/tests/conftest.py:6: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+    from pkg_resources import parse_version
+
+../opt/miniconda3/envs/testbed/lib/python3.9/site-packages/pkg_resources/__init__.py:3146
+  /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/pkg_resources/__init__.py:3146: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('mpl_toolkits')`.
+  Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages
+    declare_namespace(pkg)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED pvlib/tests/test_irradiance.py::test_get_extra_radiation[asce-300-1383.636203]
+PASSED pvlib/tests/test_irradiance.py::test_get_extra_radiation[asce-300.0-1383.636203]
+PASSED pvlib/tests/test_irradiance.py::test_get_extra_radiation[asce-testval2-1383.636203]
+PASSED pvlib/tests/test_irradiance.py::test_get_extra_radiation[asce-testval3-1383.636203]
+PASSED pvlib/tests/test_irradiance.py::test_get_extra_radiation[asce-testval4-1383.636203]
+PASSED pvlib/tests/test_irradiance.py::test_get_extra_radiation[asce-testval5-expected5]
+PASSED pvlib/tests/test_irradiance.py::test_get_extra_radiation[asce-testval6-expected6]
+PASSED pvlib/tests/test_irradiance.py::test_get_extra_radiation[asce-testval7-expected7]
+PASSED pvlib/tests/test_irradiance.py::test_get_extra_radiation[asce-testval8-1383.636203]
+PASSED pvlib/tests/test_irradiance.py::test_get_extra_radiation[spencer-300-1383.636203]
+PASSED pvlib/tests/test_irradiance.py::test_get_extra_radiation[spencer-300.0-1383.636203]
+PASSED pvlib/tests/test_irradiance.py::test_get_extra_radiation[spencer-testval2-1383.636203]
+PASSED pvlib/tests/test_irradiance.py::test_get_extra_radiation[spencer-testval3-1383.636203]
+PASSED pvlib/tests/test_irradiance.py::test_get_extra_radiation[spencer-testval4-1383.636203]
+PASSED pvlib/tests/test_irradiance.py::test_get_extra_radiation[spencer-testval5-expected5]
+PASSED pvlib/tests/test_irradiance.py::test_get_extra_radiation[spencer-testval6-expected6]
+PASSED pvlib/tests/test_irradiance.py::test_get_extra_radiation[spencer-testval7-expected7]
+PASSED pvlib/tests/test_irradiance.py::test_get_extra_radiation[spencer-testval8-1383.636203]
+PASSED pvlib/tests/test_irradiance.py::test_get_extra_radiation[nrel-300-1383.636203]
+PASSED pvlib/tests/test_irradiance.py::test_get_extra_radiation[nrel-300.0-1383.636203]
+PASSED pvlib/tests/test_irradiance.py::test_get_extra_radiation[nrel-testval2-1383.636203]
+PASSED pvlib/tests/test_irradiance.py::test_get_extra_radiation[nrel-testval3-1383.636203]
+PASSED pvlib/tests/test_irradiance.py::test_get_extra_radiation[nrel-testval4-1383.636203]
+PASSED pvlib/tests/test_irradiance.py::test_get_extra_radiation[nrel-testval5-expected5]
+PASSED pvlib/tests/test_irradiance.py::test_get_extra_radiation[nrel-testval6-expected6]
+PASSED pvlib/tests/test_irradiance.py::test_get_extra_radiation[nrel-testval7-expected7]
+PASSED pvlib/tests/test_irradiance.py::test_get_extra_radiation[nrel-testval8-1383.636203]
+PASSED pvlib/tests/test_irradiance.py::test_get_extra_radiation[pyephem-300-1383.636203]
+PASSED pvlib/tests/test_irradiance.py::test_get_extra_radiation[pyephem-300.0-1383.636203]
+PASSED pvlib/tests/test_irradiance.py::test_get_extra_radiation[pyephem-testval2-1383.636203]
+PASSED pvlib/tests/test_irradiance.py::test_get_extra_radiation[pyephem-testval3-1383.636203]
+PASSED pvlib/tests/test_irradiance.py::test_get_extra_radiation[pyephem-testval4-1383.636203]
+PASSED pvlib/tests/test_irradiance.py::test_get_extra_radiation[pyephem-testval5-expected5]
+PASSED pvlib/tests/test_irradiance.py::test_get_extra_radiation[pyephem-testval6-expected6]
+PASSED pvlib/tests/test_irradiance.py::test_get_extra_radiation[pyephem-testval7-expected7]
+PASSED pvlib/tests/test_irradiance.py::test_get_extra_radiation[pyephem-testval8-1383.636203]
+PASSED pvlib/tests/test_irradiance.py::test_get_extra_radiation_epoch_year
+PASSED pvlib/tests/test_irradiance.py::test_get_extra_radiation_nrel_numba
+PASSED pvlib/tests/test_irradiance.py::test_get_extra_radiation_invalid
+PASSED pvlib/tests/test_irradiance.py::test_grounddiffuse_simple_float
+PASSED pvlib/tests/test_irradiance.py::test_grounddiffuse_simple_series
+PASSED pvlib/tests/test_irradiance.py::test_grounddiffuse_albedo_0
+PASSED pvlib/tests/test_irradiance.py::test_grounddiffuse_albedo_invalid_surface
+PASSED pvlib/tests/test_irradiance.py::test_grounddiffuse_albedo_surface
+PASSED pvlib/tests/test_irradiance.py::test_isotropic_float
+PASSED pvlib/tests/test_irradiance.py::test_isotropic_series
+PASSED pvlib/tests/test_irradiance.py::test_klucher_series_float
+PASSED pvlib/tests/test_irradiance.py::test_klucher_series
+PASSED pvlib/tests/test_irradiance.py::test_haydavies
+PASSED pvlib/tests/test_irradiance.py::test_reindl
+PASSED pvlib/tests/test_irradiance.py::test_king
+PASSED pvlib/tests/test_irradiance.py::test_perez
+PASSED pvlib/tests/test_irradiance.py::test_perez_components
+PASSED pvlib/tests/test_irradiance.py::test_perez_arrays
+PASSED pvlib/tests/test_irradiance.py::test_perez_scalar
+PASSED pvlib/tests/test_irradiance.py::test_sky_diffuse_zenith_close_to_90[isotropic]
+PASSED pvlib/tests/test_irradiance.py::test_sky_diffuse_zenith_close_to_90[klucher]
+PASSED pvlib/tests/test_irradiance.py::test_sky_diffuse_zenith_close_to_90[haydavies]
+PASSED pvlib/tests/test_irradiance.py::test_sky_diffuse_zenith_close_to_90[reindl]
+PASSED pvlib/tests/test_irradiance.py::test_sky_diffuse_zenith_close_to_90[king]
+PASSED pvlib/tests/test_irradiance.py::test_sky_diffuse_zenith_close_to_90[perez]
+PASSED pvlib/tests/test_irradiance.py::test_get_sky_diffuse_invalid
+PASSED pvlib/tests/test_irradiance.py::test_campbell_norman
+PASSED pvlib/tests/test_irradiance.py::test_get_total_irradiance
+PASSED pvlib/tests/test_irradiance.py::test_get_total_irradiance_scalars[isotropic]
+PASSED pvlib/tests/test_irradiance.py::test_get_total_irradiance_scalars[klucher]
+PASSED pvlib/tests/test_irradiance.py::test_get_total_irradiance_scalars[haydavies]
+PASSED pvlib/tests/test_irradiance.py::test_get_total_irradiance_scalars[reindl]
+PASSED pvlib/tests/test_irradiance.py::test_get_total_irradiance_scalars[king]
+PASSED pvlib/tests/test_irradiance.py::test_get_total_irradiance_scalars[perez]
+PASSED pvlib/tests/test_irradiance.py::test_poa_components
+PASSED pvlib/tests/test_irradiance.py::test_disc_value[93193-expected0]
+PASSED pvlib/tests/test_irradiance.py::test_disc_value[None-expected1]
+PASSED pvlib/tests/test_irradiance.py::test_disc_value[101325-expected2]
+PASSED pvlib/tests/test_irradiance.py::test_disc_overirradiance
+PASSED pvlib/tests/test_irradiance.py::test_disc_min_cos_zenith_max_zenith
+PASSED pvlib/tests/test_irradiance.py::test_dirint_value
+PASSED pvlib/tests/test_irradiance.py::test_dirint_nans
+PASSED pvlib/tests/test_irradiance.py::test_dirint_tdew
+PASSED pvlib/tests/test_irradiance.py::test_dirint_no_delta_kt
+PASSED pvlib/tests/test_irradiance.py::test_dirint_coeffs
+PASSED pvlib/tests/test_irradiance.py::test_dirint_min_cos_zenith_max_zenith
+PASSED pvlib/tests/test_irradiance.py::test_gti_dirint
+PASSED pvlib/tests/test_irradiance.py::test_erbs
+PASSED pvlib/tests/test_irradiance.py::test_erbs_min_cos_zenith_max_zenith
+PASSED pvlib/tests/test_irradiance.py::test_erbs_all_scalar
+PASSED pvlib/tests/test_irradiance.py::test_dirindex
+PASSED pvlib/tests/test_irradiance.py::test_dirindex_min_cos_zenith_max_zenith
+PASSED pvlib/tests/test_irradiance.py::test_dni
+PASSED pvlib/tests/test_irradiance.py::test_aoi_and_aoi_projection[0-0-0-0-0-1]
+PASSED pvlib/tests/test_irradiance.py::test_aoi_and_aoi_projection[30-180-30-180-0-1]
+PASSED pvlib/tests/test_irradiance.py::test_aoi_and_aoi_projection[30-180-150-0-180--1]
+PASSED pvlib/tests/test_irradiance.py::test_aoi_and_aoi_projection[90-0-30-60-75.5224878-0.25]
+PASSED pvlib/tests/test_irradiance.py::test_aoi_and_aoi_projection[90-0-30-170-119.4987042--0.4924038]
+PASSED pvlib/tests/test_irradiance.py::test_kt_kt_prime_factor
+PASSED pvlib/tests/test_irradiance.py::test_clearsky_index
+PASSED pvlib/tests/test_irradiance.py::test_clearness_index
+PASSED pvlib/tests/test_irradiance.py::test_clearness_index_zenith_independent
+======================== 98 passed, 2 warnings in 4.26s ========================

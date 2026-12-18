@@ -1,0 +1,23 @@
+/testbed/src/sqlfluff/__init__.py:9: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+import guard: /testbed/src/sqlfluff/__init__.py
+============================= test session starts ==============================
+collected 3 items
+
+test/rules/std_L016_L36_combo.py ...                                     [100%]
+
+=============================== warnings summary ===============================
+src/sqlfluff/__init__.py:9
+  /testbed/src/sqlfluff/__init__.py:9: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+    import pkg_resources
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+__________________ test__rules__std_L016_L036_long_line_fix2 ___________________
+------------------------------ Captured log call -------------------------------
+WARNING  sqlfluff.linter:linter.py:286 One fix for L016 not applied, it would re-cause the same error.
+=========================== short test summary info ============================
+PASSED test/rules/std_L016_L36_combo.py::test__rules__std_L016_L036_long_line_lint
+PASSED test/rules/std_L016_L36_combo.py::test__rules__std_L016_L036_long_line_fix
+PASSED test/rules/std_L016_L36_combo.py::test__rules__std_L016_L036_long_line_fix2
+========================= 3 passed, 1 warning in 0.63s =========================

@@ -1,0 +1,547 @@
+{
+  "summary": {
+    "total": 20,
+    "passed": 20,
+    "share": 1.0,
+    "by_bucket": {
+      "passed": 20
+    },
+    "by_label": {},
+    "by_flag": {},
+    "docker_errors": [],
+    "duration_s": 86.36455540300813,
+    "version": "v1",
+    "split": "dev",
+    "commit": "4bcdd371a4773f79e7d53dbeed521a2e27753829",
+    "only": null,
+    "dirty": false,
+    "started_at": "2026-12-18T16:02:55.298572+00:00",
+    "limits": {
+      "memory_bytes": 4294967296,
+      "pids": 512,
+      "cpus": 2.0,
+      "timeout_s": 900.0,
+      "output_cap_bytes": 8388608
+    }
+  },
+  "rows": [
+    {
+      "instance_id": "marshmallow-code__marshmallow-1343",
+      "repo": "marshmallow-code/marshmallow",
+      "image": "repro/marshmallow-code__marshmallow-1343:462619f3dbb978cc5fe527-2bae6e343bbb44904e0458",
+      "image_id": "sha256:21cb6bfa289e8218acc5ffa87a3b399b52907e0a078c0f3ed76533a641a2eaf3",
+      "targets": [
+        "tests/test_marshalling.py"
+      ],
+      "output_file": "env_check_v1_dev_20261218-160255/marshmallow-code__marshmallow-1343.out",
+      "exit_code": 0,
+      "timed_out": false,
+      "oom_killed": false,
+      "duration_s": 2.073316354995768,
+      "output_bytes_total": 5479,
+      "truncated": false,
+      "errors": [],
+      "passed": true,
+      "bucket": "passed",
+      "label": null,
+      "reason": "passed: 24, exit_code: 0",
+      "flags": [],
+      "counts": {
+        "passed": 24,
+        "warning": 2
+      }
+    },
+    {
+      "instance_id": "marshmallow-code__marshmallow-1359",
+      "repo": "marshmallow-code/marshmallow",
+      "image": "repro/marshmallow-code__marshmallow-1359:462619f3dbb978cc5fe527-8e3febe0d76ee01704c283",
+      "image_id": "sha256:c52d470835ddd029be11c91ed320ed213ed90e10829114aca87bbb1d93853631",
+      "targets": [
+        "tests/test_fields.py"
+      ],
+      "output_file": "env_check_v1_dev_20261218-160255/marshmallow-code__marshmallow-1359.out",
+      "exit_code": 0,
+      "timed_out": false,
+      "oom_killed": false,
+      "duration_s": 1.6228682470027707,
+      "output_bytes_total": 15725,
+      "truncated": false,
+      "errors": [],
+      "passed": true,
+      "bucket": "passed",
+      "label": null,
+      "reason": "passed: 76, exit_code: 0",
+      "flags": [],
+      "counts": {
+        "passed": 76,
+        "warning": 1
+      }
+    },
+    {
+      "instance_id": "pvlib__pvlib-python-1072",
+      "repo": "pvlib/pvlib-python",
+      "image": "repro/pvlib__pvlib-python-1072:f97a5a4b12f9c02e044ef3-a8462b2e8e948de87a30d4",
+      "image_id": "sha256:bac6ce8d33c7921f3df76075950cdeb1b62c95334c9c20f63423c4d9b58d5bd1",
+      "targets": [
+        "pvlib/tests/test_temperature.py"
+      ],
+      "output_file": "env_check_v1_dev_20261218-160255/pvlib__pvlib-python-1072.out",
+      "exit_code": 0,
+      "timed_out": false,
+      "oom_killed": false,
+      "duration_s": 5.084026718999667,
+      "output_bytes_total": 3241,
+      "truncated": false,
+      "errors": [],
+      "passed": true,
+      "bucket": "passed",
+      "label": null,
+      "reason": "passed: 17, exit_code: 0",
+      "flags": [],
+      "counts": {
+        "passed": 17,
+        "warning": 3
+      }
+    },
+    {
+      "instance_id": "pvlib__pvlib-python-1154",
+      "repo": "pvlib/pvlib-python",
+      "image": "repro/pvlib__pvlib-python-1154:f97a5a4b12f9c02e044ef3-3a47307042b0d78c3c8c28",
+      "image_id": "sha256:ec188d8b9a282ff96e3420fbc43387a9a8c1d14127de927e8920dc8bcc6412ac",
+      "targets": [
+        "pvlib/tests/test_irradiance.py"
+      ],
+      "output_file": "env_check_v1_dev_20261218-160255/pvlib__pvlib-python-1154.out",
+      "exit_code": 0,
+      "timed_out": false,
+      "oom_killed": false,
+      "duration_s": 8.44460049099871,
+      "output_bytes_total": 9304,
+      "truncated": false,
+      "errors": [],
+      "passed": true,
+      "bucket": "passed",
+      "label": null,
+      "reason": "passed: 98, exit_code: 0",
+      "flags": [],
+      "counts": {
+        "passed": 98,
+        "warning": 2
+      }
+    },
+    {
+      "instance_id": "pvlib__pvlib-python-1606",
+      "repo": "pvlib/pvlib-python",
+      "image": "repro/pvlib__pvlib-python-1606:f97a5a4b12f9c02e044ef3-258dc2757a1caf8e46a8f7",
+      "image_id": "sha256:e15beb163e7d9827bdffbc6cc4056b28988974f70303e906564078d6c1e5ef03",
+      "targets": [
+        "pvlib/tests/test_tools.py"
+      ],
+      "output_file": "env_check_v1_dev_20261218-160255/pvlib__pvlib-python-1606.out",
+      "exit_code": 0,
+      "timed_out": false,
+      "oom_killed": false,
+      "duration_s": 3.9410638339977595,
+      "output_bytes_total": 2414,
+      "truncated": false,
+      "errors": [],
+      "passed": true,
+      "bucket": "passed",
+      "label": null,
+      "reason": "passed: 11, exit_code: 0",
+      "flags": [],
+      "counts": {
+        "passed": 11,
+        "warning": 2
+      }
+    },
+    {
+      "instance_id": "pvlib__pvlib-python-1854",
+      "repo": "pvlib/pvlib-python",
+      "image": "repro/pvlib__pvlib-python-1854:f97a5a4b12f9c02e044ef3-acf9620342f2a4cab9ca82",
+      "image_id": "sha256:bc69a4ab45d27c036e8f725dce42a07efb9f7b559106959c3aba47d663c9164b",
+      "targets": [
+        "pvlib/tests/test_pvsystem.py"
+      ],
+      "output_file": "env_check_v1_dev_20261218-160255/pvlib__pvlib-python-1854.out",
+      "exit_code": 0,
+      "timed_out": false,
+      "oom_killed": false,
+      "duration_s": 4.893622124000103,
+      "output_bytes_total": 25815,
+      "truncated": false,
+      "errors": [],
+      "passed": true,
+      "bucket": "passed",
+      "label": null,
+      "reason": "passed: 281, exit_code: 0",
+      "flags": [],
+      "counts": {
+        "passed": 281,
+        "warning": 2
+      }
+    },
+    {
+      "instance_id": "pydicom__pydicom-1139",
+      "repo": "pydicom/pydicom",
+      "image": "repro/pydicom__pydicom-1139:c46025862656c4fff830cc-f80d543ab7efb1ea91c379",
+      "image_id": "sha256:6db2ef15fe6fd9a1dc025b623b01884953d57d46b5b492e60b6e4e04ebd5d8f2",
+      "targets": [
+        "pydicom/tests/test_valuerep.py"
+      ],
+      "output_file": "env_check_v1_dev_20261218-160255/pydicom__pydicom-1139.out",
+      "exit_code": 0,
+      "timed_out": false,
+      "oom_killed": false,
+      "duration_s": 2.2257029579996015,
+      "output_bytes_total": 3488,
+      "truncated": false,
+      "errors": [],
+      "passed": true,
+      "bucket": "passed",
+      "label": null,
+      "reason": "passed: 38, exit_code: 0",
+      "flags": [],
+      "counts": {
+        "passed": 38
+      }
+    },
+    {
+      "instance_id": "pydicom__pydicom-1413",
+      "repo": "pydicom/pydicom",
+      "image": "repro/pydicom__pydicom-1413:fd0b195107a722149d8df8-ec19ab39068fe83d18eee4",
+      "image_id": "sha256:c747ae5a4dc785497f282f4c152a9e68bcd66c32b30c36dd89bddf10efac087f",
+      "targets": [
+        "pydicom/tests/test_valuerep.py"
+      ],
+      "output_file": "env_check_v1_dev_20261218-160255/pydicom__pydicom-1413.out",
+      "exit_code": 0,
+      "timed_out": false,
+      "oom_killed": false,
+      "duration_s": 2.878892476001056,
+      "output_bytes_total": 23007,
+      "truncated": false,
+      "errors": [],
+      "passed": true,
+      "bucket": "passed",
+      "label": null,
+      "reason": "passed: 266, exit_code: 0",
+      "flags": [],
+      "counts": {
+        "passed": 266
+      }
+    },
+    {
+      "instance_id": "pydicom__pydicom-1694",
+      "repo": "pydicom/pydicom",
+      "image": "repro/pydicom__pydicom-1694:93dafcac62d462dd5b1015-37b2ab0b7f1c42e72804a1",
+      "image_id": "sha256:3c364bac1514b32a1bfe20d19a9ba4073ae5d71fad09a4a8d6dbddcf933c3384",
+      "targets": [
+        "pydicom/tests/test_json.py"
+      ],
+      "output_file": "env_check_v1_dev_20261218-160255/pydicom__pydicom-1694.out",
+      "exit_code": 0,
+      "timed_out": false,
+      "oom_killed": false,
+      "duration_s": 2.6283108229981735,
+      "output_bytes_total": 2672,
+      "truncated": false,
+      "errors": [],
+      "passed": true,
+      "bucket": "passed",
+      "label": null,
+      "reason": "passed: 26, exit_code: 0",
+      "flags": [],
+      "counts": {
+        "passed": 26
+      }
+    },
+    {
+      "instance_id": "pydicom__pydicom-901",
+      "repo": "pydicom/pydicom",
+      "image": "repro/pydicom__pydicom-901:7d359513efaebd05e5efe0-9262562a8b27d5618eeafb",
+      "image_id": "sha256:ed22efaab6e57e2da195b4810c383737470c52522e73adeae6faceda32414973",
+      "targets": [
+        "pydicom/tests"
+      ],
+      "output_file": "env_check_v1_dev_20261218-160255/pydicom__pydicom-901.out",
+      "exit_code": 1,
+      "timed_out": false,
+      "oom_killed": false,
+      "duration_s": 7.697519181005191,
+      "output_bytes_total": 147189,
+      "truncated": false,
+      "errors": [],
+      "passed": true,
+      "bucket": "passed",
+      "label": null,
+      "reason": "passed: 1168, exit_code: 1",
+      "flags": [],
+      "counts": {
+        "failed": 1,
+        "passed": 1168,
+        "skipped": 165,
+        "warning": 1,
+        "error": 6
+      }
+    },
+    {
+      "instance_id": "pylint-dev__astroid-1196",
+      "repo": "pylint-dev/astroid",
+      "image": "repro/pylint-dev__astroid-1196:cf721ee1e414aaf6a9dcba-7ec5280e07350053aa47d0",
+      "image_id": "sha256:0febe14d19b1c03cd5fbae836241690c195a3fd2e02737b35fcf166614236b3d",
+      "targets": [
+        "tests/unittest_python3.py"
+      ],
+      "output_file": "env_check_v1_dev_20261218-160255/pylint-dev__astroid-1196.out",
+      "exit_code": 0,
+      "timed_out": false,
+      "oom_killed": false,
+      "duration_s": 2.0223083370001405,
+      "output_bytes_total": 2181,
+      "truncated": false,
+      "errors": [],
+      "passed": true,
+      "bucket": "passed",
+      "label": null,
+      "reason": "passed: 24, exit_code: 0",
+      "flags": [],
+      "counts": {
+        "passed": 24
+      }
+    },
+    {
+      "instance_id": "pylint-dev__astroid-1268",
+      "repo": "pylint-dev/astroid",
+      "image": "repro/pylint-dev__astroid-1268:cf721ee1e414aaf6a9dcba-ddb7f1951c18a73f0a1cb0",
+      "image_id": "sha256:48413cf838f51c8a98c564a00c8fafa3a342348fb158793484c3a504c38ccd88",
+      "targets": [
+        "tests/unittest_nodes.py"
+      ],
+      "output_file": "env_check_v1_dev_20261218-160255/pylint-dev__astroid-1268.out",
+      "exit_code": 0,
+      "timed_out": false,
+      "oom_killed": false,
+      "duration_s": 4.8433701539979666,
+      "output_bytes_total": 7806,
+      "truncated": false,
+      "errors": [],
+      "passed": true,
+      "bucket": "passed",
+      "label": null,
+      "reason": "passed: 91, exit_code: 0",
+      "flags": [],
+      "counts": {
+        "passed": 91,
+        "skipped": 5,
+        "warning": 1
+      }
+    },
+    {
+      "instance_id": "pylint-dev__astroid-1333",
+      "repo": "pylint-dev/astroid",
+      "image": "repro/pylint-dev__astroid-1333:cf721ee1e414aaf6a9dcba-ccc3cb81f3bc9cbdb84742",
+      "image_id": "sha256:76a7a5eb54fd5e9b006029b2459f5f49537a1a71585189c642e9e070fb75cb28",
+      "targets": [
+        "tests/unittest_modutils.py"
+      ],
+      "output_file": "env_check_v1_dev_20261218-160255/pylint-dev__astroid-1333.out",
+      "exit_code": 0,
+      "timed_out": false,
+      "oom_killed": false,
+      "duration_s": 2.022010623004462,
+      "output_bytes_total": 5214,
+      "truncated": false,
+      "errors": [],
+      "passed": true,
+      "bucket": "passed",
+      "label": null,
+      "reason": "passed: 46, exit_code: 0",
+      "flags": [],
+      "counts": {
+        "passed": 46,
+        "warning": 1
+      }
+    },
+    {
+      "instance_id": "pylint-dev__astroid-1866",
+      "repo": "pylint-dev/astroid",
+      "image": "repro/pylint-dev__astroid-1866:cf721ee1e414aaf6a9dcba-3982e6d95e38c352ab391e",
+      "image_id": "sha256:d6d256e93d3dc220a80b0b51b7c59eaa946266a98313bc855d96715cec5fe98d",
+      "targets": [
+        "tests/unittest_brain_builtin.py"
+      ],
+      "output_file": "env_check_v1_dev_20261218-160255/pylint-dev__astroid-1866.out",
+      "exit_code": 0,
+      "timed_out": false,
+      "oom_killed": false,
+      "duration_s": 2.0748468930032686,
+      "output_bytes_total": 2338,
+      "truncated": false,
+      "errors": [],
+      "passed": true,
+      "bucket": "passed",
+      "label": null,
+      "reason": "passed: 14, exit_code: 0",
+      "flags": [],
+      "counts": {
+        "passed": 14
+      }
+    },
+    {
+      "instance_id": "pylint-dev__astroid-1978",
+      "repo": "pylint-dev/astroid",
+      "image": "repro/pylint-dev__astroid-1978:cf721ee1e414aaf6a9dcba-2bcf6d03075e2fed6febcf",
+      "image_id": "sha256:bd0285278aeda573b254b060101c1e7122b5b9d9623143a7e37c11bb1776c0db",
+      "targets": [
+        "tests/unittest_raw_building.py"
+      ],
+      "output_file": "env_check_v1_dev_20261218-160255/pylint-dev__astroid-1978.out",
+      "exit_code": 0,
+      "timed_out": false,
+      "oom_killed": false,
+      "duration_s": 2.121717042995442,
+      "output_bytes_total": 1432,
+      "truncated": false,
+      "errors": [],
+      "passed": true,
+      "bucket": "passed",
+      "label": null,
+      "reason": "passed: 12, exit_code: 0",
+      "flags": [],
+      "counts": {
+        "passed": 12
+      }
+    },
+    {
+      "instance_id": "pyvista__pyvista-4315",
+      "repo": "pyvista/pyvista",
+      "image": "repro/pyvista__pyvista-4315:6f2f77b8f7db4119f42649-f4b10b34dd07c7604f76d7",
+      "image_id": "sha256:d53525910e9cf4b65b8ab64bea9396d19d8a7b1766d127ceb8183d42fb556166",
+      "targets": [
+        "tests/test_grid.py"
+      ],
+      "output_file": "env_check_v1_dev_20261218-160255/pyvista__pyvista-4315.out",
+      "exit_code": 0,
+      "timed_out": false,
+      "oom_killed": false,
+      "duration_s": 8.503135459999612,
+      "output_bytes_total": 11938,
+      "truncated": false,
+      "errors": [],
+      "passed": true,
+      "bucket": "passed",
+      "label": null,
+      "reason": "passed: 115, exit_code: 0",
+      "flags": [],
+      "counts": {
+        "passed": 115,
+        "skipped": 1
+      }
+    },
+    {
+      "instance_id": "sqlfluff__sqlfluff-1517",
+      "repo": "sqlfluff/sqlfluff",
+      "image": "repro/sqlfluff__sqlfluff-1517:e6b3093c3d8bb2a5673a7f-18049257fc6f39ad96fadc",
+      "image_id": "sha256:30291befbf437e5212e4bc2c26962639266bdfd7cc8d567dfa3828b376951ef5",
+      "targets": [
+        "test/dialects/ansi_test.py"
+      ],
+      "output_file": "env_check_v1_dev_20261218-160255/sqlfluff__sqlfluff-1517.out",
+      "exit_code": 0,
+      "timed_out": false,
+      "oom_killed": false,
+      "duration_s": 4.246945446997415,
+      "output_bytes_total": 1421044,
+      "truncated": false,
+      "errors": [],
+      "passed": true,
+      "bucket": "passed",
+      "label": null,
+      "reason": "passed: 53, exit_code: 0",
+      "flags": [],
+      "counts": {
+        "passed": 53,
+        "warning": 1
+      }
+    },
+    {
+      "instance_id": "sqlfluff__sqlfluff-1625",
+      "repo": "sqlfluff/sqlfluff",
+      "image": "repro/sqlfluff__sqlfluff-1625:e6b3093c3d8bb2a5673a7f-852f1e17d0ef38acf1bc2a",
+      "image_id": "sha256:669dfaf64818f4c7587530e81dfcb6d362eee3d794ab2edec71209b552ec7071",
+      "targets": [
+        "test/cli/commands_test.py"
+      ],
+      "output_file": "env_check_v1_dev_20261218-160255/sqlfluff__sqlfluff-1625.out",
+      "exit_code": 0,
+      "timed_out": false,
+      "oom_killed": false,
+      "duration_s": 11.927752146002604,
+      "output_bytes_total": 1988610,
+      "truncated": false,
+      "errors": [],
+      "passed": true,
+      "bucket": "passed",
+      "label": null,
+      "reason": "passed: 69, exit_code: 0",
+      "flags": [],
+      "counts": {
+        "passed": 69,
+        "warning": 11
+      }
+    },
+    {
+      "instance_id": "sqlfluff__sqlfluff-1733",
+      "repo": "sqlfluff/sqlfluff",
+      "image": "repro/sqlfluff__sqlfluff-1733:e6b3093c3d8bb2a5673a7f-53ec18b2418ce22652cb06",
+      "image_id": "sha256:3c34ae736d346fa79c366c4ceb94c1b567f09730df4b286e0432be770b56739a",
+      "targets": [
+        "test/rules/std_L016_L36_combo.py"
+      ],
+      "output_file": "env_check_v1_dev_20261218-160255/sqlfluff__sqlfluff-1733.out",
+      "exit_code": 0,
+      "timed_out": false,
+      "oom_killed": false,
+      "duration_s": 2.6746111160027795,
+      "output_bytes_total": 1774,
+      "truncated": false,
+      "errors": [],
+      "passed": true,
+      "bucket": "passed",
+      "label": null,
+      "reason": "passed: 3, exit_code: 0",
+      "flags": [],
+      "counts": {
+        "passed": 3,
+        "warning": 1
+      }
+    },
+    {
+      "instance_id": "sqlfluff__sqlfluff-1763",
+      "repo": "sqlfluff/sqlfluff",
+      "image": "repro/sqlfluff__sqlfluff-1763:e6b3093c3d8bb2a5673a7f-6f862040e041539417bda4",
+      "image_id": "sha256:edc1c71a776937f37892cb25b2370a5d62023ddcaed319c8d44ac223db637a9c",
+      "targets": [
+        "test/core/linter_test.py"
+      ],
+      "output_file": "env_check_v1_dev_20261218-160255/sqlfluff__sqlfluff-1763.out",
+      "exit_code": 0,
+      "timed_out": false,
+      "oom_killed": false,
+      "duration_s": 4.437934976005636,
+      "output_bytes_total": 10760,
+      "truncated": false,
+      "errors": [],
+      "passed": true,
+      "bucket": "passed",
+      "label": null,
+      "reason": "passed: 65, exit_code: 0",
+      "flags": [],
+      "counts": {
+        "passed": 65,
+        "warning": 59
+      }
+    }
+  ]
+}

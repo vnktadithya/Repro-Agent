@@ -1,0 +1,23 @@
+import guard: /testbed/astroid/__init__.py
+============================= test session starts ==============================
+collected 14 items
+
+tests/unittest_brain_builtin.py ..............                           [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/unittest_brain_builtin.py::BuiltinsTest::test_infer_property
+PASSED tests/unittest_brain_builtin.py::TestStringNodes::test_string_format[empty-indexes]
+PASSED tests/unittest_brain_builtin.py::TestStringNodes::test_string_format[numbered-indexes]
+PASSED tests/unittest_brain_builtin.py::TestStringNodes::test_string_format[named-indexes]
+PASSED tests/unittest_brain_builtin.py::TestStringNodes::test_string_format[numbered-indexes-from-positional]
+PASSED tests/unittest_brain_builtin.py::TestStringNodes::test_string_format[named-indexes-from-keyword]
+PASSED tests/unittest_brain_builtin.py::TestStringNodes::test_string_format[mixed-indexes-from-mixed]
+PASSED tests/unittest_brain_builtin.py::TestStringNodes::test_string_format[empty-indexes-on-variable]
+PASSED tests/unittest_brain_builtin.py::TestStringNodes::test_string_format_uninferable[\n            from missing import Unknown\n            name = Unknown\n            age = 12\n            "My name is {fname}, I'm {age}".format(fname = name, age = age)\n            ]
+PASSED tests/unittest_brain_builtin.py::TestStringNodes::test_string_format_uninferable[\n            from missing import Unknown\n            age = 12\n            "My name is {fname}, I'm {age}".format(fname = Unknown, age = age)\n            ]
+PASSED tests/unittest_brain_builtin.py::TestStringNodes::test_string_format_uninferable[\n            from missing import Unknown\n            "My name is {}, I'm {}".format(Unknown, 12)\n            ]
+PASSED tests/unittest_brain_builtin.py::TestStringNodes::test_string_format_uninferable["I am {}".format()]
+PASSED tests/unittest_brain_builtin.py::TestStringNodes::test_string_format_uninferable[\n            "My name is {fname}, I'm {age}".format(fsname = "Daniel", age = 12)\n            ]
+PASSED tests/unittest_brain_builtin.py::TestStringNodes::test_string_format_with_specs
+============================== 14 passed in 0.40s ==============================
