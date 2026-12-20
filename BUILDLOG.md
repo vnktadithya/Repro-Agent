@@ -46,14 +46,14 @@ Also caused when the test path doesn't exist.
 -> Localization ground truth: only the `.py` files in the source patch. Config files are in the source patch but are not where a bug lives. PR #4876: 3 files.
 
 3. **Valid instance:**
--> Candidate (static checks only - `the eval-set check` counts these):
+-> Candidate (static checks only - the eval-set check counts these):
    1) the PR is merged
    2) the PR closes exactly one issue (PRs closing more than one issue are excluded for now)
    3) the test patch touches at least 1 test `.py` file
    4) the source patch touches at least 1 source `.py` file
    5) the pre-fix commit is derived per definition 1, and both patches pass `git apply --check` at it
 -> Validated (needs execution): a candidate where at least 1 FAIL_TO_PASS test is observed — fails with only the test patch applied, passes with both patches applied. PASS_TO_PASS is recorded for every validated instance.
--> `the environment check`  samples 20 candidates, fixed before any run.
+-> the environment check samples 20 candidates, fixed before any run.
 
 4. **"The suite runs":**
 -> Which tests: the test files touched by the test patch that already exist at the pre-fix commit. If the PR only adds new test files, run all existing tests in the directory the new files go into. If that directory doesn't exist yet, use its nearest existing parent.
@@ -242,7 +242,7 @@ repo: `OpenHands/software-agent-sdk`, 2739 merged PRs (`totalCount`), 55 pages w
 
 ---
 
-## Tue Dec 1 – Fri Dec 4, 2026 – feasibility gate (pins, gold runs)
+## Tue Dec 1 – Fri Dec 4, 2026 — feasibility gate (pins, gold runs)
 
 ### Pins
 
@@ -331,4 +331,136 @@ repo: `OpenHands/software-agent-sdk`, 2739 merged PRs (`totalCount`), 55 pages w
 - Takeaway:
    * `set -e` stops the execution only when the last command in the chain (ex: `&&`) fails. Here, in the command `apt-get update && apt-get install -y libgl1`, the first command failed, so `&&` skips the second command and moves next in the execution which is why it isn't caught by `set -e`. Later, the gap was caught by the pre-flight image check before run 2. So, always check the result and not the exit status alone.
    * Trying with retry loops helps to retry when there is a connection or network error. Here, as the required libraries are fetched through `HTTP`, they are not dropped, even when they are corrupted, so trying with retry loop alone didn't help us.
-   * HTTPS makes the retries useful; the file check make sure the library exists.
+   * HTTPS makes the retries useful; the file check makes sure the library exists.
+
+---
+
+## Sat Dec 5, 2026 — eval set v1 (dev 20, held-out 276)
+
+### Eval set v1 (`2fe05a8`)
+
+- Source:
+   * Dev: `princeton-nlp/SWE-bench_Lite` at revision `6ec7bb89b9342f664a54a6e0a6ea6501d3437cc2`, split `dev` (23 instances).
+   * Held-out: the same revision, split `test` (300 instances) minus the 24 IDs in `evals/sets/v1/swt_filter_lite.txt` (a copy of SWT-bench's `filter_cases_lite.txt` at `be12d4c`) = 276.
+   * The 276 match `nmuendler/SWT-bench_Lite_bm25_27k_zsb` at `2c5fc9df` exactly: 0 IDs on only one side, 0 duplicates (`manifest.json`, `zsb_cross_check`). Dev and held-out share 0 IDs.
+- Eligible: all 23 dev instances are gold-valid (Dec 1–4 entry, gold check), so 23 are eligible and no test instance was needed to cover a shortfall.
+- Draw (`evals/sets/v1/draw.py`):
+   * seed `20261204`, fixed before the draw; key = `sha256(f"{seed}:{instance_id}")` as hex; sort the 23 by key, keep the first 20.
+   * unused: `pvlib__pvlib-python-1707`, `pydicom__pydicom-1256`, `sqlfluff__sqlfluff-2419`.
+- Frozen:
+   * `manifest.json` records both dataset revisions, the filter file's sha256, the draw rule, the counts and a sha256 of each ID file. v1 does not change after this commit; any change is v2.
+   * The loader (`evals/load.py`) raises if an ID file's hash or count doesn't match the manifest, or if the manifest belongs to another version.
+   * `python -m evals.load --check v1` loads both splits from the pinned revisions and re-runs the held-out cross-check: `OK` (`kill_criteria/evidence/eval-set-v1/check_v1.txt`).
+- Agent view (`AGENT_FIELDS` in `evals/load.py`):
+   * the agent sees: `instance_id`, `repo`, `base_commit`, `problem_statement`, `version`, `created_at`.
+   * grader only: `patch`, `test_patch`, `FAIL_TO_PASS`, `PASS_TO_PASS`, `environment_setup_commit`.
+   * hidden: `text`, `hints_text`, and any field added later, until I approve it.
+- Tests: `tests/test_eval_load.py`, 15 tests on offline fixtures.
+- Agent-written code: The files `evals/hf.py`, `evals/ids.py`, `evals/load.py`, `evals/sets/v1/draw.py`, `kill_criteria/evidence/gold-2026-12-04/cache_diag.py`, `kill_criteria/evidence/gold-2026-12-04/check_run.py`, `kill_criteria/evidence/gold-2026-12-04/gold_check.py` and `tests/test_eval_load.py` are written by Claude Code under my review.
+- Hash ranking - hash is used instead of `random.sample`, because hash value never changes unless the seed or the instance id changes and `random.sample` doesn't guarantee the same value for a seed value across python versions. Also, anyone can recompute it in any language.
+- Hidden fields - the field `hints_text` is hidden from the agent view as it contains clues from the comments in the issue which points to the fix. Also, the `text` field is hidden, as it is the code retrieved by `BM25` and is only present in SWT-Bench variant. In live issues, a maintainer has access to none of these, so the agent should get only what a maintainer gets when the issue arrives.
+- Split: the held-out set comes from the test-set and the eval-set comes from the dev-set. The harness and the numbers are solely tuned on the dev set and no data from test is used for this purpose. So, the numbers computed from held-out set doesn't overstate any claim as they aren't used to tune the numbers and harness. And the leaderboard comparison is entirely on test-set.
+
+---
+
+## Mon Dec 7 – Fri Dec 18, 2026 — Env-Check on dev 20
+
+### Sandbox (`repro_agent/sandbox.py`, `2c230d4`)
+
+- What it does: `run(image, argv, limits, stdin_bytes=None)` starts one fresh container per call and returns a `RunResult`: exit code, timeout flag, out-of-memory flag, duration, capped output, total output bytes, a truncation flag and errors.
+- Security policy, fixed in the code and never set by the caller: `--user 1000:1000`, `--cap-drop ALL`, `--security-opt no-new-privileges`, `--network none`. The sandbox holds no repo facts; the image, the command and stdin come from the caller.
+- Limits (`Limits`): memory (`--memory-swap` equal to `--memory`, so no swap), processes (`--pids-limit`), CPUs (`--cpus`), a wall-clock timeout and an output cap. `Limits` rejects booleans, wrong types, non-finite values and values ≤ 0.
+- Lifecycle:
+   * each container gets the label `repro-agent=1` and a `repro-` name with 12 random hex characters;
+   * the deadline is enforced from outside the container: at the timeout the sandbox runs `docker kill`;
+   * `docker inspect` reads the out-of-memory flag and the exit code before `docker rm -f` removes the container;
+   * Docker's own commands (`kill`, `inspect`, `rm`) time out at 30 s.
+- Output: stdout and stderr merged; above the cap it keeps the first half and the last half with a `[... N bytes truncated ...]` marker, and still counts every byte.
+- `exit_code` is `None` only when no container ran (Docker missing, daemon down, image missing, inspect failed). It never means "tests failed".
+- Tests: 125 unit tests in `tests/test_sandbox.py`, plus 14 live Docker tests in `tests/test_sandbox_docker.py` (skipped when no Docker daemon is reachable). After every live test, a check asserts that no container with the label is left behind.
+- Controls shown by the live tests:
+   * a connect to a public IP fails with `Network is unreachable`;
+   * a loop starting 100 processes stops at a 64-process limit before the deadline;
+   * `sleep 60` with a 2 s deadline is reported as timed out;
+   * a memory hog running as PID 1 exits 137, not as a timeout;
+   * the container runs as uid 1000;
+   * 1 MB of output with a 64 KiB cap is truncated and fully drained.
+- Measured (Dec 11, Docker 29.10.1, cgroup v2): the out-of-memory flag was true in 9 of 10 identical PID-1 memory kills. When the killed process is a child, `sh` survives and exits 0, so the exit code hides the kill.
+- Agent-written code: The test data was drafted by Claude in chat whereas the whole sandbox.py and the test-suite was handwritten by me.
+**Note**: In the security policy using `--user 1000:1000` alone leave the non-root user with  0 usable capabilities. But it can gain back upto 14 capabilities through a `setuid-root` program such as `sudo` if the image has that command. To prevent the process from gaining the capabilities we use `--security-opt no-new-privileges`. By using `--cap-drop ALL` alone, the process is still uid 0, so it owns every root owned file in the image. So, all three flags are used together to prevent the process to run as root and becoming root.
+
+### Images (`repro_agent/images.py`, `ef070a0`)
+- `images.py` maps each dev instance to the image gold run 3 (`gold-dev23-3`) used, from that run's `image_build_dir` link (`:` → `__`, harness `src/utils.py:261`).
+- The env and instance hashes, recomputed with the harness at `42cea99` (`be12d4c` + my pins patch), must equal the hashes in the image name, and the image must exist: 20/20 match, 20/20 exist.
+- Each image is tagged `repro/<id>:<env_hash>-<instance_hash>`; `evals/images/dev20.json` holds 20 entries with 20 distinct image IDs; `resolve` returns the tag only if it still points at the recorded image ID.
+- Mutation: `{22}` → `{21,22}` in `KEY_RE` → 1 failed.
+- Claude Code wrote `images.py` and `tests/test_images.py` (29 tests) under my review.
+
+### Bug: the harness never cleans up images
+- `src/docker_utils.py:332–340` at `be12d4c`: `should_remove` only matches image names starting with `sweb.` (SWE-bench's prefix). This harness names every image `exec.base…`, `exec.env…` or `exec.eval…` (`src/exec_spec.py:133, 144, 154`), so `--cache_level` and `--clean` never remove an image.
+- On my machine: the Dec 1 build log says `Removed 0 images`; on Dec 7, 70 images took 83.95 GB.
+- Filed upstream: https://github.com/logic-star-ai/swt-bench/issues/55
+
+### Which tests count (`repro_agent/runspec.py`)
+- `env_check_targets` (`7b2c38b`) picks the test files a PR touches that exist at the pre-fix commit (the `a/` path); if none, the new files' folders; if neither, it raises.
+- Dev 20: 18 single files; pydicom-901 → `pydicom/tests`; sqlfluff-1733 → `test/rules/std_L016_L36_combo.py` (a rename; only the old name exists before the fix).
+- Mutation: `.endswith(".py")` → `True` → 3 failed.
+- `build_env_check` (`ae505e0`): activation, `cd /testbed`, an import guard that stops with exit 13 unless the package imports from `/testbed/`, pytest last; exit codes 10–13. Mutation: `/testbed/*` → `*/testbed/` → 2 failed.
+- Tests: 41 in `tests/test_runspec.py`.
+- The import guard: when the script tries to import the package, it exits 12 if the package cannot be imported and exits 13 if the package is imported from anywhere outside `/testbed/`. If a package imported from otuside is accepted and doesn't exit, the measurement is not on the pre-fix commit and the results would be meaningless.
+
+### Result parser (`repro_agent/pytest_results.py`, `8018763`, `9df99a8`)
+- Turns pytest `-rA` output into counts (from the final summary line only) and per-test results (from the short-summary section only); an unknown summary format raises.
+- Tested on six real outputs, including pytest 6.0.0 (pydicom-901) and 8.4.2 (marshmallow-1343); 37 tests in `tests/test_pytest_results.py`.
+- Mutations: header search starting at the end instead of before the summary → 1 failed (`[summary, header]` case); reading from the top instead of after the header → 1 failed (captured-output case).
+- Claude drafted the test data and the throwaway check scripts; I wrote the functions and the tests.
+- What the parser guarantees: The `counts` always comes from the summary. The summary line survives truncation because the cap keeps the tail of the output even if the output is truncated. The `results` comes from the short test summary section. It records each nodeid along with its status. The text above the header section can't inflate them.
+- Known limits: folded SKIPPED lines carry no node IDs (counts only); node IDs with an unbalanced `[`; lines in the section that aren't status lines are skipped silently; the pytest version varies across images. 
+
+### Environment-check verdict (`repro_agent/env_check.py`, `3a6d8e0`)
+- Turns one sandbox `RunResult` into one verdict: passed or not, a bucket, a label (environment or harness), a reason, the parsed pytest report and flags.
+- Order, first match wins: timeout → out-of-memory flag (any exit code) → never started (no exit code) → exit 137 with no timeout and no memory flag → guard exits 10–13 → pytest exits 2 and 3 (environment) → pytest exits 4 and 5 (harness) → exits 0 and 1, the only ones parsed → any other exit code (harness).
+- Pass rule: exit 0 or 1 and the summary line shows at least 1 passed. Failures and errors next to it are allowed: pydicom-901 passes with 1 failed, 6 errors and 1168 passed.
+- No summary line → harness (for example, pytest missing from the image's env). An unknown summary word → harness, with the parser's message. 0 passed → environment; on exit 0 the reason says "all skipped".
+- Flags, not failures: `truncated`; `oom_during_timeout`; `passed_count_mismatch` when the PASSED entries in the short summary differ from the summary line's count.
+- Tests: 29 in `tests/test_env_check.py`, on the marshmallow-1343 and pydicom-901 outputs plus synthetic outputs (all skipped, all failed, a non-UTF-8 byte, pytest missing, empty output, an unknown summary word, output cut the way the sandbox cuts it, 1 passed + 1 failed).
+- Mutation: the pass rule `>= 1` → `> 1` → 1 failed (the 1-passed case).
+- Claude drafted the test data and the throwaway check scripts; I wrote the verdict function and the tests.
+- Why each decision:
+   * unknown exit codes are labeled as a `harness` failure all the environment failures are handled and anything unknown means, it's the job of the harness to handle it.
+   * the count in `counts` field might mismatch from the count computed from the `results` field as the output will be truncated when it exceeds the cap. So, we just flag it instead of raising it.
+   * `all skipped` case is labeled as  `environment` as 0 tests run in the environment, so we cannot confirm that the instance runs in the environment.
+   * `exit 137` without memory flag is labeled `harness` as it is an unattribute SIGKILL sent by someone and it is harness's job to diagnose. 
+- What `passed` guarantees: exit code 0 or 1, contains a pytest summary line with atleast 1 test passed. Every not-passed verdict carries a label and a non-empty reason which helps to diagnose.
+
+### Measurement script (`evals/env_check_run.py`, `4bcdd37`)
+- Runs the environment check on every instance of an eval split: it resolves the image (the tag must still point at the recorded image ID), runs the test files the PR touches at the pre-fix commit in the sandbox, saves the raw output, then classifies it.
+- Each run writes one JSON to `evals/results/`, named with the eval-set version, the split and a timestamp (one row per instance, plus a summary with the commit, a dirty-tree flag, the limits and `--only`), and the raw pytest output of every instance in a folder next to it.
+- An instance that raises becomes a harness row (bucket `exception`); the run goes on, and the denominator stays at the number of instances.
+- It stops with exit 2 before loading any data when Docker is unreachable or `--only` matches nothing.
+- Tests: 7 in `tests/test_env_check_run.py` (a passed row, a timeout row, an exception row, a mixed summary, three invalid totals). Mutation: counting flags without skipping rows that have none → 1 failed (the mixed summary).
+- Before the commit, two bugs raised inside the per-instance `except` and would have turned every instance into a fake `exception` row: a call with missing arguments (found when Claude ran my `main` against fakes in review) and a local name shadowing an imported function (`UnboundLocalError`, found by the throwaway check with fake Docker, fake image lookups and a fake sandbox).
+- Claude drafted the test data and the throwaway check scripts, gave the one line for the dirty-tree check on request, and tightened my docstring's wording; I wrote the functions and the tests.
+- The 70% bar over 20 instances was set prior to the run, so that I dont change the count later just to meet the requirement.
+- All the outputs of instances and their verdicts were recorded per version. If we stop at a failing instance, it is a partial run and the `share` field no longer computes over the number of instances. So, we dont stop at a failing instance as it records a partial run.
+- The `share` field in the record is `passed` / `total`. Here, `passed` is the number of instances that passed the env-check and `total` is the total number of instances in the env-check. The denominator always stays the same despite number of instances `passed` and number of instances `failed` as everything is recorded.
+- `exit 0` means every instance had got a row in the record.
+
+### Measured (results in `96e3247`)
+- Environment check on eval set v1, dev split (20 instances), script at `4bcdd37`, clean working tree: 20/20 pass (bar 14/20, set before the run). 19 exit 0; pydicom-901 exits 1 with 1 failed, 6 errors and 1168 passed. sqlfluff-1733 runs under its old file name: 3 passed. No flags, no Docker errors, 20 distinct image IDs.
+- Limits per run: 4 GiB memory, 512 processes, 2 CPUs, 900 s, 8 MiB output. Sum of run times 86.4 s with the images already on disk; slowest instance 11.9 s (sqlfluff-1625).
+- Results: `evals/results/env_check_v1_dev_20261218-160255.json` and the raw outputs next to it (3.6 MB).
+
+### AGENTS.md changes
+- `70c1813` (Dec 11): `repro_agent/sandbox.py` marked as hand-written core. Agents may not modify it, and it must never hold repo facts (`/testbed`, `conda`, `pytest`, test files, repo names).
+- `f091822` (Dec 12): memory and CPU limits removed from the list of security policies (they are resource limits, set per run), and a line added saying `exit_code` `None` means no container ran, never "tests failed".
+- The above two rules were preventive and not rules written from agent failures.
+
+### Upstream issues (`logic-star-ai/swt-bench`, at `be12d4c`)
+- #54 `prepare_images.py` fails on import; #55 `--cache_level`/`--clean` never remove an image; #56 base coverage on removed lines is read from the post-fix run (filed Dec 19); #57 gold/base outputs reused across runs because the cache key has no run ID or environment hash (filed Dec 20).
+
+### Known limits
+- pydicom-901 passes with 1 failed and 6 errors; their cause is not yet confirmed against the gold log.
+- The out-of-memory flag missed 1 of 10 PID-1 memory kills, and a killed child can hide behind exit 0.
+- Not measured: whether pytest runs as PID 1 inside the env-check script; cold-build time (the run used images already on disk).
+- 0 LLM calls so far: no agent number yet.
