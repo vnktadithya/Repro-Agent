@@ -474,3 +474,30 @@ repo: `OpenHands/software-agent-sdk`, 2739 merged PRs (`totalCount`), 55 pages w
 - `ccb04e1` adds `README.md`, the MIT `LICENSE`, `THIRD_PARTY_NOTICES.md` (SWT-bench's license, for the filter list and the pins patch) and `requirements.txt` (`datasets==5.2.0`, `huggingface_hub==2.5.0`, `pytest==9.2.0`).
 - `mining/` also needs `requests` and `python-dotenv`; they are not in `requirements.txt`.
 - Claude wrote the README; I reviewed it and checked every number against its source.
+
+---
+
+## Fri Dec 25, 2026 — fail-to-pass metric, part 1
+
+### Test statuses and buckets (`repro_agent/fail_to_pass.py`)
+- `status_map` gives each test one letter: `P` if every entry is PASSED, else `F` if any entry is FAILED, else `X` (ERROR, XFAIL, XPASS, or PASSED together with ERROR).
+- `transitions` compares the letters from before and after the fix and puts each test into one of five buckets: `FAIL_TO_PASS`, `PASS_TO_PASS`, `FAIL_TO_FAIL`, `PASS_TO_FAIL`, `UNMATCHED`. A test missing from one run counts as `X` there.
+- The bucket rule is SWT-bench's (`src/grading.py:153–178` at `be12d4c`).
+- Tests: 24 in `tests/test_fail_to_pass.py`, including the real marshmallow-1343 output.
+- Mutations: reading only the tests from before the fix, and removing the sort → 2 failed, one test for each.
+- Claude gave the spec and the test inputs; I wrote the functions, the tests and the expected values.
+- Not built yet: the rule for a whole instance and the stricter version of the metric. No agent score yet.
+- A missing test before the fix is considered `X` and not skipped because it can be the one which matters for the `fail-to-pass` score of the agent. If it is skipped, the score will be reduced even though the agent did the correct thing.
+- The `transitions` guarantees that every test falls into one bucket and none of the buckets share an entry and no test is ever dropped.
+- What this rule can still get wrong: `f2p_swt` counts a test as `fail-to-pass` even when it failed before the fix only because of an import error for something outside the repo's own package. It checks that the test failed before and passed after, not why. `f2p_strict` will reject this case. Details below.
+- `AGENTS.md`: marked `repro_agent/fail_to_pass.py` as hand-written core that agents may not modify. This is preventive, not a response to an agent failure.
+
+### Two versions of the metric (decided Dec 20, not built yet)
+Both will be reported side by side.
+- `f2p_swt`: SWT-bench's own rule, so the number can be compared with published results. It checks that a test failed before the fix and passed after it, but not why.
+- `f2p_strict`: my stricter version. An instance counts only if all four hold:
+   1. It passes `f2p_swt`.
+   2. It is stable: 3 runs before the fix agree with each other, and so do 3 runs after it. If not, it is labelled flaky and reported separately.
+   3. It touches the fix: at least one fail-to-pass test runs a line that the fix changed inside a function body. `def` and `class` lines don't count, because they run on import.
+   4. It fails for a usable reason: the failure before the fix is not an import error for something outside the repo's own package. An import error inside the package is allowed, because it can be the bug itself.
+- Known limit: a test can meet all four and still check the wrong behaviour. Only reading the failures can catch that.
