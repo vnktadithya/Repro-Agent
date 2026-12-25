@@ -27,7 +27,7 @@ def env_check_targets(test_patch: str) -> list[str]:
     for line in lines:
         if line.startswith("diff --git"):
             items = diff_header_pattern.match(line)
-            if items is None:   # check if the "diff --git" line matches the expected format
+            if items is None:
                 raise ValueError(f"The line {line!r} didn't match the expected diff header format.")
             
             file = {'file_name': items.group(1), 'new': False}
@@ -59,7 +59,7 @@ def env_check_targets(test_patch: str) -> list[str]:
     elif new_file_folders:
         return list(dict.fromkeys(new_file_folders))
     
-    raise ValueError("The patch contains no test files.") # the patch contains no test files
+    raise ValueError("The patch contains no test files.")
 
 
 def build_env_check(repo: str, targets: list[str]) -> str:
@@ -84,5 +84,3 @@ def build_env_check(repo: str, targets: list[str]) -> str:
                 ]
 
     return "\n".join(commands)
-
-

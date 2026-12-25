@@ -134,14 +134,14 @@ def read_capped(stream: BinaryIO, cap: int, chunk_size: int = 65536) -> tuple[by
             break
 
         total_output_size += len(chunk)
-        
+
         if len(head) < head_size:
             remaining = head_size - len(head)
             head += chunk[:remaining]
             tail += chunk[remaining:]
         else:
             tail += chunk
-            
+
         if len(tail) > tail_size:
             tail = tail[-tail_size:]
 
@@ -155,7 +155,7 @@ def read_capped(stream: BinaryIO, cap: int, chunk_size: int = 65536) -> tuple[by
 
 def run(image: str, argv: list[str], limits: Limits, stdin_bytes: bytes | None = None) -> RunResult:
     """Run the docker container with the provided image, arguments and the input
-    
+
        exit_code = None and oom_killed = None means the `docker inspect` command failed or the container didn't even start so that there are no fields to inspect"""
 
     if not isinstance(stdin_bytes, (bytes, type(None))):
@@ -163,7 +163,7 @@ def run(image: str, argv: list[str], limits: Limits, stdin_bytes: bytes | None =
 
     container_name = new_container_name()
     cmd = build_run_argv(image, argv, limits, container_name, stdin_bytes is not None)
-    
+
     start = time.monotonic()
     try:
         proc = subprocess.Popen(cmd, stdin=subprocess.PIPE if stdin_bytes is not None else subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
@@ -245,7 +245,7 @@ def run(image: str, argv: list[str], limits: Limits, stdin_bytes: bytes | None =
             errors.append("inspect: docker binary not found")
         except subprocess.TimeoutExpired:
             errors.append("inspect: timed out")
-        
+
     finally:
         try:
             rm_res = subprocess.run(
@@ -260,7 +260,7 @@ def run(image: str, argv: list[str], limits: Limits, stdin_bytes: bytes | None =
             errors.append("rm: docker binary not found")
         except subprocess.TimeoutExpired:
             errors.append("rm: timed out")
-    
+
     if not reader_thread_output:
             raise RuntimeError("reader thread produced no result")
     output, total, is_truncated = reader_thread_output[0]
