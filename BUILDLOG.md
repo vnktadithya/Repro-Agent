@@ -395,6 +395,8 @@ repo: `OpenHands/software-agent-sdk`, 2739 merged PRs (`totalCount`), 55 pages w
 - Each image is tagged `repro/<id>:<env_hash>-<instance_hash>`; `evals/images/dev20.json` holds 20 entries with 20 distinct image IDs; `resolve` returns the tag only if it still points at the recorded image ID.
 - Mutation: `{22}` → `{21,22}` in `KEY_RE` → 1 failed.
 - Claude Code wrote `images.py` and `tests/test_images.py` (29 tests) under my review.
+- Initially, the recipe hashes are recomputed and checked against the ones in the `image_build_dir` link, both in the dry run and with `--apply`. If any of them doesn't match, none of them will be tagged. During an instance run, the image ID in `dev20.json` is compared with the one the repo's own tag points to. If they don't match, `resolve()` raises an `ImageError`. We always rely on the image ID rather than the SWT-bench name or the repo's own tag, because the SWT-bench name moves if the image is rebuilt, and the repo's own tag can be moved by anyone using `docker tag`. But the ID cannot be moved and it always stays the same.
+- Limit: Someone can rebuild the images between the last gold run and the `--apply` which cannot be noticed by the chain as the tags now will be pointing to the newly created images and not to the ones in the last gold run. As the same recipe is used to create the images, the hashes still match and nothing is raised; the old names(SWT-Bench names) will be now pointing to the new images and tags are created only during `--apply`, so they also point directly to the new images.
 
 ### Bug: the harness never cleans up images
 - `src/docker_utils.py:332–340` at `be12d4c`: `should_remove` only matches image names starting with `sweb.` (SWE-bench's prefix). This harness names every image `exec.base…`, `exec.env…` or `exec.eval…` (`src/exec_spec.py:133, 144, 154`), so `--cache_level` and `--clean` never remove an image.
@@ -407,7 +409,7 @@ repo: `OpenHands/software-agent-sdk`, 2739 merged PRs (`totalCount`), 55 pages w
 - Mutation: `.endswith(".py")` → `True` → 3 failed.
 - `build_env_check` (`ae505e0`): activation, `cd /testbed`, an import guard that stops with exit 13 unless the package imports from `/testbed/`, pytest last; exit codes 10–13. Mutation: `/testbed/*` → `*/testbed/` → 2 failed.
 - Tests: 41 in `tests/test_runspec.py`.
-- The import guard: when the script tries to import the package, it exits 12 if the package cannot be imported and exits 13 if the package is imported from anywhere outside `/testbed/`. If a package imported from otuside is accepted and doesn't exit, the measurement is not on the pre-fix commit and the results would be meaningless.
+- The import guard: when the script tries to import the package, it exits 12 if the package cannot be imported and exits 13 if the package is imported from anywhere outside `/testbed/`. If a package imported from outside is accepted and doesn't exit, the measurement is not on the pre-fix commit and the results would be meaningless.
 
 ### Result parser (`repro_agent/pytest_results.py`, `8018763`, `9df99a8`)
 - Turns pytest `-rA` output into counts (from the final summary line only) and per-test results (from the short-summary section only); an unknown summary format raises.
@@ -427,10 +429,10 @@ repo: `OpenHands/software-agent-sdk`, 2739 merged PRs (`totalCount`), 55 pages w
 - Mutation: the pass rule `>= 1` → `> 1` → 1 failed (the 1-passed case).
 - Claude drafted the test data and the throwaway check scripts; I wrote the verdict function and the tests.
 - Why each decision:
-   * unknown exit codes are labeled as a `harness` failure all the environment failures are handled and anything unknown means, it's the job of the harness to handle it.
+   * unknown exit codes are labeled as a `harness` failure because all the environment failures are handled and anything unknown means, it's the job of the harness to handle it.
    * the count in `counts` field might mismatch from the count computed from the `results` field as the output will be truncated when it exceeds the cap. So, we just flag it instead of raising it.
    * `all skipped` case is labeled as  `environment` as 0 tests run in the environment, so we cannot confirm that the instance runs in the environment.
-   * `exit 137` without memory flag is labeled `harness` as it is an unattribute SIGKILL sent by someone and it is harness's job to diagnose. 
+   * `exit 137` without the memory flag means the process got SIGKILL which could come from memory killer, from `docker kill` or anything else outside these two. As per the order, the timeout case is ruled out. In an evidence run the memory flag missed 1 out of 10 real memory kills. So, "no flag" doesn't prove not a memory kill. The verdict can't tell the reason, so it is labeled as `harness` as the harness has to find out the root cause. 
 - What `passed` guarantees: exit code 0 or 1, contains a pytest summary line with atleast 1 test passed. Every not-passed verdict carries a label and a non-empty reason which helps to diagnose.
 
 ### Measurement script (`evals/env_check_run.py`, `4bcdd37`)
@@ -464,3 +466,11 @@ repo: `OpenHands/software-agent-sdk`, 2739 merged PRs (`totalCount`), 55 pages w
 - The out-of-memory flag missed 1 of 10 PID-1 memory kills, and a killed child can hide behind exit 0.
 - Not measured: whether pytest runs as PID 1 inside the env-check script; cold-build time (the run used images already on disk).
 - 0 LLM calls so far: no agent number yet.
+
+---
+
+## Tue Dec 22, 2026 — README, license, requirements
+
+- `ccb04e1` adds `README.md`, the MIT `LICENSE`, `THIRD_PARTY_NOTICES.md` (SWT-bench's license, for the filter list and the pins patch) and `requirements.txt` (`datasets==5.2.0`, `huggingface_hub==2.5.0`, `pytest==9.2.0`).
+- `mining/` also needs `requests` and `python-dotenv`; they are not in `requirements.txt`.
+- Claude wrote the README; I reviewed it and checked every number against its source.
