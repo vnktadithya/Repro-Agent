@@ -482,7 +482,7 @@ repo: `OpenHands/software-agent-sdk`, 2739 merged PRs (`totalCount`), 55 pages w
 ### Test statuses and buckets (`repro_agent/fail_to_pass.py`)
 - `status_map` gives each test one letter: `P` if every entry is PASSED, else `F` if any entry is FAILED, else `X` (ERROR, XFAIL, XPASS, or PASSED together with ERROR).
 - `transitions` compares the letters from before and after the fix and puts each test into one of five buckets: `FAIL_TO_PASS`, `PASS_TO_PASS`, `FAIL_TO_FAIL`, `PASS_TO_FAIL`, `UNMATCHED`. A test missing from one run counts as `X` there.
-- The bucket rule is SWT-bench's (`src/grading.py:153–178` at `be12d4c`).
+- The bucket rule is SWT-bench's (`src/grading.py:155–180` at `be12d4c`).
 - Tests: 24 in `tests/test_fail_to_pass.py`, including the real marshmallow-1343 output.
 - Mutations: reading only the tests from before the fix, and removing the sort → 2 failed, one test for each.
 - Claude gave the spec and the test inputs; I wrote the functions, the tests and the expected values.
@@ -501,3 +501,20 @@ Both will be reported side by side.
    3. It touches the fix: at least one fail-to-pass test runs a line that the fix changed inside a function body. `def` and `class` lines don't count, because they run on import.
    4. It fails for a usable reason: the failure before the fix is not an import error for something outside the repo's own package. An import error inside the package is allowed, because it can be the bug itself.
 - Known limit: a test can meet all four and still check the wrong behaviour. Only reading the failures can catch that.
+
+---
+
+## Sat Dec 26, 2026 — fail-to-pass metric, part 2
+
+### Instance rule (`swt_verdict` in `repro_agent/fail_to_pass.py`)
+- `swt_verdict` compares the agent's run with the base run (the repo's own tests, before and after the real fix) and gives one answer per instance: resolved or not, plus four sorted tuples of test names: `added_f2p`, `missing_f2p`, `added_p2f`, `added_f2f`.
+- Resolved needs all three: no fail-to-pass test from the base run is missing, nothing is added to `PASS_TO_FAIL` or `FAIL_TO_FAIL`, and at least one test is added to `FAIL_TO_PASS`.
+- The rule is SWT-bench's (`get_resolution_success`, `src/grading.py:205–222` at `be12d4c`). Like SWT-bench, it does not read `PASS_TO_PASS` or `UNMATCHED`.
+- Tests: 9 more in `tests/test_fail_to_pass.py`, 33 in total: seven agent cases for the yes/no answer, one for the four tuples, one that the verdict can't be changed.
+- Mutations: ignoring missing fail-to-pass tests, and not subtracting the base run's fail-to-fail tests → 1 failed each.
+- Claude gave the spec and the test inputs; I wrote the function, the tests and the expected values.
+- This finishes the rule for `f2p_swt`. `f2p_strict` and the code that runs the tests before and after the fix are not built yet. No agent score yet.
+- Corrected the SWT-bench line range in the Dec 25 entry.
+- Why a "no" carries the test names: even when the `resolved` field in the verdict is `False`, we need to know the exact reason for which the case is not considered for fail-to-pass.
+- Why the agent's run is compared with the base run: If we looked only at the agent's run, in a case where the test which is already present failed on the old code and passed after, the agent gets the credit even though it didn't write the test. In the case where the test which is already present fails on both old and new code, the agent gets blamed for the wrong reason.
+- What this rule can still get wrong: The rule above can still go wrong when the tests go from fail-to-pass but for the wrong reason without reproducing the actual bug. Because, the rule just reads if the test went from `X` or `F` to `P` and not the exact reason whether it reproduces the bug.
