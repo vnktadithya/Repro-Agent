@@ -518,3 +518,17 @@ Both will be reported side by side.
 - Why a "no" carries the test names: even when the `resolved` field in the verdict is `False`, we need to know the exact reason for which the case is not considered for fail-to-pass.
 - Why the agent's run is compared with the base run: If we looked only at the agent's run, in a case where the test which is already present failed on the old code and passed after, the agent gets the credit even though it didn't write the test. In the case where the test which is already present fails on both old and new code, the agent gets blamed for the wrong reason.
 - What this rule can still get wrong: The rule above can still go wrong when the tests go from fail-to-pass but for the wrong reason without reproducing the actual bug. Because, the rule just reads if the test went from `X` or `F` to `P` and not the exact reason whether it reproduces the bug.
+
+
+### Failure records (`read_failures` in `repro_agent/pytest_results.py`)
+- `read_failures` reads pytest's XML report (`--junitxml`) and returns one record per failure: class name, test name, phase (`call`, `setup`, `teardown` or `collection`), message and traceback.
+- Design change: the plan was to read this from pytest's printed output. Claude tried both and found that two tests with the same name in different files get the same heading there, and that the short summary cuts long messages. I switched to the XML report.
+- A report with `<!DOCTYPE`, a broken report and an unknown error message all raise `ValueError`.
+- Bug found in review: an `<error>` without a message raised `AttributeError` instead of `ValueError`. The test for it failed before the fix and passes after.
+- Tests: 11 in `tests/test_read_failures.py`, two of them on real pytest reports made from a small throwaway project (`tests/fixtures/junit/`).
+- Mutations: removing the `<!DOCTYPE` check, and labelling setup errors as `call` → 1 failed each.
+- Claude gave the spec, the test inputs and the expected values for the two real reports; I wrote the function and the tests.
+- Not built yet: getting the error type out of a record, and producing the report inside the sandbox.
+- Known limit: the test code runs in the same process that writes the report, so it could forge it.
+- Why XML and not the printed output: In printed output, 2 different files containing tests of same names cannot be differentiated when they are missing from the failure heading, whereas in XML output, the fields are properly arranged and they are easy to extract without writing any own regex. Also, in the normal output, the error messages in the test summary will be truncated when it exceeds the cap.
+- Why a report with `<!DOCTYPE` is refused: a small report can expand hugely when parsed(billion laughs) and these shortcuts can only be defined inside a `<!DOCTYPE` block and pytest reports never have one.

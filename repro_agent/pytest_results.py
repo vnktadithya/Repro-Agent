@@ -1,4 +1,5 @@
 import re
+import xml.etree.ElementTree as ET
 from dataclasses import dataclass
 
 @dataclass(frozen=True)
@@ -6,6 +7,14 @@ class PytestReport:
     results: tuple[tuple[str, str], ...]
     skipped: tuple[str, ...]
     counts: dict[str, int] | None
+
+@dataclass(frozen=True)
+class FailureRecord:
+    classname: str
+    name: str
+    phase: str
+    message: str
+    traceback: str
 
 SUMMARY_WORDS = ["passed", "failed", "skipped", "xfailed", "xpassed", "error", "warning", "deselected"]
 CASE_MAP = {
@@ -114,3 +123,40 @@ def parse_pytest_output(text: str) -> PytestReport:
 
     pytest_report = PytestReport(results=tuple(results), skipped=tuple(skipped), counts=counts)
     return pytest_report
+
+
+def read_failures(xml_text: str) -> tuple[FailureRecord, ...]:
+    if "<!DOCTYPE" in xml_text:
+        raise ValueError("The XML text contains '<!DOCTYPE'. Possible 'billion laughs' attack")
+
+    try:
+        root = ET.fromstring(xml_text)
+    except ET.ParseError as e:
+        raise ValueError(f"{e}") from e
+
+    failure_records = []
+    for testcase in root.iter("testcase"):
+        classname = testcase.get("classname")
+        name = testcase.get("name")
+        for child in testcase:
+            message = child.get("message") or ""
+            if child.tag not in ("failure", "error"):
+                continue
+            elif child.tag == "failure":
+                phase = "call"
+            elif child.tag == "error":
+                if message == "collection failure":
+                    phase = "collection"
+                elif message.startswith("failed on setup"):
+                    phase = "setup"
+                elif message.startswith("failed on teardown"):
+                    phase = "teardown"
+                else:
+                    raise ValueError(f"unknown error message: {message!r}")
+
+            traceback = child.text or ""
+
+            record = FailureRecord(classname=classname, name=name, phase=phase, message=message, traceback=traceback)
+            failure_records.append(record)
+
+    return tuple(failure_records)

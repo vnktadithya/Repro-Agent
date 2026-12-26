@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="2" failures="0" skipped="0" tests="2" time="0.129" timestamp="2026-12-26T07:25:15.884080+00:00"><testcase classname="" name="t.test_outside_import" time="0.000"><error message="collection failure">ImportError while importing test module '/tmp/tmp.8V1FoJTuA1/t/test_outside_import.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+t/test_outside_import.py:1: in &lt;module&gt;
+    import not_there
+E   ModuleNotFoundError: No module named 'not_there'</error></testcase><testcase classname="" name="t.test_inside_import" time="0.000"><error message="collection failure">ImportError while importing test module '/tmp/tmp.8V1FoJTuA1/t/test_inside_import.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+t/test_inside_import.py:1: in &lt;module&gt;
+    from mypkg import new_name
+E   ImportError: cannot import name 'new_name' from 'mypkg' (/tmp/tmp.8V1FoJTuA1/mypkg/__init__.py)</error></testcase></testsuite></testsuites>

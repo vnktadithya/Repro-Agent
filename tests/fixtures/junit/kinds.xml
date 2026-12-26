@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="2" failures="4" skipped="1" tests="8" time="0.082" timestamp="2026-12-26T07:25:15.306823+00:00"><testcase classname="t.test_kinds" name="test_passes" time="0.001" /><testcase classname="t.test_kinds" name="test_bare_assert" time="0.001"><failure message="assert 1 == 2">def test_bare_assert():
+&gt;       assert 1 == 2
+E       assert 1 == 2
+
+t/test_kinds.py:8: AssertionError</failure></testcase><testcase classname="t.test_kinds" name="test_repo_exception" time="0.000"><failure message="TypeError: 'NoneType' object is not subscriptable">def test_repo_exception():
+&gt;       first(None)
+
+t/test_kinds.py:11: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+x = None
+
+    def first(x):
+&gt;       return x["a"]
+               ^^^^^^
+E       TypeError: 'NoneType' object is not subscriptable
+
+mypkg/__init__.py:2: TypeError</failure></testcase><testcase classname="t.test_kinds" name="test_import_inside" time="0.000"><failure message="ModuleNotFoundError: No module named 'not_there'">def test_import_inside():
+&gt;       import not_there
+E       ModuleNotFoundError: No module named 'not_there'
+
+t/test_kinds.py:14: ModuleNotFoundError</failure></testcase><testcase classname="t.test_kinds" name="test_chained" time="0.000"><failure message="ValueError: wrapped">def test_chained():
+        try:
+&gt;           first(None)
+
+t/test_kinds.py:18: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+x = None
+
+    def first(x):
+&gt;       return x["a"]
+               ^^^^^^
+E       TypeError: 'NoneType' object is not subscriptable
+
+mypkg/__init__.py:2: TypeError
+
+The above exception was the direct cause of the following exception:
+
+    def test_chained():
+        try:
+            first(None)
+        except TypeError as e:
+&gt;           raise ValueError("wrapped") from e
+E           ValueError: wrapped
+
+t/test_kinds.py:20: ValueError</failure></testcase><testcase classname="t.test_kinds" name="test_setup" time="0.000"><error message="failed on setup with &quot;TypeError: 'NoneType' object is not subscriptable&quot;">@pytest.fixture
+    def broken_setup():
+&gt;       first(None)
+
+t/test_kinds.py:24: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+x = None
+
+    def first(x):
+&gt;       return x["a"]
+               ^^^^^^
+E       TypeError: 'NoneType' object is not subscriptable
+
+mypkg/__init__.py:2: TypeError</error></testcase><testcase classname="t.test_kinds" name="test_teardown" time="0.000"><error message="failed on teardown with &quot;TypeError: 'NoneType' object is not subscriptable&quot;">@pytest.fixture
+    def broken_teardown():
+        yield
+&gt;       first(None)
+
+t/test_kinds.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+x = None
+
+    def first(x):
+&gt;       return x["a"]
+               ^^^^^^
+E       TypeError: 'NoneType' object is not subscriptable
+
+mypkg/__init__.py:2: TypeError</error></testcase><testcase classname="t.test_kinds" name="test_skipped" time="0.000"><skipped type="pytest.skip" message="not now">/tmp/tmp.8V1FoJTuA1/t/test_kinds.py:37: not now</skipped></testcase></testsuite></testsuites>
