@@ -160,3 +160,40 @@ def read_failures(xml_text: str) -> tuple[FailureRecord, ...]:
             failure_records.append(record)
 
     return tuple(failure_records)
+
+def _find_err_type(message: str) -> str | None:
+    if message.startswith("assert "):
+        err_type = "AssertionError"
+    else:
+        err_type = message.partition(":")[0]
+        text_words = err_type.split(".")
+        if not all(word.isidentifier() for word in text_words):
+            return None
+    return err_type
+
+def error_type(record: FailureRecord) -> str | None:
+    if record.phase == "collection":
+        error_lines = list(reversed(record.traceback.splitlines()))
+        start_index, end_index = None, None
+        for index, line in enumerate(error_lines):
+            if line.startswith("E   ") and start_index is None:
+                start_index = index
+            elif start_index is not None and not line.startswith("E   "):
+                end_index = index
+                break
+        if start_index is None:
+            return None
+        error_lines = list(reversed(error_lines[start_index:end_index]))
+        err_type = None
+        for line in error_lines:
+            if not line[4:5].isspace():
+                err_type = _find_err_type(line[4:])
+                break
+
+        return err_type
+
+    message = record.message
+    if record.phase in ("setup", "teardown"):
+        message = message.removeprefix(f"failed on {record.phase} with \"").removesuffix("\"")
+    err_type = _find_err_type(message)
+    return err_type
