@@ -557,13 +557,13 @@ Both will be reported side by side.
 ### A broken test file can hide the others
 - If a test file can't be imported before the fix, pytest stops and runs nothing. Passing tests in the other files are then missing from that run, count as `X`, and become fail-to-pass after the fix.
 - Claude tried it on pytest 6.0.0 and 8.4.2 with my metric code: a file from the agent with one import and no test was resolved. SWT-bench's rule gives the same answer.
-- Decision: `f2p_swt` keeps SWT-bench's rule and command. `f2p_strict` will ignore a test that is in the base run but never ran in the agent's run before the fix. A test the agent strengthened, or a new one, still counts.
+- Decision: `f2p_swt` keeps SWT-bench's rule and command. `f2p_strict` needs proof that a test failed before the fix: the test itself failed or errored, or its own file couldn't be imported and the test is new.
 - Why not change the pytest command: `f2p_swt` stays comparable with the SWT-bench and `f2p_strict` gives the honest result, so we compute both.
 
 ### Which files the base run uses
 - The base run gets the test files named in the agent's patch, as in SWT-bench. A file the agent created doesn't exist there yet, so pytest runs nothing (exit code 4) and the base run is empty.
 - This matters only when the agent adds a new file and also edits an existing one. Claude tried it on pytest 6.0.0 and 8.4.2 with my metric code: a test that always fails was counted against the agent, and a correct reproduction was not resolved.
-- Decision: `f2p_swt` keeps SWT-bench's rule and command. `f2p_strict` needs proof that a test failed before the fix: the test itself failed or errored, or its own file couldn't be imported and the test is new.
+- Decision: `f2p_swt` keeps SWT-bench's base run. When a patch edits an existing test file and also adds a new one, the runner flags it and makes a second base run with only the files that already exist. `f2p_strict` will use that second run, so in these cases it can say yes where `f2p_swt` says no.
 - In dev 20, 18 of the 20 real fixes edited an existing test file.
 - Why the agent may still edit existing test files: In production, most of the times, it is adding new test cases or editing existing ones in existing test files. In very rare cases, a new test file is added. So, for the agent to be production ready, it should be able to edit existing files.
 
