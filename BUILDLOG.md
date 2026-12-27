@@ -532,3 +532,45 @@ Both will be reported side by side.
 - Known limit: the test code runs in the same process that writes the report, so it could forge it.
 - Why XML and not the printed output: In printed output, 2 different files containing tests of same names cannot be differentiated when they are missing from the failure heading, whereas in XML output, the fields are properly arranged and they are easy to extract without writing any own regex. Also, in the normal output, the error messages in the test summary will be truncated when it exceeds the cap.
 - Why a report with `<!DOCTYPE` is refused: a small report can expand hugely when parsed(billion laughs) and these shortcuts can only be defined inside a `<!DOCTYPE` block and pytest reports never have one.
+
+---
+
+## Sun Dec 27, 2026 — error type of a failure
+
+### Error type (`error_type` in `repro_agent/pytest_results.py`, `c19a7bc`)
+- `error_type` takes one failure record and returns the name of the exception, for example `TypeError` or `test_m.Custom`. It returns `None` when there isn't one.
+- Call, setup and teardown failures: the name is the part of the message before the first colon. For setup and teardown, pytest's own wrapper text is removed first. A bare `assert` has no name in the message, so it is returned as `AssertionError`.
+- Collection failures: pytest's message is only `collection failure`, so the name comes from the traceback. The rule is the last group of `E` lines, and in it the first line that isn't indented further.
+- The very last `E` line is not enough: for an `ImportError` with a message over several lines, it would return `numpy` as the type.
+- There is no list of known exceptions. Any valid Python name counts, so exceptions defined in a repo are found too.
+- Tests: 22 in `tests/test_error_type.py`, two of them on the real pytest reports.
+- Mutation: accepting any message that starts with `assert`, without the space after it → 1 failed.
+- Claude gave the spec, the test inputs and the test ids; I wrote the function, the tests and the expected values.
+- Not built yet: grouping the types into categories, and producing the report inside the sandbox.
+- Why it returns `None` instead of a guess: if the code returns any wrong failure type, it is put into a wrong group in error analysis. So, it will affect the `fail-to-pass` score for `f2p_strict` metric. It doesn't affect `f2p_swt` as it doesn't consider the failure type and just counts fail-to-pass.
+- What the error type can't tell me about a failure: when the agent's test fails with the same type as the actual bug, then it can't be differentiated and we cannot prove that the test actually reproduced the bug. 
+
+### Build order of the metric
+- The first number will use `f2p_swt` only and will be labelled as SWT-bench's rule. The two conditions of `f2p_strict` that need extra test runs (3 runs per side, and touching the fix) come straight after it. The design in the Dec 25 entry doesn't change.
+- Why in this order: The `f2p_strict` needs to rerun the test cases for another two times. The rerun reuses the test cases which are already written by the agent during the first run and the agent is not called again. Also, `f2p_strict` needs `coverage` which checks if atleast one new fail-to-pass test written by the agent runs a changed line. The `coverage` is not required by `f2p_swt`.
+
+### A broken test file can hide the others
+- If a test file can't be imported before the fix, pytest stops and runs nothing. Passing tests in the other files are then missing from that run, count as `X`, and become fail-to-pass after the fix.
+- Claude tried it on pytest 6.0.0 and 8.4.2 with my metric code: a file from the agent with one import and no test was resolved. SWT-bench's rule gives the same answer.
+- Decision: `f2p_swt` keeps SWT-bench's rule and command. `f2p_strict` will ignore a test that is in the base run but never ran in the agent's run before the fix. A test the agent strengthened, or a new one, still counts.
+- Why not change the pytest command: `f2p_swt` stays comparable with the SWT-bench and `f2p_strict` gives the honest result, so we compute both.
+
+### Which files the base run uses
+- The base run gets the test files named in the agent's patch, as in SWT-bench. A file the agent created doesn't exist there yet, so pytest runs nothing (exit code 4) and the base run is empty.
+- This matters only when the agent adds a new file and also edits an existing one. Claude tried it on pytest 6.0.0 and 8.4.2 with my metric code: a test that always fails was counted against the agent, and a correct reproduction was not resolved.
+- Decision: `f2p_swt` keeps SWT-bench's rule and command. `f2p_strict` needs proof that a test failed before the fix: the test itself failed or errored, or its own file couldn't be imported and the test is new.
+- In dev 20, 18 of the 20 real fixes edited an existing test file.
+- Why the agent may still edit existing test files: In production, most of the times, it is adding new test cases or editing existing ones in existing test files. In very rare cases, a new test file is added. So, for the agent to be production ready, it should be able to edit existing files.
+
+### Checking the metric with useless agents
+- Claude ran six agents that reproduce nothing through my metric code, on pytest 6.0.0 and 8.4.2. SWT-bench's rule accepted five of them: a failing import added to an old file, a crashing leftover script, a broken file that hides a passing test, a test skipped before the fix, and a test whose name exists only after the fix.
+- The cause is the same in all five: a test that is missing before the fix counts as failed.
+- With the new rule, `f2p_strict` would reject all six and still accept three honest cases. It is not built yet.
+- If the run before the fix crashes and gives no results, every test that passes afterwards looks like fail-to-pass. The runner will label such a run and not grade it.
+- These agents become a permanent check: the metric has to say no to them, not only yes to the real tests.
+- Why a metric needs cases it must reject: the 20 real tests only show that the metric can say yes. A broken metric that always says yes would also get 20/20 on them. Only useless agents show whether it can say no.
