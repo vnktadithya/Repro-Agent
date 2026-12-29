@@ -27,6 +27,7 @@
 - `repro_agent/fail_to_pass.py` is core hand-written code to calculate `fail-to-pass` rate for the agent. You are strictly prohibited from modifying it. Its bucket rule must stay the same as SWT-Bench, so that my score can be compared to other published results. If I change the rule, my numbers cannot be compared to benchmarks. It should never be changed to make the score look better.
 - when writing tests, never edit the code being tested. If a test fails, stop and show me. Never change an expected result, loosen a check, or skip or delete a test to make it pass.
 - expected results come from me, never from reading the code. If one is missing, ask me.
+- never refer to my prompt or our chat in code, comments, docstrings or test names (ex: case numbers from my list). The repo should make sense to someone who never saw them.
 
 ## Where things are defined
 - definitions 1-4 in `BUILDLOG.md` are the source of truth for: `pre-fix commit`, `patch split`, `valid instance` and  `“the suite runs”`.
