@@ -47,7 +47,6 @@ def run_script(tmp_path, monkeypatch):
     (repo / "tests").mkdir(parents=True)
     (repo / "pkg.py").write_text(SOURCE)
     (repo / "tests" / "test_old.py").write_text(OLD_TEST)
-    os.utime(repo / "pkg.py", (1, 1))
     monkeypatch.setattr(runspec, "_setup_lines", lambda name: [f"cd {repo} || exit 11"])
     monkeypatch.setattr(runspec, "XML_PATH", str(tmp_path / "r.xml"))
     # HOME points at tmp_path, so git config --global can't touch the real config.
